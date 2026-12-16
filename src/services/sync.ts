@@ -81,6 +81,22 @@ export async function signInWithEmail(email: string): Promise<void> {
   if (error) throw error;
 }
 
+/**
+ * Verify the 6-digit code from the sign-in email. Needed inside the
+ * installed home-screen app, where email links open in the browser
+ * instead of the app, so a magic link alone cannot sign it in.
+ */
+export async function verifyEmailCode(email: string, token: string): Promise<void> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('Ο συγχρονισμός δεν έχει ρυθμιστεί ακόμη.');
+  const { error } = await supabase.auth.verifyOtp({
+    email,
+    token: token.trim(),
+    type: 'email',
+  });
+  if (error) throw error;
+}
+
 export async function signOutSync(): Promise<void> {
   const supabase = getSupabase();
   if (supabase) await supabase.auth.signOut();
@@ -115,6 +131,20 @@ async function pushLocal(supabase: SupabaseClient, userId: string): Promise<stri
   return updatedAt;
 }
 
+/** Rough amount of real history in a state: dated entries + workouts. */
+function historyScore(state: CarlitoLocalState): number {
+  let score = 0;
+  for (const key of ['carlito_entries', 'carlito_workout_logs', 'carlito_meal_log']) {
+    try {
+      const parsed = JSON.parse(state[key] ?? '{}') as Record<string, unknown>;
+      score += Object.keys(parsed).length;
+    } catch {
+      // Ignore malformed values.
+    }
+  }
+  return score;
+}
+
 export type SyncResult =
   | { action: 'not-configured' | 'signed-out' | 'unchanged' }
   | { action: 'pushed' | 'pulled'; at: string };
@@ -138,7 +168,12 @@ export async function syncNow(): Promise<SyncResult> {
   const lastHash = window.localStorage.getItem(LAST_HASH_KEY);
   const localChanged = localHash !== lastHash;
 
-  if (remote && (!lastSyncAt || remote.updated_at > lastSyncAt) && !localChanged) {
+  // First sign-in in a fresh browser/app context: never let a nearly
+  // empty local state overwrite a fuller server copy. Pull instead.
+  const remoteRicher =
+    remote !== null && historyScore(remote.state) > historyScore(localState) && !lastSyncAt;
+
+  if (remote && (remoteRicher || ((!lastSyncAt || remote.updated_at > lastSyncAt) && !localChanged))) {
     applyLocalState(remote.state);
     window.localStorage.setItem(LAST_SYNC_KEY, remote.updated_at);
     window.localStorage.setItem(LAST_HASH_KEY, stateHash(collectLocalState()));
