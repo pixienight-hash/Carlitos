@@ -17,6 +17,7 @@ import {
   signInWithEmail,
   signInWithPassword,
   signOutSync,
+  signUpWithPassword,
   verifyEmailCode,
   syncNow,
   type SyncStatus,
@@ -244,6 +245,35 @@ export default function Profile() {
       }
     } catch (error) {
       setSyncMessage(error instanceof Error ? error.message : 'Η είσοδος απέτυχε.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSyncSignUp = async () => {
+    if (!syncEmail.trim() || syncPassword.length < 8) {
+      setSyncMessage('Βάλε email και κωδικό πρόσβασης τουλάχιστον 8 χαρακτήρων.');
+      return;
+    }
+    setSyncBusy(true);
+    try {
+      const hasSession = await signUpWithPassword(syncEmail.trim(), syncPassword);
+      if (!hasSession) {
+        setSyncMessage(
+          'Ο λογαριασμός δημιουργήθηκε αλλά χρειάζεται επιβεβαίωση email. Έλεγξε το email σου.',
+        );
+        return;
+      }
+      const result = await syncNow();
+      setSyncStatus(await getSyncStatus());
+      if (result.action === 'pulled') {
+        setSyncMessage('Ο λογαριασμός δημιουργήθηκε και κατέβηκαν τα δεδομένα σου. Η εφαρμογή θα ξαναφορτώσει.');
+        window.setTimeout(() => window.location.reload(), 1000);
+      } else {
+        setSyncMessage('Ο λογαριασμός δημιουργήθηκε. Τα δεδομένα σου συγχρονίστηκαν.');
+      }
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Η δημιουργία λογαριασμού απέτυχε.');
     } finally {
       setSyncBusy(false);
     }
@@ -732,6 +762,14 @@ export default function Profile() {
                     Είσοδος
                   </button>
                 </div>
+                <button
+                  type="button"
+                  disabled={syncBusy || !syncEmail.trim() || syncPassword.length < 8}
+                  onClick={() => void handleSyncSignUp()}
+                  className="btn-secondary w-full text-sm disabled:opacity-50"
+                >
+                  Δημιουργία λογαριασμού με email και κωδικό
+                </button>
               </div>
             )}
             {syncStatus?.configured && syncStatus.user && (
