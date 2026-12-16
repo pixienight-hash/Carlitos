@@ -15,6 +15,7 @@ import {
   mealMacros,
   sumMacros,
 } from '@/services/mealPlan';
+import { collectLocalState } from '@/services/backup';
 import { getAllEntries } from '@/services/storage';
 import { getAllWorkoutLogs } from '@/services/workoutLogs';
 import type { BodyMeasurement, BodyScan, CardioDay, DailyEntry, DayMealLog, Meal, Workout } from '@/types';
@@ -903,6 +904,9 @@ export function exportFullBackupJSON(todayStr: string = toLocalDateString(new Da
       exportedAt: todayStr,
       daysCount: dates.length,
       days,
+      // Complete snapshot of every carlito_* localStorage key, so a
+      // restore brings back plans, goals, week targets and settings too.
+      rawLocalStorage: collectLocalState(),
       raw: {
         carlito_entries: allEntries,
         carlito_workout_logs: allWorkoutLogs,
