@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { startAutoSync } from '@/services/sync';
 import { AppProvider, useApp } from '@/context/AppContext';
 import { RestTimerProvider } from '@/context/RestTimerContext';
 import BottomNav from '@/components/BottomNav';
@@ -88,6 +89,8 @@ function App() {
 }
 
 export default function AppWithProvider() {
+  useEffect(() => startAutoSync(() => window.location.reload()), []);
+
   return (
     <AppProvider>
       <RestTimerProvider>
