@@ -97,6 +97,25 @@ export async function verifyEmailCode(email: string, token: string): Promise<voi
   if (error) throw error;
 }
 
+/**
+ * Email + password sign-in. Works inside the installed home-screen
+ * app, unlike magic links, and needs no custom SMTP email template.
+ */
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('Ο συγχρονισμός δεν έχει ρυθμιστεί ακόμη.');
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+/** Set a password on the currently signed-in account. */
+export async function setSyncPassword(password: string): Promise<void> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('Ο συγχρονισμός δεν έχει ρυθμιστεί ακόμη.');
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function signOutSync(): Promise<void> {
   const supabase = getSupabase();
   if (supabase) await supabase.auth.signOut();
