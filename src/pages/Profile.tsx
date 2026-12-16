@@ -15,6 +15,7 @@ import {
   getSyncStatus,
   signInWithEmail,
   signOutSync,
+  verifyEmailCode,
   syncNow,
   type SyncStatus,
 } from '@/services/sync';
@@ -65,6 +66,8 @@ export default function Profile() {
   const [backupMessage, setBackupMessage] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus | null>(null);
   const [syncEmail, setSyncEmail] = useState('');
+  const [syncCode, setSyncCode] = useState('');
+  const [syncCodeSent, setSyncCodeSent] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
 
@@ -192,9 +195,32 @@ export default function Profile() {
     setSyncBusy(true);
     try {
       await signInWithEmail(syncEmail.trim());
-      setSyncMessage('Σου στάλθηκε σύνδεσμος σύνδεσης στο email. Άνοιξέ τον σε αυτή τη συσκευή.');
+      setSyncCodeSent(true);
+      setSyncMessage(
+        'Σου στάλθηκε email με σύνδεσμο και 6ψήφιο κωδικό. Στην εγκατεστημένη εφαρμογή βάλε εδώ τον κωδικό, γιατί ο σύνδεσμος ανοίγει στον browser.',
+      );
     } catch (error) {
       setSyncMessage(error instanceof Error ? error.message : 'Η σύνδεση απέτυχε.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSyncVerifyCode = async () => {
+    if (!syncEmail.trim() || !syncCode.trim()) return;
+    setSyncBusy(true);
+    try {
+      await verifyEmailCode(syncEmail.trim(), syncCode.trim());
+      const result = await syncNow();
+      setSyncStatus(await getSyncStatus());
+      if (result.action === 'pulled') {
+        setSyncMessage('Συνδέθηκες και κατέβηκαν τα δεδομένα σου. Η εφαρμογή θα ξαναφορτώσει.');
+        window.setTimeout(() => window.location.reload(), 1000);
+      } else {
+        setSyncMessage('Συνδέθηκες. Τα δεδομένα σου συγχρονίστηκαν.');
+      }
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Ο κωδικός δεν έγινε δεκτός.');
     } finally {
       setSyncBusy(false);
     }
@@ -607,22 +633,45 @@ export default function Profile() {
               </div>
             </div>
             {syncStatus?.configured && !syncStatus.user && (
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  value={syncEmail}
-                  onChange={(event) => setSyncEmail(event.target.value)}
-                  placeholder="email"
-                  className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
-                />
-                <button
-                  type="button"
-                  disabled={syncBusy || !syncEmail.trim()}
-                  onClick={() => void handleSyncSignIn()}
-                  className="btn-primary text-sm px-4 disabled:opacity-50"
-                >
-                  Σύνδεση
-                </button>
+              <div className="space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    value={syncEmail}
+                    onChange={(event) => setSyncEmail(event.target.value)}
+                    placeholder="email"
+                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                  />
+                  <button
+                    type="button"
+                    disabled={syncBusy || !syncEmail.trim()}
+                    onClick={() => void handleSyncSignIn()}
+                    className="btn-primary text-sm px-4 disabled:opacity-50"
+                  >
+                    Σύνδεση
+                  </button>
+                </div>
+                {syncCodeSent && (
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      value={syncCode}
+                      onChange={(event) => setSyncCode(event.target.value)}
+                      placeholder="6ψήφιος κωδικός"
+                      className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                    />
+                    <button
+                      type="button"
+                      disabled={syncBusy || syncCode.trim().length < 6}
+                      onClick={() => void handleSyncVerifyCode()}
+                      className="btn-primary text-sm px-4 disabled:opacity-50"
+                    >
+                      Επιβεβαίωση
+                    </button>
+                  </div>
+                )}
               </div>
             )}
             {syncStatus?.configured && syncStatus.user && (
