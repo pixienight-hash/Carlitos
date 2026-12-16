@@ -13,7 +13,9 @@ import { exportAllDatesCSV, exportCurrentMonthCSV, exportFullBackupJSON } from '
 import { importBackupJSON } from '@/services/backup';
 import {
   getSyncStatus,
+  setSyncPassword,
   signInWithEmail,
+  signInWithPassword,
   signOutSync,
   verifyEmailCode,
   syncNow,
@@ -68,6 +70,7 @@ export default function Profile() {
   const [syncEmail, setSyncEmail] = useState('');
   const [syncCode, setSyncCode] = useState('');
   const [syncCodeSent, setSyncCodeSent] = useState(false);
+  const [syncPassword, setSyncPasswordInput] = useState('');
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
 
@@ -221,6 +224,45 @@ export default function Profile() {
       }
     } catch (error) {
       setSyncMessage(error instanceof Error ? error.message : 'Ο κωδικός δεν έγινε δεκτός.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSyncPasswordSignIn = async () => {
+    if (!syncEmail.trim() || !syncPassword) return;
+    setSyncBusy(true);
+    try {
+      await signInWithPassword(syncEmail.trim(), syncPassword);
+      const result = await syncNow();
+      setSyncStatus(await getSyncStatus());
+      if (result.action === 'pulled') {
+        setSyncMessage('Συνδέθηκες και κατέβηκαν τα δεδομένα σου. Η εφαρμογή θα ξαναφορτώσει.');
+        window.setTimeout(() => window.location.reload(), 1000);
+      } else {
+        setSyncMessage('Συνδέθηκες. Τα δεδομένα σου συγχρονίστηκαν.');
+      }
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Η είσοδος απέτυχε.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSetSyncPassword = async () => {
+    if (syncPassword.length < 8) {
+      setSyncMessage('Ο κωδικός πρόσβασης χρειάζεται τουλάχιστον 8 χαρακτήρες.');
+      return;
+    }
+    setSyncBusy(true);
+    try {
+      await setSyncPassword(syncPassword);
+      setSyncPasswordInput('');
+      setSyncMessage(
+        'Ο κωδικός πρόσβασης ορίστηκε. Τώρα μπορείς να συνδεθείς με email και αυτόν τον κωδικό μέσα στην εγκατεστημένη εφαρμογή.',
+      );
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Ο ορισμός κωδικού απέτυχε.');
     } finally {
       setSyncBusy(false);
     }
@@ -672,26 +714,68 @@ export default function Profile() {
                     </button>
                   </div>
                 )}
+                <div className="flex gap-2">
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={syncPassword}
+                    onChange={(event) => setSyncPasswordInput(event.target.value)}
+                    placeholder="κωδικός πρόσβασης"
+                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                  />
+                  <button
+                    type="button"
+                    disabled={syncBusy || !syncEmail.trim() || !syncPassword}
+                    onClick={() => void handleSyncPasswordSignIn()}
+                    className="btn-secondary text-sm px-4 disabled:opacity-50"
+                  >
+                    Είσοδος
+                  </button>
+                </div>
               </div>
             )}
             {syncStatus?.configured && syncStatus.user && (
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  disabled={syncBusy}
-                  onClick={() => void handleSyncNow()}
-                  className="btn-primary flex-1 text-sm py-2.5 flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  <RefreshCw size={15} />
-                  Συγχρονισμός τώρα
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleSyncSignOut()}
-                  className="btn-secondary text-xs px-3 text-gray-400"
-                >
-                  Αποσύνδεση
-                </button>
+              <div className="space-y-2">
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    disabled={syncBusy}
+                    onClick={() => void handleSyncNow()}
+                    className="btn-primary flex-1 text-sm py-2.5 flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    <RefreshCw size={15} />
+                    Συγχρονισμός τώρα
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleSyncSignOut()}
+                    className="btn-secondary text-xs px-3 text-gray-400"
+                  >
+                    Αποσύνδεση
+                  </button>
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    value={syncPassword}
+                    onChange={(event) => setSyncPasswordInput(event.target.value)}
+                    placeholder="νέος κωδικός πρόσβασης"
+                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                  />
+                  <button
+                    type="button"
+                    disabled={syncBusy || syncPassword.length < 8}
+                    onClick={() => void handleSetSyncPassword()}
+                    className="btn-secondary text-sm px-4 disabled:opacity-50"
+                  >
+                    Ορισμός
+                  </button>
+                </div>
+                <p className="text-[11px] text-gray-500 leading-relaxed">
+                  Όρισε κωδικό πρόσβασης εδώ, για να συνδέεσαι με email και κωδικό μέσα στην
+                  εγκατεστημένη εφαρμογή, όπου ο σύνδεσμος email δεν λειτουργεί.
+                </p>
               </div>
             )}
             {syncMessage && <p className="text-xs text-gray-300 leading-relaxed">{syncMessage}</p>}
