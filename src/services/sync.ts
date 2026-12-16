@@ -68,7 +68,9 @@ export async function getSyncStatus(): Promise<SyncStatus> {
   const lastSyncAt = window.localStorage.getItem(LAST_SYNC_KEY);
   if (!supabase) return { configured: false, user: null, lastSyncAt };
   const { data } = await supabase.auth.getUser();
-  return { configured: true, user: data.user ?? null, lastSyncAt };
+  if (data.user) return { configured: true, user: data.user, lastSyncAt };
+  const { data: sessionData } = await supabase.auth.getSession();
+  return { configured: true, user: sessionData.session?.user ?? null, lastSyncAt };
 }
 
 export async function signInWithEmail(email: string): Promise<void> {
@@ -106,6 +108,15 @@ export async function signInWithPassword(email: string, password: string): Promi
   if (!supabase) throw new Error('Ο συγχρονισμός δεν έχει ρυθμιστεί ακόμη.');
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw error;
+}
+
+/** Create the sync account directly with email + password. */
+export async function signUpWithPassword(email: string, password: string): Promise<boolean> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('Ο συγχρονισμός δεν έχει ρυθμιστεί ακόμη.');
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) throw error;
+  return Boolean(data.session);
 }
 
 /** Set a password on the currently signed-in account. */
