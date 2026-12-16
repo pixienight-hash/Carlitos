@@ -1,0 +1,67 @@
+import type { ScreenName } from '@/types';
+import { Calendar, CheckCircle2, LayoutGrid, TrendingUp, User } from 'lucide-react';
+
+interface BottomNavProps {
+  active: ScreenName;
+  onChange: (screen: ScreenName) => void;
+}
+
+const navItems: { screen: ScreenName; label: string; icon: typeof Calendar }[] = [
+  { screen: 'today', label: 'Σήμερα', icon: LayoutGrid },
+  { screen: 'progress', label: 'Πρόοδος', icon: TrendingUp },
+  { screen: 'plan', label: 'Πλάνο', icon: CheckCircle2 },
+  { screen: 'calendar', label: 'Ημερολόγιο', icon: Calendar },
+  { screen: 'profile', label: 'Προφίλ', icon: User },
+];
+
+export default function BottomNav({ active, onChange }: BottomNavProps) {
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 px-3 pb-2.5 safe-bottom pointer-events-none">
+      <nav
+        aria-label="Κύρια πλοήγηση"
+        className="pointer-events-auto max-w-xl mx-auto glass rounded-3xl border border-primary-200/15 shadow-[inset_0_1px_0_rgba(255,232,242,0.12),0_14px_38px_rgba(0,0,0,0.58)]"
+      >
+        <div className="flex items-center justify-around px-1.5 py-1.5">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = active === item.screen;
+            return (
+              <button
+                key={item.screen}
+                onClick={() => onChange(item.screen)}
+                className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[54px] tap-target transition-all duration-200 ease-spring active:scale-90 group"
+                aria-label={item.label}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <div
+                  className={`relative px-3.5 py-1.5 rounded-2xl transition-all duration-200 ease-spring ${
+                    isActive
+                      ? 'bg-gradient-to-br from-primary-400/30 to-rose-500/25 border border-primary-300/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_rgba(244,114,160,0.3)] -translate-y-0.5'
+                      : 'border border-transparent group-hover:bg-white/[0.06]'
+                  }`}
+                >
+                  <Icon
+                    size={20}
+                    className={`transition-transform duration-200 ease-spring ${
+                      isActive
+                        ? 'text-primary-100 scale-110'
+                        : 'text-gray-400 group-hover:text-gray-200 group-hover:scale-105'
+                    }`}
+                    strokeWidth={isActive ? 2.4 : 1.9}
+                  />
+                </div>
+                <span
+                  className={`text-[10px] tracking-tight transition-colors duration-200 ${
+                    isActive ? 'font-bold text-primary-200' : 'font-medium text-gray-400 group-hover:text-gray-200'
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
