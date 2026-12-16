@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { goals } from '@/data/goals';
 import { phases } from '@/data/phases';
@@ -10,6 +10,14 @@ import {
 } from '@/services/analytics';
 import { resetAllData } from '@/services/storage';
 import { exportAllDatesCSV, exportCurrentMonthCSV, exportFullBackupJSON } from '@/services/feedbackExport';
+import { importBackupJSON } from '@/services/backup';
+import {
+  getSyncStatus,
+  signInWithEmail,
+  signOutSync,
+  syncNow,
+  type SyncStatus,
+} from '@/services/sync';
 import {
   clearAllWeekTargets,
   getAllWeekTargets,
@@ -28,7 +36,7 @@ import type { Achievement } from '@/types';
 import {
   Target, Download, Trash2, Shield, Info, ChevronRight, ChevronDown, ChevronUp,
   Scale, Dumbbell, BookOpen, Sparkles, Activity, TrendingUp,
-  FileSpreadsheet, Check, AlertCircle, Upload,
+  FileSpreadsheet, Check, AlertCircle, Upload, RefreshCw, Cloud,
 } from 'lucide-react';
 
 const goalIcons: Record<string, typeof Target> = {
@@ -53,6 +61,16 @@ export default function Profile() {
   const [emptyImportNotice, setEmptyImportNotice] = useState(false);
   const [showExerciseIds, setShowExerciseIds] = useState(false);
   const [autoProgression, setAutoProgression] = useState<boolean>(() => getAutoProgressionEnabled());
+  const backupFileRef = useRef<HTMLInputElement>(null);
+  const [backupMessage, setBackupMessage] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus | null>(null);
+  const [syncEmail, setSyncEmail] = useState('');
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [syncBusy, setSyncBusy] = useState(false);
+
+  useEffect(() => {
+    void getSyncStatus().then(setSyncStatus).catch(() => setSyncStatus(null));
+  }, []);
 
   const knownExercises = getKnownExercises();
   const activeTargetIds = Object.keys(weekTargets);
@@ -154,6 +172,60 @@ export default function Profile() {
     const next = !autoProgression;
     setAutoProgressionEnabled(next);
     setAutoProgression(next);
+  };
+
+  const handleImportBackupFile = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const report = importBackupJSON(await file.text());
+      setBackupMessage(
+        `Εισήχθησαν ${report.importedKeys.length} σύνολα δεδομένων (${report.mergedDates} ημερομηνίες). Η εφαρμογή θα ξαναφορτώσει.`,
+      );
+      window.setTimeout(() => window.location.reload(), 1200);
+    } catch (error) {
+      setBackupMessage(error instanceof Error ? error.message : 'Η εισαγωγή απέτυχε.');
+    }
+  };
+
+  const handleSyncSignIn = async () => {
+    if (!syncEmail.trim()) return;
+    setSyncBusy(true);
+    try {
+      await signInWithEmail(syncEmail.trim());
+      setSyncMessage('Σου στάλθηκε σύνδεσμος σύνδεσης στο email. Άνοιξέ τον σε αυτή τη συσκευή.');
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Η σύνδεση απέτυχε.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSyncNow = async () => {
+    setSyncBusy(true);
+    try {
+      const result = await syncNow();
+      if (result.action === 'pulled') {
+        setSyncMessage('Κατέβηκαν νεότερα δεδομένα. Η εφαρμογή θα ξαναφορτώσει.');
+        window.setTimeout(() => window.location.reload(), 1000);
+      } else if (result.action === 'pushed') {
+        setSyncMessage('Τα δεδομένα ανέβηκαν στον συγχρονισμό.');
+      } else if (result.action === 'unchanged') {
+        setSyncMessage('Όλα είναι ήδη συγχρονισμένα.');
+      } else {
+        setSyncMessage('Χρειάζεται πρώτα σύνδεση.');
+      }
+      setSyncStatus(await getSyncStatus());
+    } catch (error) {
+      setSyncMessage(error instanceof Error ? error.message : 'Ο συγχρονισμός απέτυχε.');
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleSyncSignOut = async () => {
+    await signOutSync();
+    setSyncStatus(await getSyncStatus());
+    setSyncMessage('Αποσυνδέθηκες από τον συγχρονισμό. Τα τοπικά δεδομένα μένουν στη συσκευή.');
   };
 
   const handleReset = () => {
@@ -479,6 +551,103 @@ export default function Profile() {
             </div>
           )}
 
+          {/* Backup import */}
+          <div className="card p-3 space-y-2">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-warning-500/10 border border-amber-400/25 flex items-center justify-center shrink-0">
+                <Upload size={17} className="text-amber-300" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="text-sm font-medium text-gray-100 block">Εισαγωγή backup</span>
+                <span className="text-[11px] text-gray-400 block">
+                  Επαναφορά από αρχείο carlito-export-*.json, χωρίς να χάνονται νεότερες ημέρες.
+                </span>
+              </div>
+            </div>
+            <input
+              ref={backupFileRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={(event) => {
+                void handleImportBackupFile(event.target.files?.[0]);
+                event.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => backupFileRef.current?.click()}
+              className="btn-secondary w-full text-sm"
+            >
+              Επιλογή αρχείου backup
+            </button>
+            {backupMessage && <p className="text-xs text-gray-300 leading-relaxed">{backupMessage}</p>}
+          </div>
+
+          {/* Cloud sync */}
+          <div className="card p-3 space-y-2">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary-400/20 to-secondary-500/10 border border-secondary-400/25 flex items-center justify-center shrink-0">
+                <Cloud size={17} className="text-secondary-300" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="text-sm font-medium text-gray-100 block">Συγχρονισμός</span>
+                <span className="text-[11px] text-gray-400 block">
+                  {syncStatus?.configured
+                    ? syncStatus.user
+                      ? `Συνδεδεμένη ως ${syncStatus.user.email ?? ''}`
+                      : 'Ίδια δεδομένα σε κινητό και Muse, με σύνδεση email.'
+                    : 'Δεν έχει ρυθμιστεί ακόμη σε αυτή την έκδοση.'}
+                </span>
+                {syncStatus?.lastSyncAt && (
+                  <span className="text-[11px] text-gray-500 block">
+                    Τελευταίος συγχρονισμός: {new Date(syncStatus.lastSyncAt).toLocaleString('el-GR')}
+                  </span>
+                )}
+              </div>
+            </div>
+            {syncStatus?.configured && !syncStatus.user && (
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  value={syncEmail}
+                  onChange={(event) => setSyncEmail(event.target.value)}
+                  placeholder="email"
+                  className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                />
+                <button
+                  type="button"
+                  disabled={syncBusy || !syncEmail.trim()}
+                  onClick={() => void handleSyncSignIn()}
+                  className="btn-primary text-sm px-4 disabled:opacity-50"
+                >
+                  Σύνδεση
+                </button>
+              </div>
+            )}
+            {syncStatus?.configured && syncStatus.user && (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={syncBusy}
+                  onClick={() => void handleSyncNow()}
+                  className="btn-primary flex-1 text-sm py-2.5 flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <RefreshCw size={15} />
+                  Συγχρονισμός τώρα
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleSyncSignOut()}
+                  className="btn-secondary text-xs px-3 text-gray-400"
+                >
+                  Αποσύνδεση
+                </button>
+              </div>
+            )}
+            {syncMessage && <p className="text-xs text-gray-300 leading-relaxed">{syncMessage}</p>}
+          </div>
+
           {/* Privacy */}
           <button
             onClick={() => setShowPrivacy(!showPrivacy)}
@@ -493,8 +662,9 @@ export default function Profile() {
           {showPrivacy && (
             <div className="card p-4 animate-fade-in">
               <p className="text-xs text-gray-400 leading-relaxed">
-                Όλα τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σου. Καμία πληροφορία δεν αποστέλλεται σε εξωτερικούς διακομιστές.
-                Μπορείς να εξάγεις ή να διαγράψεις όλα τα δεδομένα ανά πάσα στιγμή.
+                Τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σου. Αν ενεργοποιήσεις τον συγχρονισμό,
+                αντίγραφο αποθηκεύεται στον ιδιωτικό σου λογαριασμό ώστε να βλέπεις τα ίδια δεδομένα
+                σε κινητό και Muse. Μπορείς να εξάγεις backup ή να διαγράψεις τα τοπικά δεδομένα ανά πάσα στιγμή.
               </p>
             </div>
           )}
