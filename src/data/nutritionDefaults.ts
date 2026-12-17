@@ -29,6 +29,10 @@ export const DEFAULT_FOODS: FoodItem[] = [
   { id: 'almond', name: 'Αμύγδαλα', kcalPer100: 579, proteinPer100: 21 },
   { id: 'berries', name: 'Μούρα', kcalPer100: 45, proteinPer100: 0.7 },
   { id: RICE_FLOUR_ID, name: 'Ριζάλευρο (ξηρό)', kcalPer100: 360, proteinPer100: 6.5 },
+  // Maria's usual options (2026-12-17): milk and Semmel are not in her
+  // database, so macros stay 0 = unknown instead of inventing numbers.
+  { id: 'milk', name: 'Γάλα', kcalPer100: 0, proteinPer100: 0 },
+  { id: 'semmel', name: 'Σεμελ (Semmel)', kcalPer100: 0, proteinPer100: 0 },
 ];
 
 export const DEFAULT_FOOD_GRAMS: Record<string, number> = {
@@ -55,6 +59,10 @@ export const DEFAULT_FOOD_GRAMS: Record<string, number> = {
   almond: 15,
   berries: 100,
   [RICE_FLOUR_ID]: 50,
+  // Portions for the new usual-option presets, shown on the cards so Maria
+  // can correct them: milk 200 g, Semmel at the existing bread default 60 g.
+  milk: 200,
+  semmel: 60,
 };
 
 export function getDefaultFoodGrams(foodId: string): number {
