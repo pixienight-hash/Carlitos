@@ -169,7 +169,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         </div>
 
         {panel === 'meals' && (
-          <div className="animate-slide-up"><DayMealsCard key={todayDate} date={todayDate} /></div>
+          <div className="animate-slide-up"><DayMealsCard key={todayDate} date={todayDate} water={todayEntry.water} waterGoal={todayEntry.waterGoal} /></div>
         )}
 
         {/* Supplements (direct toggles) + German (inline expand) */}
