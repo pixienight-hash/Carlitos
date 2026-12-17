@@ -6,24 +6,24 @@ export default {
       colors: {
         // Warm obsidian / plum-charcoal backgrounds
         base: {
-          900: '#0D090C',
-          800: '#130E13',
-          700: '#1A1319',
-          600: '#221921',
-          500: '#2B2029',
-          400: '#3A2B37',
+          900: '#1B0416',
+          800: '#2A0722',
+          700: '#3B0A30',
+          600: '#4D0E3E',
+          500: '#5E154B',
+          400: '#7A1E5F',
         },
         // Primary accent — editorial rose pink
         primary: {
           50: '#FFF1F6',
           100: '#FFE4EE',
           200: '#FEC8DC',
-          300: '#FDA4C5',
-          400: '#F472A0',
-          500: '#DB3A72',
-          600: '#C0265D',
-          700: '#9F1B4B',
-          800: '#82183F',
+          300: '#FF8FC7',
+          400: '#FF4FA3',
+          500: '#F72585',
+          600: '#D8116E',
+          700: '#B5179E',
+          800: '#7209B7',
           900: '#520D27',
         },
         // Secondary accent — emerald/sage green
