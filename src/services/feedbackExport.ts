@@ -496,7 +496,9 @@ export function generateFeedbackExport(
           const itemsStr = m.items
             .map((it) => `${foodName(plan.foods, it.foodId)} ${formatAmount(it.grams)}g`)
             .join(', ');
-          return itemsStr ? `${m.title} (${itemsStr})` : m.title;
+          const textStr = m.freeText?.trim() ? `κείμενο: ${m.freeText.trim().replace(/\s+/g, ' ')}` : '';
+          const detail = [itemsStr, textStr].filter(Boolean).join('; ');
+          return detail ? `${m.title} (${detail})` : m.title;
         });
         lines.push(`  γεύματα: ${mealSummaries.join(' · ')}`);
       }
@@ -728,6 +730,7 @@ function buildDayRecord(
               name: foodName(plan.foods, it.foodId),
               grams: it.grams,
             })),
+            freeText: m.freeText?.trim() ? m.freeText.trim() : null,
           })),
           synced: mealLog.synced ?? null,
           freeText: mealLog.freeText?.trim() ? mealLog.freeText.trim() : null,
@@ -827,7 +830,11 @@ function buildCsvRowsForDates(dates: string[]): string[] {
     }
     const structuredMealsText = rec.meals
       ? rec.meals.eatenMeals
-          .map((m) => `${m.title}: ${m.items.map((it) => `${it.name} ${formatAmount(it.grams)}g`).join(', ')}`)
+          .map((m) => {
+            const items = m.items.map((it) => `${it.name} ${formatAmount(it.grams)}g`).join(', ');
+            const text = m.freeText ? `κείμενο: ${m.freeText.replace(/\s+/g, ' ')}` : '';
+            return `${m.title}: ${[items, text].filter(Boolean).join('; ')}`;
+          })
           .join(' | ')
       : '';
     const freeMealNote = rec.meals?.freeText ? `[Κείμενο: ${rec.meals.freeText.replace(/\s+/g, ' ')}]` : '';
