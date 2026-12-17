@@ -513,16 +513,16 @@ export function computeAllGoals(todayDate: string = toLocalDateString(new Date()
 
   // 1. Weight goal
   const avgWeight = getSevenDayAverageWeight(todayDate);
-  const weightEval = evaluateProgress(69, avgWeight, 67.5, 65, elapsedDays, true);
+  const weightEval = evaluateProgress(69, avgWeight, 67, 63, elapsedDays, true);
   const weightGoal: ComputedGoal = {
     id: 'weight',
     title: 'Βάρος (μ.ό. 7 ημερών)',
     category: 'weight',
     startLabel: '69 kg',
     currentLabel: avgWeight !== null ? `${avgWeight.toFixed(1)} kg` : '–',
-    target1mLabel: '67–67.5 kg',
-    target3mLabel: '64–65 kg',
-    target6mLabel: '65.5–67.5 kg',
+    target1mLabel: '67 kg',
+    target3mLabel: '63 kg',
+    target6mLabel: '59 kg (τελικός)',
     progress: weightEval.progress,
     status: weightEval.status,
     statusLabel: statusLabel(weightEval.status),
@@ -647,9 +647,9 @@ export function computeAllGoals(todayDate: string = toLocalDateString(new Date()
       id: 'bc-weight',
       title: 'Βάρος',
       currentLabel: latestS?.weight !== undefined ? `${formatNum(latestS.weight)} kg` : '–',
-      target1m: '69–69.5 kg',
-      target3m: '66–67 kg',
-      target6m: '65.5–67.5 kg',
+      target1m: '67 kg',
+      target3m: '63 kg',
+      target6m: '59 kg (τελικός)',
     },
     {
       id: 'bc-fat-pct',
