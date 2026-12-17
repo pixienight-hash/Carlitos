@@ -309,14 +309,14 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
   const avgDailyWeight = getSevenDayAverageWeight(todayDate);
 
   return (
-    <div className="card p-4 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
+    <div className="neon-panel p-4 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">
             <Scale size={14} className="text-primary-400" />
             <span className="label-sm">ΤΑΣΗ ΒΑΡΟΥΣ (MESCAN)</span>
           </div>
-          <p className="text-[11px] text-gray-500 mt-0.5 tabular-nums">
+          <p className="text-[11px] text-primary-200/60 mt-0.5 tabular-nums">
             {avgDailyWeight !== null
               ? `Μ.ό. 7ημ ημερολογίου: ${avgDailyWeight.toFixed(1)} kg · Στόχος: 64–65 kg`
               : 'Στόχος: 64–65 kg · από ιστορικό μετρήσεων σώματος'}
@@ -327,8 +327,8 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
           <span
             className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums border ${
               totalDelta <= 0
-                ? 'bg-secondary-500/15 text-secondary-300 border-secondary-500/30'
-                : 'bg-warning-500/15 text-warning-400 border-warning-500/30'
+                ? 'bg-secondary-500/15 text-primary-200 border-secondary-500/30'
+                : 'bg-warning-500/15 text-primary-300 border-warning-500/30'
             }`}
           >
             {totalDelta <= 0 ? <TrendingDown size={12} /> : <TrendingUp size={12} />}
@@ -339,24 +339,24 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
       </div>
 
       {points.length === 0 ? (
-        <div className="py-8 text-center text-gray-500 text-xs">
+        <div className="py-8 text-center text-primary-200/60 text-xs">
           Δεν υπάρχουν καταγεγραμμένες μετρήσεις σώματος (Mescan) ακόμα.
         </div>
       ) : (
         <>
           {/* Selected / Latest scan readout */}
           {activePoint && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-base-600/40 border border-white/5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-primary-500/10 border border-primary-300/15 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-gray-400 tabular-nums">{formatShortDate(activePoint.dateStr)}</span>
+                <span className="text-primary-100/85 tabular-nums">{formatShortDate(activePoint.dateStr)}</span>
                 <span className="text-base font-bold text-primary-200 tabular-nums">
                   {formatNum(activePoint.weight)} kg
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-gray-400 tabular-nums">
+              <div className="flex items-center gap-2 text-[11px] text-primary-100/85 tabular-nums">
                 {activePoint.fatPct !== undefined && <span>Λίπος {formatNum(activePoint.fatPct)}%</span>}
                 {activePoint.muscleKg !== undefined && <span>Μύες {formatNum(activePoint.muscleKg)} kg</span>}
-                <span className="text-gray-500">
+                <span className="text-primary-200/60">
                   ({points.length} {points.length === 1 ? 'μέτρηση' : 'μετρήσεις'})
                 </span>
               </div>
@@ -374,7 +374,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
           </div>
 
           {points.length === 1 && (
-            <p className="text-[11px] text-gray-500 text-center">
+            <p className="text-[11px] text-primary-200/60 text-center">
               Πρόσθεσε τη νέα σου μέτρηση σώματος στους Στόχους για να σχεδιαστεί η γραμμή τάσης.
             </p>
           )}

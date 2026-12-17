@@ -113,12 +113,13 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
 
   const renderFoodButton = (food: FoodItem, highlightFrequent = false) => {
     const count = usageCounts[food.id] ?? 0;
+    // Library view (no onPick): plain row, not a dead disabled button.
+    const Row = onPick ? 'button' : 'div';
     return (
-      <button
+      <Row
         key={food.id}
-        onClick={() => handlePick(food.id)}
-        disabled={!onPick}
-        className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl text-left border enabled:hover:bg-white/10 transition-all duration-200 disabled:cursor-default ${
+        {...(onPick ? { onClick: () => handlePick(food.id) } : {})}
+        className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl text-left border transition-all duration-200 ${onPick ? 'hover:bg-white/10' : ''} ${
           highlightFrequent
             ? 'bg-primary-500/10 border-primary-400/20'
             : 'bg-white/5 border-white/5'
@@ -135,7 +136,7 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
         <span className="text-[11px] text-gray-500 tabular-nums shrink-0">
           {formatAmount(food.kcalPer100)} kcal · {formatAmount(food.proteinPer100)} g P / 100 g
         </span>
-      </button>
+      </Row>
     );
   };
 

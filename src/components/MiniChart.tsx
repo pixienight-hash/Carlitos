@@ -15,7 +15,7 @@ export default function MiniChart({
 }: MiniChartProps) {
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center text-xs text-gray-600" style={{ height }}>
+      <div className="flex items-center justify-center text-xs text-primary-200/60" style={{ height }}>
         Δεν υπάρχουν δεδομένα
       </div>
     );

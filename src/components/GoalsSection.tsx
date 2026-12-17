@@ -21,10 +21,11 @@ interface GoalCardProps {
   period: string;
   source: string;
   detail?: string;
+  remaining?: string;
   children?: ReactNode;
 }
 
-function GoalCard({ icon, title, current, target, progress, period, source, detail, children }: GoalCardProps) {
+function GoalCard({ icon, title, current, target, progress, period, source, detail, remaining, children }: GoalCardProps) {
   const pct = clamp(progress);
   return (
     <article className="min-w-0 rounded-3xl border border-fuchsia-400/25 bg-[linear-gradient(145deg,rgba(122,30,95,.55),rgba(27,4,22,.92))] p-4 shadow-[0_0_24px_rgba(247,37,133,.16)]">
@@ -42,6 +43,11 @@ function GoalCard({ icon, title, current, target, progress, period, source, deta
             <span className="mx-1.5 text-pink-300">→</span>
             <span className="font-semibold tabular-nums">{target}</span>
           </p>
+          {remaining && (
+            <p className="mt-1 inline-block rounded-full border border-pink-300/35 bg-pink-500/15 px-2.5 py-0.5 text-xs font-extrabold text-pink-100">
+              {remaining}
+            </p>
+          )}
           {detail && <p className="mt-0.5 text-xs leading-snug text-pink-100/65">{detail}</p>}
         </div>
       </div>
@@ -80,6 +86,7 @@ function computedCard(goal: ComputedGoal, period: string, source: string) {
       progress={goal.progress}
       period={period}
       source={source}
+      remaining={goal.progress >= 100 ? '✓ Στόχος επιτεύχθηκε' : `Μένει ${100 - clamp(goal.progress)}% της διαδρομής`}
       detail={`Έναρξη ${goal.startLabel}${goal.note ? ` · ${goal.note}` : ''}`}
     />
   );
@@ -169,6 +176,7 @@ export default function GoalsSection() {
           progress={mealTargets.protein > 0 ? (proteinToday / mealTargets.protein) * 100 : 0}
           period="Σήμερα"
           source="Στόχος από το πλάνο διατροφής"
+          remaining={proteinToday >= mealTargets.protein ? '✓ Στόχος επιτεύχθηκε' : `Μένουν ${num(mealTargets.protein - proteinToday, 0)} g ακόμη`}
           detail={proteinToday > 0 ? 'Από τα καταγραμμένα γεύματα' : 'Δεν έχει καταγραφεί γεύμα ακόμη'}
         />
         <GoalCard
@@ -179,6 +187,7 @@ export default function GoalsSection() {
           progress={todayEntry.waterGoal > 0 ? (todayEntry.water / todayEntry.waterGoal) * 100 : 0}
           period="Σήμερα"
           source="Ο στόχος νερού της ημέρας"
+          remaining={todayEntry.water >= todayEntry.waterGoal ? '✓ Στόχος επιτεύχθηκε' : `Μένουν ${num(todayEntry.waterGoal - todayEntry.water, 2)} L ακόμη`}
         >
           <label className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 px-3 py-2 text-xs text-pink-100/75">
             <span>Αλλαγή στόχου (L)</span>
@@ -205,6 +214,7 @@ export default function GoalsSection() {
           progress={(workoutsThisWeek / 3) * 100}
           period={`Εβδομάδα από ${formatShortDate(monday)}`}
           source="Στόχος προγράμματος 3+/εβδ."
+          remaining={workoutsThisWeek >= 3 ? '✓ Στόχος εβδομάδας επιτεύχθηκε' : `Μένουν ${3 - workoutsThisWeek} προπονήσεις αυτή την εβδομάδα`}
         />
         <GoalCard
           icon={<BookOpen size={20} />}
@@ -214,6 +224,7 @@ export default function GoalsSection() {
           progress={(germanToday / 3) * 100}
           period="Σήμερα"
           source="Ημερήσια λίστα Γερμανικών"
+          remaining={germanToday >= 3 ? '✓ Στόχος επιτεύχθηκε' : `Μένουν ${3 - germanToday} από τα 3 σήμερα`}
         />
       </Section>
 
@@ -226,6 +237,13 @@ export default function GoalsSection() {
           progress={weightProgress}
           period={period}
           source="Στόχος πλάνου 69 → 64–65 kg"
+          remaining={
+            currentWeight === undefined
+              ? 'Χρειάζεται μέτρηση για να φανεί η απόσταση'
+              : currentWeight <= 65
+                ? '✓ Μέσα στον στόχο 64–65 kg'
+                : `Μένουν ${num(currentWeight - 65)} kg για τα 65 kg`
+          }
           detail={
             currentWeightDate
               ? `Τελευταία μέτρηση ${formatShortDate(currentWeightDate)}`
@@ -264,6 +282,13 @@ export default function GoalsSection() {
               progress={progress}
               period={period}
               source={latestScan ? `Τελευταίο Mescan ${formatShortDate(latestScan.date)}` : 'Mescan'}
+              remaining={
+                Number.isFinite(current) && Number.isFinite(target)
+                  ? Math.abs(current - target) < 0.05
+                    ? '✓ Στόχος επιτεύχθηκε'
+                    : `Απόσταση από στόχο: ${num(Math.abs(current - target))}`
+                  : undefined
+              }
               detail={start !== undefined ? `Έναρξη ${num(start)}` : 'Η πρόοδος θα φανεί με την επόμενη μέτρηση'}
             />
           );

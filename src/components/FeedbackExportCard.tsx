@@ -118,20 +118,20 @@ export default function FeedbackExportCard() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full card card-hover p-3 flex items-center gap-3 tap-target"
+        className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
         aria-expanded={open}
       >
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
           <FileText size={17} className="text-primary-300" />
         </div>
-        <span className="flex-1 text-left text-sm font-medium text-gray-100">Εξαγωγή ανά ημέρα (μήνας / εβδομάδα)</span>
-        <ChevronRight size={18} className={`text-gray-500 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
+        <span className="flex-1 text-left text-sm font-medium text-white">Εξαγωγή ανά ημέρα (μήνας / εβδομάδα)</span>
+        <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${open ? 'rotate-90' : ''}`} />
       </button>
 
       {open && result && (
-        <div className="card p-4 space-y-4 animate-fade-in">
+        <div className="neon-panel p-4 space-y-4 animate-fade-in">
           {/* Mode selector */}
-          <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-base-600/60 border border-white/10">
+          <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-primary-500/10 border border-primary-300/25">
             <button
               type="button"
               onClick={() => setMode('month')}
@@ -139,7 +139,7 @@ export default function FeedbackExportCard() {
               className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'month'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
-                  : 'text-gray-400 hover:text-gray-200'
+                  : 'text-primary-100/85 hover:text-white'
               }`}
             >
               Ανά μήνα
@@ -151,7 +151,7 @@ export default function FeedbackExportCard() {
               className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'week'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
-                  : 'text-gray-400 hover:text-gray-200'
+                  : 'text-primary-100/85 hover:text-white'
               }`}
             >
               Εβδομάδα
@@ -163,7 +163,7 @@ export default function FeedbackExportCard() {
               className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'last7'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
-                  : 'text-gray-400 hover:text-gray-200'
+                  : 'text-primary-100/85 hover:text-white'
               }`}
             >
               7 ημέρες
@@ -172,14 +172,14 @@ export default function FeedbackExportCard() {
 
           {mode === 'month' && (
             <label className="block space-y-1">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wide">Επιλογή μήνα</span>
+              <span className="text-[10px] text-primary-200/60 uppercase tracking-wide">Επιλογή μήνα</span>
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full bg-base-600/50 border border-white/10 rounded-xl p-2.5 text-sm text-gray-200 focus:outline-none focus:border-primary-400/30"
+                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
               >
                 {availableMonths.map((ym) => (
-                  <option key={ym} value={ym} className="bg-base-800 text-gray-100">
+                  <option key={ym} value={ym} className="bg-base-800 text-white">
                     {formatMonthOption(ym)}
                   </option>
                 ))}
@@ -189,14 +189,14 @@ export default function FeedbackExportCard() {
 
           {mode === 'week' && (
             <label className="block space-y-1">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wide">Επιλογή εβδομάδας (Δευ–Κυρ)</span>
+              <span className="text-[10px] text-primary-200/60 uppercase tracking-wide">Επιλογή εβδομάδας (Δευ–Κυρ)</span>
               <select
                 value={selectedWeek}
                 onChange={(e) => setSelectedWeek(e.target.value)}
-                className="w-full bg-base-600/50 border border-white/10 rounded-xl p-2.5 text-sm text-gray-200 focus:outline-none focus:border-primary-400/30"
+                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
               >
                 {availableWeeks.map((w) => (
-                  <option key={w.weekStart} value={w.weekStart} className="bg-base-800 text-gray-100">
+                  <option key={w.weekStart} value={w.weekStart} className="bg-base-800 text-white">
                     {w.label}
                   </option>
                 ))}
@@ -205,8 +205,8 @@ export default function FeedbackExportCard() {
           )}
 
           {/* Summary-only toggle */}
-          <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
-            <span className="text-xs font-medium text-gray-200">Μόνο σύνοψη</span>
+          <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-primary-500/10 border border-primary-300/15">
+            <span className="text-xs font-medium text-white">Μόνο σύνοψη</span>
             <button
               type="button"
               role="switch"
@@ -251,12 +251,12 @@ export default function FeedbackExportCard() {
           {/* Parts output */}
           <div className="space-y-3">
             {result.parts.map((part) => (
-              <div key={part.index} className="p-3 rounded-xl bg-base-600/50 border border-white/10 space-y-2.5">
+              <div key={part.index} className="p-3 rounded-xl bg-primary-500/10 border border-primary-300/25 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-primary-300">
                     {part.total > 1 ? `Μέρος ${part.index}/${part.total}` : part.title}
                   </span>
-                  <span className="text-[10px] text-gray-500 tabular-nums">{part.text.length} χαρ.</span>
+                  <span className="text-[10px] text-primary-200/60 tabular-nums">{part.text.length} χαρ.</span>
                 </div>
 
                 <textarea
@@ -264,7 +264,7 @@ export default function FeedbackExportCard() {
                   readOnly
                   value={part.text}
                   rows={Math.min(10, Math.max(4, part.text.split('\n').length))}
-                  className="w-full bg-base-800/80 border border-white/5 rounded-xl p-2.5 text-[11px] font-mono text-gray-300 focus:outline-none resize-y leading-relaxed"
+                  className="w-full bg-primary-500/10 border border-primary-300/15 rounded-xl p-2.5 text-[11px] font-mono text-primary-100/85 focus:outline-none resize-y leading-relaxed"
                 />
 
                 <div className="flex flex-wrap gap-2">

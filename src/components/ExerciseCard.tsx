@@ -26,17 +26,15 @@ interface ExerciseCardProps {
   onChange: (patch: Partial<ExerciseLog>) => void;
 }
 
-const inputClass =
-  'w-full bg-white/[0.04] border border-white/10 rounded-xl p-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-300/45 transition-colors';
+const inputClass = 'neon-input !py-2.5';
 
-const setInputClass =
-  'w-full bg-base-800/75 border border-white/10 rounded-xl px-2.5 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-300/50 transition-colors tabular-nums text-center font-medium';
+const setInputClass = 'neon-input !px-2.5 !py-2.5 tabular-nums text-center font-extrabold';
 
 const adviceStyles: Record<ProgressionAction, { box: string; title: string; icon: string }> = {
   increase: {
-    box: 'bg-secondary-500/10 border-secondary-500/25',
-    title: 'text-secondary-300',
-    icon: 'text-secondary-400',
+    box: 'bg-primary-500/15 border-primary-300/30',
+    title: 'text-primary-200',
+    icon: 'text-primary-300',
   },
   'build-reps': {
     box: 'bg-primary-500/10 border-primary-400/25',
@@ -45,13 +43,13 @@ const adviceStyles: Record<ProgressionAction, { box: string; title: string; icon
   },
   hold: {
     box: 'bg-warning-500/10 border-warning-500/25',
-    title: 'text-warning-300',
-    icon: 'text-warning-400',
+    title: 'text-primary-200',
+    icon: 'text-primary-300',
   },
   'first-time': {
-    box: 'bg-white/[0.03] border-white/10',
-    title: 'text-gray-200',
-    icon: 'text-gray-400',
+    box: 'bg-primary-500/10 border-primary-300/25',
+    title: 'text-white',
+    icon: 'text-primary-100/85',
   },
 };
 
@@ -208,7 +206,7 @@ export default function ExerciseCard({
 
   return (
     <div
-      className={`card overflow-hidden transition-all duration-200 ${
+      className={`neon-panel overflow-hidden transition-all duration-200 ${
         log.done
           ? 'border-secondary-400/35 bg-gradient-to-br from-secondary-500/[0.08] via-base-700/90 to-base-800/90 shadow-[0_10px_28px_rgba(52,211,153,0.1)]'
           : ''
@@ -245,24 +243,24 @@ export default function ExerciseCard({
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className="label-sm text-primary-300">ΑΣΚΗΣΗ {index + 1}</span>
-                <h3 className="font-bold text-sm text-gray-100 mt-0.5 leading-snug">{exercise.nameEl}</h3>
+                <h3 className="font-bold text-sm text-white mt-0.5 leading-snug">{exercise.nameEl}</h3>
               </div>
               <button type="button" onClick={handleToggleDone} aria-pressed={log.done}
-                className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center ${log.done ? 'bg-secondary-500 border-secondary-300' : 'border-base-400 bg-white/[0.03]'}`}>
+                className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center ${log.done ? 'bg-secondary-500 border-secondary-300' : 'border-base-400 bg-primary-500/10'}`}>
                 {log.done && <Check size={15} className="text-white" strokeWidth={2.8} />}
               </button>
             </div>
           )}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-sm font-extrabold text-primary-200">{exercise.sets} × {exercise.reps}</span>
-            {exercise.weight && <span className="text-xs text-gray-300">{exercise.weight}</span>}
+            {exercise.weight && <span className="text-xs text-primary-100/85">{exercise.weight}</span>}
             {exercise.rest && (
-              <span className="text-xs text-gray-400 inline-flex items-center gap-1">
+              <span className="text-xs text-primary-100/85 inline-flex items-center gap-1">
                 <Timer size={12} className="text-primary-300/80" /> διάλειμμα {exercise.rest}
               </span>
             )}
           </div>
-          {exercise.notesEl && <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">{exercise.notesEl}</p>}
+          {exercise.notesEl && <p className="text-xs text-primary-100/85 mt-1.5 leading-relaxed">{exercise.notesEl}</p>}
         </div>
       </div>
 
@@ -279,7 +277,7 @@ export default function ExerciseCard({
                 )}
                 <div className="min-w-0">
                   <p className={`text-xs font-bold leading-snug ${adviceStyle.title}`}>{advice.headline}</p>
-                  <p className="text-[11px] text-gray-300/90 mt-1 leading-relaxed">{advice.detail}</p>
+                  <p className="text-[11px] text-primary-100/85 mt-1 leading-relaxed">{advice.detail}</p>
                 </div>
               </div>
 
@@ -287,7 +285,7 @@ export default function ExerciseCard({
                 <button
                   type="button"
                   onClick={handleApplySuggestion}
-                  className="shrink-0 h-7 px-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-gray-100 inline-flex items-center gap-1 transition-all active:scale-95"
+                  className="shrink-0 h-7 px-2.5 rounded-lg bg-primary-500/20 hover:bg-primary-500/25 text-[11px] font-semibold text-white inline-flex items-center gap-1 transition-all active:scale-95"
                 >
                   <ArrowUpRight size={12} />
                   Εφαρμογή
@@ -320,11 +318,11 @@ export default function ExerciseCard({
           )}
 
           {previous && (
-            <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+            <div className="px-3 py-2 rounded-xl bg-primary-500/10 border border-primary-300/25 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-gray-400 truncate tabular-nums">
+                <span className="text-[11px] text-primary-100/85 truncate tabular-nums">
                   Προηγούμενη φορά ({formatShortDate(previous.date)}):{' '}
-                  <strong className="text-gray-200">{formatHistoryLine(previous)}</strong>
+                  <strong className="text-white">{formatHistoryLine(previous)}</strong>
                 </span>
                 <button
                   type="button"
@@ -343,12 +341,12 @@ export default function ExerciseCard({
                   {history.map((entry, idx) => (
                     <div
                       key={`${entry.date}-${entry.exerciseId}-${idx}`}
-                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-base-800/50 text-gray-300"
+                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-primary-500/10 text-primary-100/85"
                     >
-                      <span className="text-gray-400 tabular-nums shrink-0">{formatShortDate(entry.date)}</span>
+                      <span className="text-primary-100/85 tabular-nums shrink-0">{formatShortDate(entry.date)}</span>
                       <span className="font-medium tabular-nums truncate">{formatHistoryLine(entry)}</span>
                       {safeStr(entry.log.note).trim() && (
-                        <span className="text-[10px] text-gray-500 truncate max-w-[110px]" title={entry.log.note}>
+                        <span className="text-[10px] text-primary-200/60 truncate max-w-[110px]" title={entry.log.note}>
                           {entry.log.note.trim()}
                         </span>
                       )}
@@ -362,8 +360,8 @@ export default function ExerciseCard({
       )}
 
       {/* Per-Set Inputs */}
-      <div className="border-t border-white/5 px-4 py-3 space-y-2">
-        <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-center text-[10px] font-semibold uppercase tracking-wide text-gray-500">
+      <div className="border-t border-primary-300/15 px-4 py-3 space-y-2">
+        <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-center text-[10px] font-semibold uppercase tracking-wide text-primary-200/60">
           <span className="w-16">Σετ</span>
           <span>kg</span>
           <span>Επαναλήψεις</span>
@@ -383,8 +381,8 @@ export default function ExerciseCard({
                 aria-pressed={setItem.done}
                 className={`w-16 h-9 px-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 border transition-all duration-150 ease-spring active:scale-90 ${
                   setItem.done
-                    ? 'bg-secondary-500/25 text-secondary-200 border-secondary-400/50 shadow-[0_2px_10px_rgba(52,211,153,0.22)]'
-                    : 'bg-white/[0.05] text-gray-200 border-white/10 hover:bg-white/10'
+                    ? 'neon-pill-on'
+                    : 'neon-pill'
                 }`}
               >
                 {setItem.done && <Check size={11} strokeWidth={3} className="shrink-0 animate-pop" />}
@@ -414,9 +412,9 @@ export default function ExerciseCard({
         })}
       </div>
 
-      <div className="border-t border-white/5 px-4 py-3">
+      <div className="border-t border-primary-300/15 px-4 py-3">
         <label className="block space-y-1">
-          <span className="text-[10px] text-gray-500 uppercase tracking-wide">Τι άλλαξα</span>
+          <span className="text-[10px] text-primary-200/60 uppercase tracking-wide">Τι άλλαξα</span>
           <input
             type="text"
             value={safeStr(log.note)}

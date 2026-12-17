@@ -23,7 +23,7 @@ export default function BarChart({ data, height = 100, max }: BarChartProps) {
                 }}
               />
             </div>
-            <span className="text-[9px] text-gray-500 font-medium">{item.label}</span>
+            <span className="text-[9px] text-primary-200/60 font-medium">{item.label}</span>
           </div>
         );
       })}

@@ -19,19 +19,19 @@ export default function MacroBar({ label, unit, value, target, planned, colorCla
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between">
-        <span className="text-xs font-medium text-gray-300">{label}</span>
-        <span className="text-xs tabular-nums text-gray-300">
-          <span className={`font-extrabold ${reached ? 'text-secondary-300' : 'text-gray-100'}`}>
+        <span className="text-xs font-medium text-primary-100/85">{label}</span>
+        <span className="text-xs tabular-nums text-primary-100/85">
+          <span className={`font-extrabold ${reached ? 'text-primary-200' : 'text-white'}`}>
             {formatAmount(value)}
           </span>{' '}
           / {formatAmount(target)} {unit}
-          {reached && <span className="ml-1 text-secondary-300">✓</span>}
+          {reached && <span className="ml-1 text-primary-200">✓</span>}
         </span>
       </div>
-      <div className="relative h-2.5 rounded-full bg-base-500/60 overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]">
+      <div className="neon-bar-track relative">
         {planned !== undefined && (
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-white/15 transition-all duration-500"
+            className="absolute inset-y-0 left-0 rounded-full bg-primary-400/25 transition-all duration-500"
             style={{ width: `${percentOf(planned, target)}%` }}
           />
         )}
@@ -41,7 +41,7 @@ export default function MacroBar({ label, unit, value, target, planned, colorCla
         />
       </div>
       {planned !== undefined && (
-        <p className="text-[10px] text-gray-400">Σχεδιασμένο: {formatAmount(planned)} {unit}</p>
+        <p className="text-[10px] text-primary-100/85">Σχεδιασμένο: {formatAmount(planned)} {unit}</p>
       )}
     </div>
   );

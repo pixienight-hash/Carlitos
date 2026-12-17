@@ -50,7 +50,7 @@ export default function WorkoutCard({
         }`}
       >
         <div className="flex items-stretch">
-          <div className="relative w-24 shrink-0 overflow-hidden">
+          <div className="relative w-28 shrink-0 overflow-hidden">
             <img
               src={photo}
               alt=""
@@ -67,7 +67,8 @@ export default function WorkoutCard({
                   <span className="chip chip-active text-[10px] py-0.5 px-2.5 shrink-0">{badge}</span>
                 )}
               </div>
-              <h3 className="font-bold text-sm text-gray-100 mt-0.5">{workout.nameEl}</h3>
+              <h3 className="font-extrabold text-base leading-snug text-white mt-0.5">{workout.nameEl}</h3>
+              <p className="text-xs font-semibold text-primary-100/80 mt-1">{[workout.duration, workout.intensityEl].filter(Boolean).join(' · ')}</p>
             </div>
             <ChevronRight
               size={18}

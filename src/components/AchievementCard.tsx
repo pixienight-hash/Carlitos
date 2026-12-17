@@ -21,9 +21,9 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
 
   return (
     <div
-      className={`card p-4 transition-all duration-300 ${
+      className={`neon-panel p-4 transition-all duration-300 ${
         achievement.unlocked
-          ? 'border-warning-400/35 bg-gradient-to-br from-amber-500/10 via-base-700/85 to-base-800/90 shadow-[0_8px_24px_rgba(251,191,36,0.12)]'
+          ? 'border-primary-300/60 shadow-[0_0_22px_rgba(247,37,133,0.35)]'
           : 'opacity-80'
       }`}
     >
@@ -31,37 +31,37 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
         <div
           className={`flex items-center justify-center w-12 h-12 rounded-2xl shrink-0 border ${
             achievement.unlocked
-              ? 'bg-gradient-to-br from-amber-400/25 to-orange-500/15 border-amber-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
-              : 'bg-base-500/50 border-white/5'
+              ? 'bg-gradient-to-br from-primary-400/45 to-primary-800/35 border-primary-300/60 shadow-[0_0_16px_rgba(247,37,133,0.5)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]'
+              : 'bg-primary-500/10 border-primary-300/15'
           }`}
         >
           {achievement.unlocked ? (
-            <Icon size={22} className="text-amber-300" />
+            <Icon size={22} className="text-primary-200" />
           ) : (
-            <Lock size={18} className="text-gray-500" />
+            <Lock size={18} className="text-primary-200/60" />
           )}
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="font-bold text-sm text-gray-100 truncate">{achievement.nameEl}</h4>
+            <h4 className="font-bold text-sm text-white truncate">{achievement.nameEl}</h4>
             {achievement.unlocked && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 shrink-0">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-white border border-amber-300/30 shrink-0">
                 ✓ Ξεκλείδωτο
               </span>
             )}
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">{achievement.descriptionEl}</p>
+          <p className="text-xs text-primary-100/85 mt-0.5">{achievement.descriptionEl}</p>
         </div>
       </div>
       {!achievement.unlocked && achievement.target && (
         <div className="mt-3">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-400 tabular-nums">{achievement.progress ?? 0} / {achievement.target}</span>
+            <span className="text-xs text-primary-100/85 tabular-nums">{achievement.progress ?? 0} / {achievement.target}</span>
             <span className="text-xs font-semibold text-primary-300 tabular-nums">{progress}%</span>
           </div>
-          <div className="h-2 rounded-full bg-base-500/60 overflow-hidden">
+          <div className="neon-bar-track !h-2.5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-primary-400 to-amber-300 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-primary-300 via-primary-500 to-primary-700 shadow-[0_0_12px_rgba(247,37,133,0.7)] transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
