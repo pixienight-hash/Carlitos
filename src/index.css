@@ -16,9 +16,10 @@
   body {
     @apply bg-base-900 text-gray-100 font-sans antialiased;
     background-image:
-      radial-gradient(ellipse 95% 48% at 15% -10%, rgba(244, 114, 160, 0.2), transparent 66%),
-      radial-gradient(ellipse 72% 40% at 90% 2%, rgba(251, 146, 60, 0.1), transparent 64%),
-      radial-gradient(ellipse 75% 42% at 78% 102%, rgba(192, 38, 93, 0.12), transparent 68%);
+      radial-gradient(ellipse 100% 55% at 50% -12%, rgba(247, 37, 133, 0.42), transparent 68%),
+      radial-gradient(ellipse 80% 45% at 95% 8%, rgba(181, 23, 158, 0.3), transparent 66%),
+      radial-gradient(ellipse 85% 50% at 8% 104%, rgba(114, 9, 183, 0.34), transparent 70%),
+      linear-gradient(180deg, #2A0722 0%, #1B0416 55%, #24061E 100%);
     background-attachment: fixed;
     overscroll-behavior-y: none;
   }
@@ -41,11 +42,11 @@
 
 @layer components {
   .card {
-    @apply bg-gradient-to-b from-base-700/90 to-base-800/90 backdrop-blur-md border border-primary-100/[0.1] rounded-3xl shadow-[inset_0_1px_0_rgba(255,232,242,0.1),0_12px_30px_rgba(0,0,0,0.34)];
+    @apply bg-gradient-to-b from-base-600/80 to-base-800/90 backdrop-blur-md border border-primary-400/30 rounded-3xl shadow-[inset_0_1px_0_rgba(255,190,225,0.22),0_0_18px_rgba(247,37,133,0.14),0_14px_34px_rgba(0,0,0,0.42)];
   }
 
   .card-hero {
-    @apply relative overflow-hidden bg-gradient-to-br from-base-600/85 via-base-700/90 to-base-800/95 backdrop-blur-xl border border-primary-300/20 rounded-3xl shadow-[inset_0_1.5px_0_rgba(255,236,244,0.16),0_18px_42px_rgba(0,0,0,0.44)];
+    @apply relative overflow-hidden bg-gradient-to-br from-base-500/85 via-base-700/90 to-base-800/95 backdrop-blur-xl border border-primary-300/40 rounded-3xl shadow-[inset_0_1.5px_0_rgba(255,210,235,0.28),0_0_28px_rgba(247,37,133,0.28),0_18px_42px_rgba(0,0,0,0.48)];
   }
 
   .card-hover {
@@ -57,11 +58,11 @@
   }
 
   .metric-xl {
-    @apply text-5xl font-bold tabular-nums tracking-tight;
+    @apply text-6xl font-extrabold tabular-nums tracking-tight;
   }
 
   .metric-lg {
-    @apply text-3xl font-bold tabular-nums tracking-tight;
+    @apply text-4xl font-extrabold tabular-nums tracking-tight;
   }
 
   .metric-md {
@@ -132,7 +133,7 @@
   }
 
   .glass {
-    background: rgba(19, 13, 19, 0.82);
+    background: rgba(42, 7, 34, 0.88);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
@@ -153,6 +154,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 114, 160, 0.22);
+  background: rgba(247, 37, 133, 0.45);
   border-radius: 3px;
 }
