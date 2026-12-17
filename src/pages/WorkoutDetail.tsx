@@ -201,9 +201,9 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
     CARDIO_SESSION_OPTIONS.find((o) => o.type === type)?.label ?? type;
 
   return (
-    <div className="min-h-screen flex flex-col w-full max-w-[100vw] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col w-full max-w-full min-w-0 overflow-x-clip">
       {/* Sticky header */}
-      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-5 pt-4 pb-3">
+      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-4 pt-4 pb-3">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
@@ -222,7 +222,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
         </div>
       </div>
 
-      <div className="flex-1 px-5 py-4 pb-24 space-y-4 min-w-0">
+      <div className="flex-1 px-4 py-4 pb-24 space-y-4 min-w-0">
         <div className="photo-hero min-h-[168px]">
           <img src={heroPhoto} alt="" />
           <div className="photo-hero-shade" />
@@ -467,12 +467,12 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
       </div>
 
       {/* Sticky Save bar */}
-      <div className="sticky bottom-0 z-30 glass border-t border-primary-300/35 px-5 py-3 safe-bottom">
+      <div className="sticky bottom-0 z-30 glass border-t border-primary-300/35 px-4 py-3 safe-bottom">
         <button
           type="button"
           onClick={handleSave}
           disabled={savedFeedback}
-          className={`w-full font-semibold rounded-xl py-3 px-5 tap-target transition-all duration-200 flex items-center justify-center gap-2 ${
+          className={`w-full font-semibold rounded-xl py-3 px-4 tap-target transition-all duration-200 flex items-center justify-center gap-2 ${
             savedFeedback
               ? 'bg-secondary-500 text-white'
               : 'btn-primary'

@@ -26,9 +26,9 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
 
 
   return (
-    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
+    <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
       {/* Header */}
-      <div className="safe-top px-5 pt-6 pb-4 space-y-4">
+      <div className="safe-top px-4 pt-6 pb-4 space-y-4">
         <div>
           <h1 className="screen-title">Πλάνο</h1>
           <p className="text-xs text-primary-100/85 mt-1">
@@ -53,7 +53,7 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
         </div>
       </div>
 
-      <div className="px-5 space-y-5 min-w-0">
+      <div className="px-4 space-y-5 min-w-0">
         {tab === 'workout' ? (
           <>
             {todayWorkout && (

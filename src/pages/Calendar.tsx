@@ -90,8 +90,8 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
   };
 
   return (
-    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
-      <div className="safe-top px-5 pt-6 pb-4">
+    <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
+      <div className="safe-top px-4 pt-6 pb-4">
         <div className="photo-hero min-h-[132px]">
           <img src="/images/rest-yoga.jpg" alt="" />
           <div className="photo-hero-shade" />
@@ -102,9 +102,9 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
         </div>
       </div>
 
-      <div className="px-5 space-y-4">
+      <div className="min-w-0 space-y-4 px-4">
         {/* Month navigation */}
-        <div className="neon-panel p-4">
+        <div className="neon-panel min-w-0 p-3">
           <div className="flex items-center justify-between mb-4">
             <button
               onClick={prevMonth}
@@ -113,7 +113,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
             >
               <ChevronLeft size={20} className="text-primary-100/85" />
             </button>
-            <h2 className="text-xl font-extrabold text-white">
+            <h2 className="min-w-0 truncate text-center text-lg font-extrabold text-white sm:text-xl">
               {greekMonthNames[month]} {year}
             </h2>
             <button
@@ -126,7 +126,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
           </div>
 
           {/* Day headers */}
-          <div className="grid grid-cols-7 gap-1 mb-2">
+          <div className="grid min-w-0 grid-cols-7 gap-1 [&>*]:min-w-0 mb-2">
             {greekDayShort.map((day) => (
               <div key={day} className="text-center">
                 <span className="text-[10px] font-semibold text-primary-200/60 uppercase">{day}</span>
@@ -135,7 +135,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
           </div>
 
           {/* Calendar grid */}
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid min-w-0 grid-cols-7 gap-1 [&>*]:min-w-0">
             {cells.map((day, i) => {
               if (day === null) {
                 return <div key={i} className="aspect-square" />;
@@ -150,7 +150,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
                 <button
                   key={i}
                   onClick={() => onSelectDate(dateStr)}
-                  className={`aspect-square rounded-2xl border flex flex-col items-center justify-center transition-all duration-200 ease-spring tap-target relative ${
+                  className={`relative flex aspect-square min-h-0 min-w-0 flex-col items-center justify-center rounded-2xl border transition-all duration-200 ease-spring ${
                     getStatusTile(score)
                   } ${
                     isToday ? 'ring-2 ring-primary-300 shadow-[0_0_18px_rgba(247,37,133,0.65)]' : ''

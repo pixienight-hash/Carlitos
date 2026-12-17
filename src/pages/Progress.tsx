@@ -91,12 +91,12 @@ export default function Progress() {
   }));
 
   return (
-    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
-      <div className="safe-top px-5 pt-6 pb-4">
+    <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
+      <div className="safe-top px-4 pt-6 pb-4">
         <h1 className="screen-title">Πρόοδος</h1>
       </div>
 
-      <div className="px-5 space-y-4">
+      <div className="px-4 space-y-4">
         {/* Weekly score ring hero */}
         <div className="photo-hero p-5 animate-slide-up" style={{ animationDelay: '50ms' }}>
           <img src="/images/hero-dumbbells.jpg" alt="" />
@@ -125,7 +125,7 @@ export default function Progress() {
                 <ProgressRing value={item.value} size={48} strokeWidth={4} color={item.color}>
                   <span className="text-xs font-bold tabular-nums">{item.value}</span>
                 </ProgressRing>
-                <span className="text-[10px] text-primary-100/85 font-semibold">{item.label}</span>
+                <span className="max-w-full break-words text-center text-[9px] font-semibold leading-tight text-primary-100/85">{item.label}</span>
               </div>
             ))}
           </div>
@@ -151,7 +151,7 @@ export default function Progress() {
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-3 mt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-secondary-500" /><span className="text-[10px] text-primary-200/60">Εξαιρετική</span></div>
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-warning-500" /><span className="text-[10px] text-primary-200/60">Μερική</span></div>
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-danger-500" /><span className="text-[10px] text-primary-200/60">Δύσκολη</span></div>

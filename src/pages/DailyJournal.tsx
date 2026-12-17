@@ -179,7 +179,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 <button
                   key={item.medal}
                   onClick={() => updateEntryForDate(date, { nutrition: item.medal })}
-                  className={`flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
+                  className={`flex items-center gap-3 min-w-0 overflow-hidden p-2 rounded-2xl border transition-all duration-200 ease-spring ${
                     isSelected
                       ? `${item.active} scale-[1.03]`
                       : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10 active:scale-95'
@@ -216,7 +216,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 <button
                   key={item.medal}
                   onClick={() => updateEntryForDate(date, { exercise: item.medal })}
-                  className={`flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
+                  className={`flex items-center gap-3 min-w-0 overflow-hidden p-2 rounded-2xl border transition-all duration-200 ease-spring ${
                     isSelected
                       ? `${item.active} scale-[1.03]`
                       : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10 active:scale-95'
@@ -316,7 +316,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 <button
                   key={opt.status}
                   onClick={() => updateEntryForDate(date, { knee: opt.status as KneeStatus })}
-                  className={`flex flex-col items-center gap-1 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
+                  className={`flex flex-col items-center gap-1 min-w-0 overflow-hidden p-2 rounded-2xl border transition-all duration-200 ease-spring ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.03] shadow-[0_6px_14px_rgba(244,114,160,0.18)]'
                       : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'
@@ -324,7 +324,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   aria-pressed={isSelected}
                 >
                   <span className={`text-2xl ${isSelected ? 'animate-wiggle-pop' : ''}`}>{opt.emoji}</span>
-                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.labelEl}</span>
+                  <span className={`max-w-full break-words text-center text-[11px] font-medium leading-tight ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.shortEl ?? opt.labelEl}</span>
                 </button>
               );
             })}
@@ -348,7 +348,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 <button
                   key={opt.status}
                   onClick={() => updateEntryForDate(date, { headache: opt.status as HeadacheStatus })}
-                  className={`flex flex-col items-center gap-1 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
+                  className={`flex flex-col items-center gap-1 min-w-0 overflow-hidden p-2 rounded-2xl border transition-all duration-200 ease-spring ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.03] shadow-[0_6px_14px_rgba(244,114,160,0.18)]'
                       : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'
@@ -356,7 +356,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   aria-pressed={isSelected}
                 >
                   <span className={`text-2xl ${isSelected ? 'animate-wiggle-pop' : ''}`}>{opt.emoji}</span>
-                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.labelEl}</span>
+                  <span className={`max-w-full break-words text-center text-[11px] font-medium leading-tight ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.shortEl ?? opt.labelEl}</span>
                 </button>
               );
             })}
@@ -480,7 +480,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 <button
                   key={opt.status}
                   onClick={() => updateEntryForDate(date, { bowel: opt.status })}
-                  className={`flex items-center gap-2 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
+                  className={`flex items-center gap-2 min-w-0 overflow-hidden p-2 rounded-2xl border transition-all duration-200 ease-spring ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.02]'
                       : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'

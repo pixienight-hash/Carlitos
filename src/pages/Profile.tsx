@@ -323,8 +323,8 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
-      <div className="safe-top px-5 pt-6 pb-4">
+    <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
+      <div className="safe-top px-4 pt-6 pb-4">
         <div className="photo-hero min-h-[150px]">
           <img src="/images/meal-yogurt.jpg" alt="" />
           <div className="photo-hero-shade" />
@@ -336,24 +336,24 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="px-5 space-y-4">
+      <div className="px-4 space-y-4">
         {/* Quick stats */}
         <div className="grid grid-cols-4 gap-2 animate-slide-up">
           <div className="neon-stat !p-3">
             <p className="text-2xl font-extrabold tabular-nums text-primary-200">{streak}</p>
-            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΣΤΡΙΚ</p>
+            <p className="mt-0.5 max-w-full truncate text-[9px] font-semibold text-primary-100/85">ΣΤΡΙΚ</p>
           </div>
           <div className="neon-stat !p-3">
             <p className="text-2xl font-extrabold tabular-nums text-white">{Object.keys(allEntries).length}</p>
-            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΗΜΕΡΕΣ</p>
+            <p className="mt-0.5 max-w-full truncate text-[9px] font-semibold text-primary-100/85">ΗΜΕΡΕΣ</p>
           </div>
           <div className="neon-stat !p-3">
             <p className="text-2xl font-extrabold tabular-nums text-primary-200">{trainingSessions}</p>
-            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΠΡΟΠ.</p>
+            <p className="mt-0.5 max-w-full truncate text-[9px] font-semibold text-primary-100/85">ΠΡΟΠ.</p>
           </div>
           <div className="neon-stat !p-3">
             <p className="text-2xl font-extrabold tabular-nums text-primary-200">{avgWater}L</p>
-            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΝΕΡΟ</p>
+            <p className="mt-0.5 max-w-full truncate text-[9px] font-semibold text-primary-100/85">ΝΕΡΟ</p>
           </div>
         </div>
 
