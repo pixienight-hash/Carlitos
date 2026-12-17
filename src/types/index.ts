@@ -177,6 +177,9 @@ export interface Meal {
   id: string;
   title: string;
   items: MealItem[];
+  // Free text Maria wrote for this exact meal slot ("γράφω τι έφαγα").
+  // Optional for backward compatibility with older saved meal logs.
+  freeText?: string;
 }
 
 export interface MealTemplate {
