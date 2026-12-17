@@ -43,8 +43,8 @@ function App() {
   // Full-screen overlays
   if (view.type === 'workout') {
     return (
-      <div className="min-h-screen bg-base-900">
-        <div className="max-w-2xl mx-auto">
+      <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-base-900">
+        <div className="mx-auto w-full min-w-0 max-w-2xl overflow-x-clip">
           <WorkoutDetail
             workoutId={view.workoutId}
             date={view.date}
@@ -61,8 +61,8 @@ function App() {
 
   if (view.type === 'journal') {
     return (
-      <div className="min-h-screen bg-base-900">
-        <div className="max-w-2xl mx-auto">
+      <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-base-900">
+        <div className="mx-auto w-full min-w-0 max-w-2xl overflow-x-clip">
           <DailyJournal
             date={view.date}
             onBack={handleBack}
@@ -75,8 +75,8 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-base-900">
-      <div key={activeScreen} className="max-w-2xl mx-auto animate-fade-in">
+    <div className="min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-base-900">
+      <div key={activeScreen} className="mx-auto w-full min-w-0 max-w-2xl overflow-x-clip animate-fade-in">
         {activeScreen === 'today' && <Today onNavigate={handleNavigate} onOpenWorkout={handleOpenWorkout} />}
         {activeScreen === 'progress' && <Progress />}
         {activeScreen === 'plan' && <Plan onOpenWorkout={handleOpenWorkout} />}

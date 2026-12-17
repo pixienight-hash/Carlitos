@@ -11,8 +11,26 @@
   }
 
   html, body, #root {
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Phone-width guard: flex/grid children and form controls must be able
+     to shrink below their content size instead of widening the page. */
+  :where(.grid, .flex, .inline-flex) > * {
+    min-width: 0;
+  }
+
+  :where(input, textarea, select, button) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  :where(p, span, h1, h2, h3, h4, label, button) {
+    overflow-wrap: break-word;
   }
 
   html {
@@ -33,6 +51,7 @@
     background-attachment: fixed;
     overscroll-behavior-y: none;
     overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
   }
 
@@ -66,7 +85,7 @@
   }
 
   .label-sm {
-    @apply text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary-200/90;
+    @apply max-w-full break-words text-[11px] font-extrabold uppercase tracking-[0.08em] text-primary-200/90;
   }
 
   .metric-xl {
@@ -177,7 +196,7 @@
   }
 
   .neon-input {
-    @apply w-full rounded-2xl border border-primary-300/30 px-3.5 py-3 text-sm font-semibold text-white placeholder-primary-200/40 transition-all focus:border-primary-300/80 focus:outline-none;
+    @apply w-full min-w-0 max-w-full rounded-2xl border border-primary-300/30 px-3.5 py-3 text-sm font-semibold text-white placeholder-primary-200/40 transition-all focus:border-primary-300/80 focus:outline-none;
     background: linear-gradient(160deg, rgba(36, 6, 30, 0.75), rgba(59, 10, 48, 0.6));
     box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 210, 235, 0.1);
   }
@@ -221,7 +240,7 @@
 
 
   /* Mockup screens: photo-first hero + big neon stats, shared by Plan/Progress/Calendar/Profile/Workout */
-  .photo-hero { @apply relative overflow-hidden rounded-3xl border border-primary-300/45; box-shadow: inset 0 1.5px 0 rgba(255,210,235,.3),0 0 28px rgba(247,37,133,.32),0 18px 42px rgba(0,0,0,.5); }
+  .photo-hero { @apply relative max-w-full overflow-hidden rounded-3xl border border-primary-300/45; box-shadow: inset 0 1.5px 0 rgba(255,210,235,.3),0 0 28px rgba(247,37,133,.32),0 18px 42px rgba(0,0,0,.5); }
   .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; filter: saturate(1.18) contrast(1.05); }
   .photo-hero > :not(img):not(.photo-hero-shade) { min-width: 0; }
   .photo-hero-shade { @apply absolute inset-0; background: linear-gradient(90deg,rgba(27,4,22,.94),rgba(77,14,62,.62) 58%,rgba(181,23,158,.18)),linear-gradient(0deg,rgba(27,4,22,.92),transparent 62%); }
@@ -232,7 +251,7 @@
   .screen-title { @apply font-display text-4xl font-bold tracking-wide text-white; text-shadow: 0 0 22px rgba(247,37,133,.55); }
 
   .neon-sheet {
-    @apply w-full max-w-md overflow-y-auto rounded-t-[2rem] border-t border-primary-300/50 backdrop-blur-xl;
+    @apply w-full max-w-full sm:max-w-md overflow-y-auto rounded-t-[2rem] border-t border-primary-300/50 backdrop-blur-xl;
     background:
       radial-gradient(ellipse 90% 45% at 50% -5%, rgba(247, 37, 133, 0.38), transparent 70%),
       linear-gradient(180deg, rgba(77, 14, 62, 0.97), rgba(36, 6, 30, 0.98));
