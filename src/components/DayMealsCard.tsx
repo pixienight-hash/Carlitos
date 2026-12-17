@@ -1,5 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Droplets, Flame, Beef, PencilLine, Plus, Undo2, X } from 'lucide-react';
+import {
+  Beef,
+  Check,
+  ChevronDown,
+  Cookie,
+  Droplets,
+  Dumbbell,
+  Flame,
+  Moon,
+  PencilLine,
+  Plus,
+  Undo2,
+  Utensils,
+  X,
+} from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import type { Meal } from '@/types';
@@ -8,7 +22,6 @@ import {
   FOOD_USAGE_EVENT,
   MEAL_PLAN_EVENT,
   addOrIncrementMealItem,
-  appendNewMeal,
   eatenMacros,
   foodName,
   formatAmount,
@@ -30,30 +43,53 @@ interface DayMealsCardProps {
   waterGoal?: number;
 }
 
-// Maria's own foods, one tap = logged. Quantities are hers: chicken 150 g
-// raw, rice 150 g cooked, potato 150 g cooked. Kcal/protein come from her
-// food database; chicken-raw has no database values yet, so it is labeled
-// unknown instead of inventing numbers.
+// Maria's own foods, one tap = logged into the meal slot she opened.
+// Quantities are hers: chicken 150 g raw, rice 150 g cooked, potato 150 g
+// cooked. Kcal/protein come from her food database; chicken-raw has no
+// database values yet, so it is labeled unknown instead of inventing numbers.
 const ONE_TAP_PRESETS: {
   id: string; src: string; label: string; detail: string;
-  items: { foodId: string; grams: number }[]; slot: string;
+  items: { foodId: string; grams: number }[]; slots: string[];
+  // True when part of the preset (milk, Semmel) has no database macros:
+  // the card shows the known part plus «+ άγνωστα», never a fake total.
+  hasUnknown?: boolean;
 }[] = [
-  { id: 'protein', src: '/images/meal-shake.jpg', label: 'Η πρωτεΐνη μου', detail: '30 g', items: [{ foodId: 'protein-powder', grams: 30 }], slot: 'snack' },
-  { id: 'yogurt', src: '/images/meal-yogurt.jpg', label: 'Το γιαούρτι μου', detail: '200 g', items: [{ foodId: 'yogurt', grams: 200 }], slot: 'snack' },
-  { id: 'chicken-raw', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο ωμό', detail: '150 g', items: [{ foodId: 'chicken-raw', grams: 150 }], slot: 'lunch' },
-  { id: 'rice', src: '/images/meal-chicken.jpg', label: 'Ρύζι βρασμένο', detail: '150 g', items: [{ foodId: 'rice', grams: 150 }], slot: 'lunch' },
-  { id: 'potato', src: '/images/meal-salmon.jpg', label: 'Πατάτα βρασμένη', detail: '150 g', items: [{ foodId: 'potato', grams: 150 }], slot: 'lunch' },
-  { id: 'salmon', src: '/images/meal-salmon.jpg', label: 'Σολομός', detail: '150 g', items: [{ foodId: 'salmon', grams: 150 }], slot: 'lunch' },
-  { id: 'eggs-feta', src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα', detail: '150 g + 40 g', items: [{ foodId: 'egg-white', grams: 150 }, { foodId: 'feta', grams: 40 }], slot: 'dinner' },
+  // Maria's usual options (2026-12-17), first in pre/post-gym slots.
+  // Quantities are existing database defaults: egg 100 g, egg white 150 g,
+  // feta 30 g, rice flour 50 g. Milk 200 g and Semmel 60 g (bread default)
+  // are shown on the cards for her to correct; their macros are unknown.
+  { id: 'eggs', src: '/images/meal-eggs.jpg', label: 'Αυγά', detail: '100 g', items: [{ foodId: 'egg', grams: 100 }], slots: ['pre', 'dinner'] },
+  { id: 'egg-whites', src: '/images/meal-eggs.jpg', label: 'Ασπράδια', detail: '150 g', items: [{ foodId: 'egg-white', grams: 150 }], slots: ['pre', 'dinner'] },
+  { id: 'feta', src: '/images/meal-eggs.jpg', label: 'Φέτα', detail: '30 g', items: [{ foodId: 'feta', grams: 30 }], slots: ['pre', 'dinner'] },
+  { id: 'rice-flour-milk', src: '/images/meal-yogurt.jpg', label: 'Ρυζάλευρο με γάλα', detail: '50 g + 200 g γάλα', items: [{ foodId: 'rice-flour', grams: 50 }, { foodId: 'milk', grams: 200 }], slots: ['lunch', 'pre'], hasUnknown: true },
+  { id: 'semmel-egg', src: '/images/meal-eggs.jpg', label: 'Σεμελ με αυγό', detail: '1 σεμελ + 1 αυγό', items: [{ foodId: 'semmel', grams: 60 }, { foodId: 'egg', grams: 55 }], slots: ['pre'], hasUnknown: true },
+  { id: 'protein', src: '/images/meal-shake.jpg', label: 'Η πρωτεΐνη μου', detail: '30 g', items: [{ foodId: 'protein-powder', grams: 30 }], slots: ['snack'] },
+  { id: 'yogurt', src: '/images/meal-yogurt.jpg', label: 'Το γιαούρτι μου', detail: '200 g', items: [{ foodId: 'yogurt', grams: 200 }], slots: ['snack'] },
+  { id: 'chicken-raw', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο ωμό', detail: '150 g', items: [{ foodId: 'chicken-raw', grams: 150 }], slots: ['lunch'] },
+  { id: 'rice', src: '/images/meal-chicken.jpg', label: 'Ρύζι βρασμένο', detail: '150 g', items: [{ foodId: 'rice', grams: 150 }], slots: ['lunch'] },
+  { id: 'potato', src: '/images/meal-salmon.jpg', label: 'Πατάτα βρασμένη', detail: '150 g', items: [{ foodId: 'potato', grams: 150 }], slots: ['lunch'] },
+  { id: 'salmon', src: '/images/meal-salmon.jpg', label: 'Σολομός', detail: '150 g', items: [{ foodId: 'salmon', grams: 150 }], slots: ['lunch'] },
+  { id: 'eggs-feta', src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα', detail: '150 g + 40 g', items: [{ foodId: 'egg-white', grams: 150 }, { foodId: 'feta', grams: 40 }], slots: ['dinner', 'pre'] },
 ];
+
+function slotIcon(meal: Meal) {
+  switch (getMealSlotKind(meal)) {
+    case 'pre': return <Dumbbell size={17} />;
+    case 'lunch': return <Utensils size={17} />;
+    case 'snack': return <Cookie size={17} />;
+    case 'dinner': return <Moon size={17} />;
+    default: return <Utensils size={17} />;
+  }
+}
 
 export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardProps) {
   const { todayDate } = useApp();
   const { plan, dayState, refresh } = useMealPlan(date);
-  const [textOpen, setTextOpen] = useState(false);
-  const [textFeedback, setTextFeedback] = useState<string | null>(null);
+  const [openSlotId, setOpenSlotId] = useState<string | null>(null);
+  const [slotFeedback, setSlotFeedback] = useState<Record<string, string>>({});
   const [lastPreset, setLastPreset] = useState<{
-    label: string; prevMeals: Meal[]; prevEaten: Record<string, boolean>;
+    label: string; mealId: string; mealTitle: string;
+    prevMeals: Meal[]; prevEaten: Record<string, boolean>;
   } | null>(null);
 
   useEffect(() => {
@@ -66,18 +102,26 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
     };
   }, [refresh]);
 
-  useEffect(() => { setLastPreset(null); setTextFeedback(null); setTextOpen(false); }, [date]);
+  useEffect(() => {
+    setLastPreset(null);
+    setSlotFeedback({});
+    setOpenSlotId(null);
+  }, [date]);
 
   const isToday = date === todayDate;
   const { meals, eaten, templateId, freeText } = dayState;
   const targets = getMealTargets(date, templateId);
   const eatenTotal = eatenMacros(meals, eaten, plan.foods);
   const eatenCount = meals.filter((m) => eaten[m.id]).length;
-  const hasFreeText = freeText.trim().length > 0;
-  const textMealCounted = hasFreeText && eatenCount === 0;
-  const displayMealCount = eatenCount + (textMealCounted ? 1 : 0);
+  const hasLegacyFreeText = freeText.trim().length > 0;
+  const hasSlotFreeText = meals.some((m) => eaten[m.id] && (m.freeText ?? '').trim().length > 0);
+  const hasUnknownText = hasLegacyFreeText || hasSlotFreeText;
+  // Legacy day-level text (saved before per-slot text existed) still counts
+  // as one meal when nothing structured is marked eaten.
+  const legacyTextCounted = hasLegacyFreeText && eatenCount === 0;
+  const displayMealCount = eatenCount + (legacyTextCounted ? 1 : 0);
   const displayMealTotal = Math.max(meals.length, displayMealCount, 1);
-  const loggedMeals = meals.filter((m) => eaten[m.id] || m.items.length > 0);
+  const hasStructuredMacros = eatenTotal.kcal > 0 || eatenTotal.protein > 0;
 
   // Keep the day's stored totals in step automatically: logging food is
   // enough, Maria never has to press a separate "sync totals" button.
@@ -89,99 +133,112 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
     });
   };
 
-  const handleOneTapPreset = (preset: (typeof ONE_TAP_PRESETS)[number]) => {
-    if (meals.length === 0) return;
-    let idx = meals.findIndex((m) => getMealSlotKind(m) === preset.slot && !eaten[m.id]);
-    if (idx === -1) idx = meals.findIndex((m) => !eaten[m.id]);
-    if (idx === -1) idx = meals.findIndex((m) => getMealSlotKind(m) === preset.slot);
-    if (idx === -1) idx = 0;
-    let nextMeals = meals;
-    for (const it of preset.items) {
-      nextMeals = addOrIncrementMealItem(nextMeals, idx, it.foodId, it.grams);
-    }
-    const nextEaten = { ...eaten, [meals[idx].id]: true };
-    setLastPreset({ label: preset.label, prevMeals: meals, prevEaten: { ...eaten } });
+  const commitMeals = (nextMeals: Meal[], nextEaten: Record<string, boolean>) => {
     saveDayMeals(date, nextMeals);
-    if (!eaten[meals[idx].id]) setMealEaten(date, meals[idx].id, true);
-    recordFoodUsage(preset.items.map((it) => it.foodId));
+    for (const meal of nextMeals) {
+      if (!!nextEaten[meal.id] !== !!eaten[meal.id]) {
+        setMealEaten(date, meal.id, !!nextEaten[meal.id]);
+      }
+    }
     syncTotals(nextMeals, nextEaten);
     refresh();
+  };
+
+  const handlePresetInSlot = (
+    preset: (typeof ONE_TAP_PRESETS)[number],
+    mealIndex: number,
+  ) => {
+    const meal = meals[mealIndex];
+    if (!meal) return;
+    let nextMeals = meals;
+    for (const it of preset.items) {
+      nextMeals = addOrIncrementMealItem(nextMeals, mealIndex, it.foodId, it.grams);
+    }
+    const nextEaten = { ...eaten, [meal.id]: true };
+    setLastPreset({
+      label: preset.label,
+      mealId: meal.id,
+      mealTitle: meal.title,
+      prevMeals: meals,
+      prevEaten: { ...eaten },
+    });
+    commitMeals(nextMeals, nextEaten);
+    recordFoodUsage(preset.items.map((it) => it.foodId));
   };
 
   const undoLastPreset = () => {
     if (!lastPreset) return;
-    saveDayMeals(date, lastPreset.prevMeals);
-    for (const m of meals) {
-      const was = !!lastPreset.prevEaten[m.id];
-      if (!!eaten[m.id] !== was) setMealEaten(date, m.id, was);
-    }
-    syncTotals(lastPreset.prevMeals, lastPreset.prevEaten);
+    commitMeals(lastPreset.prevMeals, lastPreset.prevEaten);
     setLastPreset(null);
-    refresh();
   };
 
-  const removeItem = (mealIndex: number, mealId: string, foodId: string) => {
+  const removeItem = (mealIndex: number, foodId: string) => {
+    const meal = meals[mealIndex];
+    if (!meal) return;
     const nextMeals = removeMealItem(meals, mealIndex, foodId);
     const nextEaten = { ...eaten };
-    saveDayMeals(date, nextMeals);
-    if (nextMeals[mealIndex]?.items.length === 0 && eaten[mealId]) {
-      setMealEaten(date, mealId, false);
-      nextEaten[mealId] = false;
-    }
-    syncTotals(nextMeals, nextEaten);
-    refresh();
+    const stillHasContent =
+      nextMeals[mealIndex].items.length > 0 ||
+      (nextMeals[mealIndex].freeText ?? '').trim().length > 0;
+    if (!stillHasContent) nextEaten[meal.id] = false;
+    commitMeals(nextMeals, nextEaten);
   };
 
-  const handleFreeTextChange = (value: string) => {
-    setDayMealFreeText(date, value);
-    setTextFeedback(null);
-    refresh();
+  const handleSlotTextChange = (mealIndex: number, value: string) => {
+    const meal = meals[mealIndex];
+    if (!meal) return;
+    const nextMeals = meals.map((m, i) => (i === mealIndex ? { ...m, freeText: value } : m));
+    const nextEaten = { ...eaten };
+    // Writing what she ate in a slot marks that slot as eaten; clearing the
+    // text unmarks it again when no structured items remain.
+    nextEaten[meal.id] = value.trim().length > 0 || meal.items.length > 0;
+    setSlotFeedback((prev) => ({ ...prev, [meal.id]: '' }));
+    commitMeals(nextMeals, nextEaten);
   };
 
-  const convertFreeText = () => {
-    if (!hasFreeText) return;
-    const { matched, unmatched } = parseFreeMealTextOffline(freeText, plan.foods);
+  const convertSlotText = (mealIndex: number) => {
+    const meal = meals[mealIndex];
+    const text = (meal?.freeText ?? '').trim();
+    if (!meal || !text) return;
+    const { matched, unmatched } = parseFreeMealTextOffline(text, plan.foods);
     if (matched.length === 0) {
-      setTextFeedback('Το κείμενο έμεινε αποθηκευμένο όπως είναι.');
+      setSlotFeedback((prev) => ({
+        ...prev,
+        [meal.id]: 'Το κείμενο έμεινε αποθηκευμένο όπως είναι.',
+      }));
       return;
     }
-    let nextMeals = [...meals];
-    const nextEaten = { ...eaten };
+    let nextMeals = meals;
     for (const m of matched) {
-      let idx = m.slot ? nextMeals.findIndex((meal) => getMealSlotKind(meal) === m.slot) : -1;
-      if (idx === -1) idx = nextMeals.findIndex((meal) => getMealSlotKind(meal) === 'lunch');
-      if (idx === -1 && nextMeals.length > 0) idx = 0;
-      if (idx === -1) {
-        nextMeals = appendNewMeal(nextMeals, 'Γεύμα από κείμενο');
-        idx = nextMeals.length - 1;
-      }
-      nextMeals = addOrIncrementMealItem(nextMeals, idx, m.foodId, m.grams);
-      nextEaten[nextMeals[idx].id] = true;
+      nextMeals = addOrIncrementMealItem(nextMeals, mealIndex, m.foodId, m.grams);
     }
-    saveDayMeals(date, nextMeals);
-    for (const mealId of Object.keys(nextEaten)) {
-      if (nextEaten[mealId] && !eaten[mealId]) setMealEaten(date, mealId, true);
-    }
-    recordFoodUsage(matched.map((m) => m.foodId));
-    syncTotals(nextMeals, nextEaten);
-    setTextFeedback(
-      unmatched.length > 0
-        ? `✓ Προστέθηκαν ${matched.length} τρόφιμα. Μένουν ως κείμενο: ${unmatched.join(', ')}`
-        : `✓ Προστέθηκαν ${matched.length} τρόφιμα στα γεύματα.`,
+    // Matched foods are now structured items; only the unmatched remainder
+    // stays as text so nothing is double-counted as unknown.
+    nextMeals = nextMeals.map((m, i) =>
+      i === mealIndex ? { ...m, freeText: unmatched.join(', ') } : m,
     );
-    refresh();
+    const nextEaten = { ...eaten, [meal.id]: true };
+    commitMeals(nextMeals, nextEaten);
+    recordFoodUsage(matched.map((m) => m.foodId));
+    setSlotFeedback((prev) => ({
+      ...prev,
+      [meal.id]:
+        unmatched.length > 0
+          ? `✓ Προστέθηκαν ${matched.length} τρόφιμα. Μένουν ως κείμενο: ${unmatched.join(', ')}`
+          : `✓ Προστέθηκαν ${matched.length} τρόφιμα.`,
+    }));
   };
 
   const totalTile = (
     icon: React.ReactNode, label: string, value: string, sub: string, pct: number,
   ) => (
-    <div className="rounded-3xl border border-primary-300/25 bg-gradient-to-b from-[#3a0530]/90 to-[#24021d]/95 px-3 py-3 shadow-[0_0_16px_rgba(247,37,133,0.18)]">
+    <div className="min-w-0 rounded-3xl border border-primary-300/25 bg-gradient-to-b from-[#3a0530]/90 to-[#24021d]/95 px-3 py-3 shadow-[0_0_16px_rgba(247,37,133,0.18)]">
       <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary-200">
         {icon} {label}
       </div>
       <div className="mt-1 text-2xl font-extrabold leading-none text-white tabular-nums">{value}</div>
-      <div className="mt-1 text-[11px] text-gray-400 tabular-nums">{sub}</div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+      <div className="mt-1 break-words text-[11px] font-semibold text-primary-200/70 tabular-nums">{sub}</div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-primary-950/60 ring-1 ring-primary-300/20">
         <div
           className="h-full rounded-full bg-gradient-to-r from-primary-300 to-primary-500 shadow-[0_0_8px_rgba(247,37,133,0.8)] transition-all duration-500"
           style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
@@ -190,28 +247,35 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
     </div>
   );
 
+  const macroValue = (amount: number, suffix: string) =>
+    hasStructuredMacros ? `${formatAmount(amount)}${suffix}` : hasUnknownText ? '—' : `0${suffix}`;
+  const macroSub = (target: number, unit: string) => {
+    if (!hasStructuredMacros && hasUnknownText) return 'κείμενο, άγνωστα';
+    return `από ${formatAmount(target)} ${unit}${hasUnknownText ? ' · +κείμενο' : ''}`;
+  };
+
   return (
-    <div className="card space-y-4 p-4 animate-slide-up">
+    <div className="neon-panel min-w-0 space-y-4 p-4 animate-slide-up">
       {/* Totals, clear at a glance */}
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-extrabold text-white">
+        <h2 className="min-w-0 text-base font-extrabold text-white">
           {isToday ? 'Τι έφαγα σήμερα' : 'Τι έφαγα'}
         </h2>
-        <span className="rounded-full border border-primary-300/40 bg-primary-500/15 px-3 py-1 text-xs font-extrabold text-primary-100 tabular-nums">
+        <span className="shrink-0 rounded-full border border-primary-300/40 bg-primary-500/15 px-3 py-1 text-xs font-extrabold text-primary-100 tabular-nums">
           {displayMealCount}/{displayMealTotal} γεύματα
         </span>
       </div>
-      <div className={`grid gap-2 ${water !== undefined ? 'grid-cols-3' : 'grid-cols-2'}`}>
+      <div className={`grid min-w-0 gap-2 [&>*]:min-w-0 ${water !== undefined ? 'grid-cols-3' : 'grid-cols-2'}`}>
         {totalTile(
           <Flame size={13} />, 'Θερμίδες',
-          textMealCounted ? '—' : `${formatAmount(eatenTotal.kcal)}`,
-          textMealCounted ? 'κείμενο, άγνωστες' : `από ${formatAmount(targets.kcal)} kcal`,
+          macroValue(eatenTotal.kcal, ''),
+          macroSub(targets.kcal, 'kcal'),
           targets.kcal > 0 ? (eatenTotal.kcal / targets.kcal) * 100 : 0,
         )}
         {totalTile(
           <Beef size={13} />, 'Πρωτεΐνη',
-          textMealCounted ? '—' : `${formatAmount(eatenTotal.protein)}g`,
-          textMealCounted ? 'κείμενο, άγνωστη' : `από ${formatAmount(targets.protein)} g`,
+          macroValue(eatenTotal.protein, 'g'),
+          macroSub(targets.protein, 'g'),
           targets.protein > 0 ? (eatenTotal.protein / targets.protein) * 100 : 0,
         )}
         {water !== undefined && totalTile(
@@ -222,159 +286,233 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
         )}
       </div>
 
-      {/* One-tap photo presets: the primary way to log */}
-      <div>
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
-          Τα δικά μου · 1 πάτημα = καταγραφή
+      {/* Meal slots: tap a slot, get her foods + free text for that slot */}
+      <div className="space-y-2.5">
+        <p className="neon-section-label">
+          <Utensils size={14} /> Γεύματα · πάτα για επιλογές
         </p>
-        <div className="grid grid-cols-2 gap-2.5 min-w-0 [&>*]:min-w-0">
-          {ONE_TAP_PRESETS.map((preset) => {
-            const macros = preset.items.reduce(
-              (acc, it) => {
-                const m = itemMacros(it, plan.foods);
-                return { kcal: acc.kcal + m.kcal, protein: acc.protein + m.protein };
-              },
-              { kcal: 0, protein: 0 },
-            );
-            return (
+        {meals.map((meal, mealIndex) => {
+          const open = openSlotId === meal.id;
+          const isEaten = !!eaten[meal.id];
+          const macros = mealMacros(meal, plan.foods);
+          const slotText = meal.freeText ?? '';
+          const hasContent = meal.items.length > 0 || slotText.trim().length > 0;
+          const slotKind = getMealSlotKind(meal);
+          // Foods that belong to this slot first, the rest still one tap away.
+          const orderedPresets = [
+            ...ONE_TAP_PRESETS.filter((p) => p.slots.includes(slotKind)),
+            ...ONE_TAP_PRESETS.filter((p) => !p.slots.includes(slotKind)),
+          ];
+          return (
+            <div
+              key={meal.id}
+              className={`neon-inner min-w-0 overflow-hidden ${open ? 'border-primary-300/50 shadow-[0_0_18px_rgba(247,37,133,0.3)]' : ''}`}
+            >
               <button
-                key={preset.id}
                 type="button"
-                onClick={() => handleOneTapPreset(preset)}
-                aria-label={`Καταγραφή ${preset.label} ${preset.detail}`}
-                className="group relative overflow-hidden rounded-3xl border border-primary-300/35 text-left shadow-[0_0_18px_rgba(247,37,133,0.25)] transition-transform active:scale-[0.97]"
+                onClick={() => setOpenSlotId(open ? null : meal.id)}
+                aria-expanded={open}
+                aria-label={`${meal.title}, επιλογές και κείμενο`}
+                className="flex w-full min-w-0 items-center gap-3 px-3.5 py-3 text-left active:bg-primary-500/10"
               >
-                <img src={preset.src} alt="" loading="lazy" className="h-28 w-full object-cover" />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#24021d] via-[#4a0440]/35 to-transparent" />
-                <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_0_14px_rgba(247,37,133,0.9)]">
-                  <Plus size={17} strokeWidth={3} />
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-primary-100 ${
+                    isEaten && hasContent
+                      ? 'border-primary-200/80 bg-gradient-to-br from-[#FF4FA3] to-[#B5179E] shadow-[0_0_14px_rgba(247,37,133,0.65)]'
+                      : 'border-primary-300/30 bg-primary-500/12'
+                  }`}
+                >
+                  {isEaten && hasContent ? <Check size={18} strokeWidth={3} /> : slotIcon(meal)}
                 </span>
-                <span className="absolute inset-x-0 bottom-0 px-3 pb-2.5">
-                  <span className="block text-sm font-extrabold leading-tight text-white">{preset.label}</span>
-                  <span className="block text-[11px] font-semibold text-primary-200 tabular-nums">
-                    {preset.detail}
-                    {macros.kcal > 0
-                      ? ` · ${Math.round(macros.kcal)} kcal · ${Math.round(macros.protein)}g πρωτ.`
-                      : ' · kcal άγνωστα'}
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words text-sm font-extrabold leading-tight text-white">
+                    {meal.title}
+                  </span>
+                  <span className="mt-0.5 block break-words text-[11px] font-semibold text-primary-200/75 tabular-nums">
+                    {hasContent
+                      ? [
+                          meal.items.length > 0
+                            ? `${meal.items.length} τρόφιμα`
+                            : null,
+                          slotText.trim() ? 'κείμενο' : null,
+                          macros.kcal > 0
+                            ? `${formatAmount(macros.kcal)} kcal · ${formatAmount(macros.protein)}g πρωτ.`
+                            : 'kcal άγνωστα',
+                        ].filter(Boolean).join(' · ')
+                      : 'Επιλογές ή γράψε τι έφαγες'}
                   </span>
                 </span>
+                <ChevronDown
+                  size={17}
+                  className={`shrink-0 text-primary-300 transition-transform ${open ? 'rotate-180' : ''}`}
+                />
               </button>
-            );
-          })}
-        </div>
-        {lastPreset && (
-          <div className="mt-2.5 flex items-center justify-between rounded-2xl border border-primary-400/50 bg-primary-500/20 px-3.5 py-2.5 shadow-[0_0_14px_rgba(247,37,133,0.3)] animate-fade-in">
-            <span className="flex items-center gap-1.5 text-sm font-bold text-white">
-              <Check size={16} className="text-primary-300" /> Καταχωρήθηκε: {lastPreset.label}
-            </span>
-            <button
-              type="button"
-              onClick={undoLastPreset}
-              className="flex items-center gap-1 text-xs font-bold text-primary-100 underline underline-offset-2 active:scale-95"
-            >
-              <Undo2 size={13} /> Αναίρεση
-            </button>
-          </div>
-        )}
-      </div>
 
-      {/* Today's logged meals, simple list */}
-      <div>
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
-          Καταγραμμένα
-        </p>
-        {loggedMeals.length === 0 && !hasFreeText ? (
-          <p className="rounded-2xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-3 text-sm text-gray-400">
-            Τίποτα ακόμη. Πάτα ένα φαγητό από πάνω και τελείωσες.
-          </p>
-        ) : (
-          <div className="space-y-2">
-            {loggedMeals.map((meal) => {
-              const mi = meals.indexOf(meal);
-              const macros = mealMacros(meal, plan.foods);
-              return (
-                <div
-                  key={meal.id}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.04] px-3.5 py-2.5"
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-bold text-white">{meal.title}</span>
-                    <span className="text-[11px] text-gray-400 tabular-nums">
-                      {macros.kcal > 0
-                        ? `${formatAmount(macros.kcal)} kcal · ${formatAmount(macros.protein)}g πρωτ.`
-                        : 'kcal άγνωστα'}
-                    </span>
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {meal.items.map((item) => (
-                      <span
-                        key={item.foodId}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-primary-300/30 bg-primary-500/12 py-1 pl-2.5 pr-1 text-xs font-semibold text-primary-50"
-                      >
-                        {foodName(plan.foods, item.foodId)} {formatAmount(item.grams)}g
+              {open && (
+                <div className="min-w-0 space-y-3.5 border-t border-primary-300/20 px-3.5 pb-3.5 pt-3 animate-fade-in">
+                  {/* What is already logged in this slot */}
+                  {hasContent && (
+                    <div className="space-y-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-primary-200">
+                        Καταγραμμένα εδώ
+                      </p>
+                      {meal.items.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {meal.items.map((item) => (
+                            <span
+                              key={item.foodId}
+                              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-primary-300/30 bg-primary-500/12 py-1 pl-2.5 pr-1 text-xs font-semibold text-primary-50"
+                            >
+                              <span className="min-w-0 break-words">
+                                {foodName(plan.foods, item.foodId)} {formatAmount(item.grams)}g
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => removeItem(mealIndex, item.foodId)}
+                                aria-label={`Αφαίρεση ${foodName(plan.foods, item.foodId)} από ${meal.title}`}
+                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500/30 text-primary-100 active:scale-90"
+                              >
+                                <X size={11} />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {slotText.trim() && (
+                        <p className="whitespace-pre-wrap break-words rounded-2xl border border-primary-300/20 bg-primary-500/10 px-3 py-2 text-sm font-semibold text-white">
+                          {slotText.trim()}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* One-tap options for this slot */}
+                  <div>
+                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
+                      Τα δικά μου · 1 πάτημα = καταγραφή εδώ
+                    </p>
+                    <div className="grid grid-cols-2 gap-2.5 min-w-0 [&>*]:min-w-0">
+                      {orderedPresets.map((preset) => {
+                        const presetMacros = preset.items.reduce(
+                          (acc, it) => {
+                            const m = itemMacros(it, plan.foods);
+                            return { kcal: acc.kcal + m.kcal, protein: acc.protein + m.protein };
+                          },
+                          { kcal: 0, protein: 0 },
+                        );
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => handlePresetInSlot(preset, mealIndex)}
+                            aria-label={`Καταγραφή ${preset.label} ${preset.detail} στο ${meal.title}`}
+                            className="group relative min-w-0 overflow-hidden rounded-3xl border border-primary-300/35 text-left shadow-[0_0_18px_rgba(247,37,133,0.25)] transition-transform active:scale-[0.97]"
+                          >
+                            <img src={preset.src} alt="" loading="lazy" className="h-24 w-full object-cover" />
+                            <span className="absolute inset-0 bg-gradient-to-t from-[#24021d] via-[#4a0440]/35 to-transparent" />
+                            <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_0_14px_rgba(247,37,133,0.9)]">
+                              <Plus size={17} strokeWidth={3} />
+                            </span>
+                            <span className="absolute inset-x-0 bottom-0 min-w-0 px-3 pb-2.5">
+                              <span className="block break-words text-sm font-extrabold leading-tight text-white">
+                                {preset.label}
+                              </span>
+                              <span className="block break-words text-[11px] font-semibold text-primary-200 tabular-nums">
+                                {preset.detail}
+                                {presetMacros.kcal > 0
+                                  ? ` · ${Math.round(presetMacros.kcal)} kcal · ${Math.round(presetMacros.protein)}g πρωτ.${preset.hasUnknown ? ' + άγνωστα' : ''}`
+                                  : ' · kcal άγνωστα'}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {lastPreset?.mealId === meal.id && (
+                      <div className="mt-2.5 flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-primary-400/50 bg-primary-500/20 px-3.5 py-2.5 shadow-[0_0_14px_rgba(247,37,133,0.3)] animate-fade-in">
+                        <span className="flex min-w-0 items-center gap-1.5 text-sm font-bold text-white">
+                          <Check size={16} className="shrink-0 text-primary-300" />
+                          <span className="break-words">
+                            Καταχωρήθηκε: {lastPreset.label} · {lastPreset.mealTitle}
+                          </span>
+                        </span>
                         <button
                           type="button"
-                          onClick={() => removeItem(mi, meal.id, item.foodId)}
-                          aria-label={`Αφαίρεση ${foodName(plan.foods, item.foodId)}`}
-                          className="flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-gray-300 active:scale-90"
+                          onClick={undoLastPreset}
+                          className="flex shrink-0 items-center gap-1 text-xs font-bold text-primary-100 underline underline-offset-2 active:scale-95"
                         >
-                          <X size={11} />
+                          <Undo2 size={13} /> Αναίρεση
                         </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Free text for this exact slot */}
+                  <div>
+                    <label
+                      htmlFor={`meal-text-${meal.id}`}
+                      className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-primary-200"
+                    >
+                      <PencilLine size={13} className="text-primary-300" />
+                      Ή γράψε τι έφαγες
+                    </label>
+                    <textarea
+                      id={`meal-text-${meal.id}`}
+                      value={slotText}
+                      onChange={(e) => handleSlotTextChange(mealIndex, e.target.value)}
+                      placeholder="π.χ. τοστ με γαλοπούλα και μπανάνα…"
+                      aria-label={`Γράψε τι έφαγες, ${meal.title}`}
+                      rows={2}
+                      className="neon-input resize-y"
+                    />
+                    <div className="mt-2 flex min-w-0 items-center justify-between gap-2">
+                      <span className="min-w-0 break-words text-[11px] font-semibold text-primary-200/70">
+                        Αποθηκεύεται αυτόματα σε αυτό το γεύμα.
                       </span>
-                    ))}
+                      <button
+                        type="button"
+                        onClick={() => convertSlotText(mealIndex)}
+                        disabled={!slotText.trim()}
+                        className="neon-pill-on shrink-0 rounded-full px-3.5 py-1.5 text-xs disabled:opacity-40"
+                      >
+                        Μετατροπή σε τρόφιμα
+                      </button>
+                    </div>
+                    {slotFeedback[meal.id] && (
+                      <p className="mt-2 break-words text-xs font-semibold text-primary-100">
+                        {slotFeedback[meal.id]}
+                      </p>
+                    )}
                   </div>
                 </div>
-              );
-            })}
-            {hasFreeText && (
-              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] px-3.5 py-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-primary-200">Κείμενο</span>
-                <p className="mt-0.5 whitespace-pre-wrap text-sm text-gray-100">{freeText.trim()}</p>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Secondary: free-text add */}
-      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
-        <button
-          type="button"
-          onClick={() => setTextOpen((v) => !v)}
-          aria-expanded={textOpen}
-          className="flex w-full items-center justify-between px-3.5 py-3 text-left active:bg-white/[0.04]"
-        >
-          <span className="flex items-center gap-2 text-sm font-bold text-gray-100">
-            <PencilLine size={15} className="text-primary-300" /> Άλλο φαγητό, γράψε το
-          </span>
-          <ChevronDown size={16} className={`text-primary-300 transition-transform ${textOpen ? 'rotate-180' : ''}`} />
-        </button>
-        {textOpen && (
-          <div className="space-y-2.5 border-t border-white/[0.06] px-3.5 pb-3.5 pt-3 animate-fade-in">
-            <textarea
-              value={freeText}
-              onChange={(e) => handleFreeTextChange(e.target.value)}
-              placeholder="π.χ. τοστ με γαλοπούλα, μπανάνα, κοτόπουλο με ρύζι…"
-              aria-label="Ελεύθερο κείμενο φαγητού"
-              rows={3}
-              className="w-full resize-y rounded-2xl border border-white/10 bg-base-700/70 p-3 text-sm text-gray-100 placeholder-gray-500 focus:border-primary-400/50 focus:outline-none"
-            />
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-gray-400">Αποθηκεύεται αυτόματα.</span>
-              <button
-                type="button"
-                onClick={convertFreeText}
-                disabled={!hasFreeText}
-                className="rounded-full border border-primary-300/40 bg-primary-500/20 px-3.5 py-1.5 text-xs font-bold text-primary-100 disabled:opacity-40 active:scale-95"
-              >
-                Μετατροπή σε γεύματα
-              </button>
+              )}
             </div>
-            {textFeedback && <p className="text-xs font-semibold text-primary-100">{textFeedback}</p>}
-          </div>
-        )}
+          );
+        })}
       </div>
 
+      {/* Legacy day-level text from before per-slot text: kept visible and
+          editable, never silently dropped. */}
+      {hasLegacyFreeText && (
+        <div className="neon-inner min-w-0 px-3.5 py-3">
+          <p className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
+            <PencilLine size={13} className="text-primary-300" /> Κείμενο ημέρας
+          </p>
+          <textarea
+            value={freeText}
+            onChange={(e) => {
+              setDayMealFreeText(date, e.target.value);
+              refresh();
+            }}
+            aria-label="Κείμενο φαγητού ημέρας"
+            rows={2}
+            className="neon-input resize-y"
+          />
+          <p className="mt-1.5 text-[11px] font-semibold text-primary-200/70">
+            Παλιά καταγραφή χωρίς γεύμα. Μπορείς να την αφήσεις ή να την καθαρίσεις.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,7 +3,6 @@ import { RefreshCw, Utensils } from 'lucide-react';
 import FoodSheet from '@/components/FoodSheet';
 import MacroBar from '@/components/MacroBar';
 import MealEditor from '@/components/MealEditor';
-import ProgramCard from '@/components/ProgramCard';
 import { useApp } from '@/context/AppContext';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import {
@@ -42,8 +41,6 @@ export default function NutritionPlanView() {
 
   return (
     <div className="space-y-6">
-      <ProgramCard />
-
       <div className="space-y-3">
         <span className="label-sm block">ΓΕΥΜΑΤΑ ΠΡΟΤΥΠΩΝ</span>
         <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5">
