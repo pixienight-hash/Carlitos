@@ -124,6 +124,108 @@
   .toggle-knob-on {
     @apply translate-x-6;
   }
+
+  /* Inline expansions / popups: same magenta neon glass as the mockup cards,
+     never the old flat gray rows. Shared by Today panels, meals, sheets. */
+  .neon-panel {
+    @apply relative overflow-hidden rounded-3xl border border-primary-300/40 backdrop-blur-xl;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(247, 37, 133, 0.32), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 100% 110%, rgba(114, 9, 183, 0.28), transparent 70%),
+      linear-gradient(165deg, rgba(94, 21, 75, 0.92) 0%, rgba(59, 10, 48, 0.94) 55%, rgba(36, 6, 30, 0.96) 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 210, 235, 0.3),
+      0 0 24px rgba(247, 37, 133, 0.28),
+      0 18px 42px rgba(0, 0, 0, 0.48);
+  }
+
+  .neon-section-label {
+    @apply flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary-200;
+  }
+
+  .neon-section-label > svg {
+    @apply shrink-0 text-primary-300;
+    filter: drop-shadow(0 0 6px rgba(247, 37, 133, 0.8));
+  }
+
+  .neon-toggle {
+    @apply flex w-full items-center justify-between gap-3 rounded-2xl border border-primary-300/20 px-3.5 py-3 text-left transition-all duration-200 active:scale-[0.98];
+    background: linear-gradient(160deg, rgba(255, 143, 199, 0.08), rgba(59, 10, 48, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 210, 235, 0.14);
+  }
+
+  .neon-toggle-on {
+    @apply border-primary-300/70 text-white;
+    background: linear-gradient(120deg, rgba(247, 37, 133, 0.38), rgba(181, 23, 158, 0.3) 60%, rgba(114, 9, 183, 0.32));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 225, 243, 0.4),
+      0 0 16px rgba(247, 37, 133, 0.45);
+  }
+
+  .neon-pill {
+    @apply rounded-2xl border border-primary-300/20 px-2 py-2.5 text-xs font-extrabold text-primary-100/80 transition-all duration-200 active:scale-95;
+    background: linear-gradient(160deg, rgba(255, 143, 199, 0.07), rgba(59, 10, 48, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 210, 235, 0.12);
+  }
+
+  .neon-pill-on {
+    @apply border-primary-200/80 text-white;
+    background: linear-gradient(120deg, #FF4FA3, #F72585 55%, #B5179E);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+      0 0 16px rgba(247, 37, 133, 0.65);
+  }
+
+  .neon-input {
+    @apply w-full rounded-2xl border border-primary-300/30 px-3.5 py-3 text-sm font-semibold text-white placeholder-primary-200/40 transition-all focus:border-primary-300/80 focus:outline-none;
+    background: linear-gradient(160deg, rgba(36, 6, 30, 0.75), rgba(59, 10, 48, 0.6));
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 210, 235, 0.1);
+  }
+
+  .neon-input:focus {
+    box-shadow:
+      inset 0 2px 8px rgba(0, 0, 0, 0.4),
+      0 0 0 2px rgba(255, 79, 163, 0.35),
+      0 0 16px rgba(247, 37, 133, 0.4);
+  }
+
+  .neon-stepper {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary-300/40 text-lg font-extrabold text-white transition-all active:scale-90;
+    background: linear-gradient(150deg, rgba(247, 37, 133, 0.35), rgba(114, 9, 183, 0.3));
+    box-shadow: inset 0 1px 0 rgba(255, 225, 243, 0.35), 0 0 12px rgba(247, 37, 133, 0.35);
+  }
+
+  .neon-inner {
+    @apply rounded-2xl border border-primary-300/20;
+    background: linear-gradient(160deg, rgba(255, 143, 199, 0.07), rgba(36, 6, 30, 0.5));
+    box-shadow: inset 0 1px 0 rgba(255, 210, 235, 0.12);
+  }
+
+  /* Cycle day: glowing magenta ring, manual +/- (no auto-fill source). */
+  .neon-cycle-ring {
+    @apply relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full p-[3px];
+    background: conic-gradient(from 210deg, #FF8FC7, #F72585 35%, #7209B7 70%, #FF4FA3 100%);
+    box-shadow:
+      0 0 22px rgba(247, 37, 133, 0.65),
+      0 0 44px rgba(181, 23, 158, 0.35),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .neon-cycle-core {
+    @apply flex h-full w-full flex-col items-center justify-center rounded-full text-white;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(247, 37, 133, 0.45), transparent 70%),
+      linear-gradient(165deg, #4D0E3E, #24061E);
+    box-shadow: inset 0 1.5px 0 rgba(255, 210, 235, 0.35), inset 0 -8px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .neon-sheet {
+    @apply w-full max-w-md overflow-y-auto rounded-t-[2rem] border-t border-primary-300/50 backdrop-blur-xl;
+    background:
+      radial-gradient(ellipse 90% 45% at 50% -5%, rgba(247, 37, 133, 0.38), transparent 70%),
+      linear-gradient(180deg, rgba(77, 14, 62, 0.97), rgba(36, 6, 30, 0.98));
+    box-shadow: inset 0 1.5px 0 rgba(255, 210, 235, 0.3), 0 -12px 44px rgba(247, 37, 133, 0.3);
+  }
 }
 
 @layer utilities {
