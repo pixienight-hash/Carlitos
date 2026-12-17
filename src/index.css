@@ -222,7 +222,8 @@
 
   /* Mockup screens: photo-first hero + big neon stats, shared by Plan/Progress/Calendar/Profile/Workout */
   .photo-hero { @apply relative overflow-hidden rounded-3xl border border-primary-300/45; box-shadow: inset 0 1.5px 0 rgba(255,210,235,.3),0 0 28px rgba(247,37,133,.32),0 18px 42px rgba(0,0,0,.5); }
-  .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; }
+  .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; filter: saturate(1.18) contrast(1.05); }
+  .photo-hero > :not(img):not(.photo-hero-shade) { min-width: 0; }
   .photo-hero-shade { @apply absolute inset-0; background: linear-gradient(90deg,rgba(27,4,22,.94),rgba(77,14,62,.62) 58%,rgba(181,23,158,.18)),linear-gradient(0deg,rgba(27,4,22,.92),transparent 62%); }
   .neon-stat { @apply relative overflow-hidden rounded-3xl border border-primary-300/35 p-4 text-center; background: radial-gradient(ellipse 90% 70% at 50% -10%,rgba(247,37,133,.34),transparent 70%),linear-gradient(165deg,rgba(94,21,75,.92),rgba(36,6,30,.96)); box-shadow: inset 0 1.5px 0 rgba(255,210,235,.28),0 0 18px rgba(247,37,133,.22),0 14px 34px rgba(0,0,0,.42); }
   .neon-icon { @apply mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl border border-primary-300/45 text-primary-200; background: linear-gradient(145deg,rgba(247,37,133,.42),rgba(114,9,183,.32)); box-shadow: inset 0 1px 0 rgba(255,225,243,.4),0 0 14px rgba(247,37,133,.45); }
