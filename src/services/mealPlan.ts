@@ -446,6 +446,15 @@ export function saveTemplateMeals(date: string, templateId: MealTemplateId, meal
   }
 }
 
+// Inline template editing from Plan: saves the template only. Unlike
+// saveTemplateMeals it never resets today's logged meals, so editing the
+// plan cannot wipe what Maria already ate/logged today.
+export function saveTemplateMealsOnly(templateId: MealTemplateId, meals: Meal[]): void {
+  const plan = loadPlan();
+  plan.templates[templateId] = { ...plan.templates[templateId], meals };
+  savePlan(plan);
+}
+
 export function resetTemplate(templateId: MealTemplateId): void {
   const plan = loadPlan();
   plan.templates[templateId] = buildDefaultTemplates()[templateId];
