@@ -222,13 +222,13 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
         </div>
       </div>
 
-      <div className="flex-1 px-4 py-4 pb-24 space-y-4 min-w-0">
-        <div className="photo-hero min-h-[168px]">
+      <div className="flex-1 px-4 py-4 pb-24 space-y-3 min-w-0">
+        <div className="photo-hero min-h-[128px]">
           <img src={heroPhoto} alt="" />
           <div className="photo-hero-shade" />
-          <div className="relative flex min-h-[168px] flex-col justify-end p-5">
+          <div className="relative flex min-h-[128px] flex-col justify-end p-3.5">
             <span className="label-sm text-primary-200">{workout.dayEl}</span>
-            <h2 className="text-3xl font-extrabold leading-tight text-white">{workout.nameEl}</h2>
+            <h2 className="text-2xl font-extrabold leading-tight text-white">{workout.nameEl}</h2>
             {totalExercises > 0 && <p className="mt-1 text-sm font-bold text-primary-100">{completedCount}/{totalExercises} ασκήσεις · {progressPct}%</p>}
           </div>
         </div>
@@ -265,7 +265,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
         {/* Progress bar */}
         {totalExercises > 0 && (
-          <div className="neon-panel p-4">
+          <div className="neon-panel p-3">
             <div className="flex items-center justify-between mb-2">
               <span className="label-sm">ΠΡΟΟΔΟΣ ΠΡΟΠΟΝΗΣΗΣ</span>
               <span className="text-sm font-extrabold text-primary-200 tabular-nums">
@@ -282,7 +282,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
         )}
 
         {showPostWorkout && (
-          <section className="photo-hero p-5 animate-slide-up" aria-label="Μετά την προπόνηση">
+          <section className="photo-hero p-3.5 animate-slide-up" aria-label="Μετά την προπόνηση">
             <img src="/images/meal-shake.jpg" alt="" />
             <div className="photo-hero-shade" />
             <div className="relative space-y-3">
@@ -324,14 +324,14 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
         {/* Notes */}
         {workout.notesEl && (
-          <div className="neon-panel p-4">
+          <div className="neon-panel p-3">
             <span className="label-sm mb-2 block">ΣΗΜΕΙΩΣΕΙΣ</span>
             <p className="text-sm text-primary-100/85">{workout.notesEl}</p>
           </div>
         )}
 
         {/* Cardio section (always shown, including rest and cardio-only days) */}
-        <div className="neon-panel p-4 space-y-4">
+        <div className="neon-panel p-3 space-y-3">
           <div className="flex items-center justify-between">
             <span className="label-sm">CARDIO</span>
             <Bike size={16} className="text-primary-300" />

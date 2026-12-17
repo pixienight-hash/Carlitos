@@ -86,7 +86,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         </div>
       </div>
 
-      <div className="px-4 py-4 space-y-4">
+      <div className="px-4 py-4 space-y-3">
         {dayWorkout && (
           <div className="space-y-2">
             <span className="label-sm">ΠΡΟΠΟΝΗΣΗ ΗΜΕΡΑΣ</span>
@@ -121,7 +121,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         <DayMealsCard date={date} />
 
         {/* Mood */}
-        <div className="neon-panel p-4">
+        <div className="neon-panel p-3">
           <p className="text-sm text-primary-100/85 mb-3 text-center">Διάθεση</p>
           <MoodPicker
             value={entry.mood}

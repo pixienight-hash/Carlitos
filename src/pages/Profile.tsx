@@ -325,10 +325,10 @@ export default function Profile() {
   return (
     <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
       <div className="safe-top px-4 pt-6 pb-4">
-        <div className="photo-hero min-h-[150px]">
+        <div className="photo-hero min-h-[118px]">
           <img src="/images/meal-yogurt.jpg" alt="" />
           <div className="photo-hero-shade" />
-          <div className="relative flex min-h-[150px] flex-col justify-end p-5">
+          <div className="relative flex min-h-[118px] flex-col justify-end p-3.5">
             <span className="label-sm text-primary-200">MARIA</span>
             <h1 className="screen-title">Carlito.</h1>
             <p className="text-sm font-semibold text-primary-100/90">Προφίλ &amp; ρυθμίσεις</p>
@@ -336,7 +336,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="px-4 space-y-4">
+      <div className="px-4 space-y-3">
         {/* Quick stats */}
         <div className="grid grid-cols-4 gap-2 animate-slide-up">
           <div className="neon-stat !p-3">
@@ -386,7 +386,7 @@ export default function Profile() {
 
         {showSettings && (<>
         {/* Weekly Exercise Targets ("Στόχοι εβδομάδας") */}
-        <div className="animate-slide-up neon-panel p-4 space-y-3" style={{ animationDelay: '175ms' }}>
+        <div className="animate-slide-up neon-panel p-3 space-y-3" style={{ animationDelay: '175ms' }}>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Dumbbell size={16} className="text-primary-400 shrink-0" />
@@ -795,7 +795,7 @@ export default function Profile() {
             <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showPrivacy ? 'rotate-90' : ''}`} />
           </button>
           {showPrivacy && (
-            <div className="neon-panel p-4 animate-fade-in">
+            <div className="neon-panel p-3 animate-fade-in">
               <p className="text-xs text-primary-100/85 leading-relaxed">
                 Τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σου. Αν ενεργοποιήσεις τον συγχρονισμό,
                 αντίγραφο αποθηκεύεται στον ιδιωτικό σου λογαριασμό ώστε να βλέπεις τα ίδια δεδομένα
@@ -816,7 +816,7 @@ export default function Profile() {
             <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showInfo ? 'rotate-90' : ''}`} />
           </button>
           {showInfo && (
-            <div className="neon-panel p-4 animate-fade-in space-y-2">
+            <div className="neon-panel p-3 animate-fade-in space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-primary-200/60">Εφαρμογή</span>
                 <span className="text-xs text-primary-100/85 font-medium">CARLITO</span>
@@ -848,7 +848,7 @@ export default function Profile() {
             <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showReset ? 'rotate-90' : ''}`} />
           </button>
           {showReset && (
-            <div className="neon-panel p-4 animate-fade-in">
+            <div className="neon-panel p-3 animate-fade-in">
               <p className="text-xs text-primary-100/85 mb-3">
                 Όλα τα δεδομένα θα διαγραφούν μόνιμα. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
               </p>
