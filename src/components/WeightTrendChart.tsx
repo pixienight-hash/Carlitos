@@ -133,7 +133,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
     const weights = points.map((p) => p.weight);
     const rawMin = Math.min(...weights);
     const rawMax = Math.max(...weights);
-    const targetWeight = 65;
+    const targetWeight = 63;
     const showTargetLine = rawMin - targetWeight <= 10 && targetWeight - rawMax <= 10;
 
     const minYBase = showTargetLine ? Math.min(rawMin, targetWeight) : rawMin;
@@ -160,7 +160,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
       .attr('stroke', 'rgba(255,255,255,0.06)')
       .attr('stroke-dasharray', '3 3');
 
-    // Target reference line at 65 kg when close to data
+    // Trimester target reference line at 63 kg (final goal 59 kg) when close to data
     if (showTargetLine) {
       const targetY = yScale(targetWeight);
       g.append('line')
@@ -180,7 +180,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
         .attr('fill', '#6EE7B7')
         .attr('font-size', '9px')
         .attr('font-weight', '600')
-        .text('Στόχος 65 kg');
+        .text('Στόχος τριμήνου 63 kg');
     }
 
     // Y Axis
@@ -318,8 +318,8 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
           </div>
           <p className="text-[11px] text-primary-200/60 mt-0.5 tabular-nums">
             {avgDailyWeight !== null
-              ? `Μ.ό. 7ημ ημερολογίου: ${avgDailyWeight.toFixed(1)} kg · Στόχος: 64–65 kg`
-              : 'Στόχος: 64–65 kg · από ιστορικό μετρήσεων σώματος'}
+              ? `Μ.ό. 7ημ ημερολογίου: ${avgDailyWeight.toFixed(1)} kg · Στόχος τριμήνου: 63 kg · τελικός 59 kg`
+              : 'Στόχος τριμήνου: 63 kg · τελικός 59 kg · από ιστορικό μετρήσεων σώματος'}
           </p>
         </div>
 

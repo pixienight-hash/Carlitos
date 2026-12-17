@@ -23,7 +23,7 @@ function daysBetween(start: string, end: string): number {
   return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000);
 }
 
-/** First number (or midpoint of a range like "64–65") in a label. */
+/** First number (or midpoint of a range) in a label. */
 function parseLabel(label: string): number | null {
   const nums = label.replace(/,/g, '.').match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
   if (!nums.length) return null;
@@ -227,6 +227,7 @@ export default function GoalsSection() {
   const { todayDate: today, todayEntry, allEntries, updateTodayEntry } = useApp();
   const [revision, setRevision] = useState(0);
   const [scanModalOpen, setScanModalOpen] = useState(false);
+  const [confirmStart, setConfirmStart] = useState(false);
 
   const data = useMemo(() => computeAllGoals(today), [today, revision]);
   const { config, milestones, goals, measurementGoals, exerciseGoals, kneeGoals, bodyCompositionRows, latestScan, allScans } = data;
@@ -245,7 +246,7 @@ export default function GoalsSection() {
   const currentWeightDate = useEntryWeight ? latestEntryWeight.date : latestScan?.date;
 
   const weightTl = timelineInfo(
-    { start: 69, target: 65, unit: 'kg' },
+    { start: 69, target: 63, unit: 'kg' },
     currentWeight ?? null,
     elapsedDays,
   );
@@ -379,6 +380,42 @@ export default function GoalsSection() {
           και το μικρό βήμα κάθε εβδομάδας.
         </p>
 
+        {!confirmStart ? (
+          <button
+            type="button"
+            onClick={() => setConfirmStart(true)}
+            className="mt-3 w-full rounded-2xl bg-[linear-gradient(90deg,#F72585,#B5179E)] px-4 py-3 text-base font-extrabold text-white shadow-[0_0_24px_rgba(247,37,133,.55)] transition active:scale-[0.98]"
+          >
+            ▶ Έναρξη προγράμματος
+          </button>
+        ) : (
+          <div className="mt-3 rounded-2xl border border-pink-300/40 bg-black/30 p-3 text-center">
+            <p className="text-sm font-bold text-white">Ξεκινάς το πρόγραμμα σήμερα;</p>
+            <p className="mt-0.5 text-[11px] text-pink-100/70">Η έναρξη θα οριστεί σήμερα και οι στόχοι 3 μηνών θα μετρούν από εδώ.</p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => { saveGoalsConfig({ startDate: today }); setConfirmStart(false); setRevision((r) => r + 1); }}
+                className="rounded-xl bg-[linear-gradient(90deg,#F72585,#B5179E)] px-3 py-2.5 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,.5)] transition active:scale-[0.98]"
+              >
+                Ναι, έναρξη
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmStart(false)}
+                className="rounded-xl border border-white/20 bg-white/5 px-3 py-2.5 text-sm font-bold text-pink-100 transition active:scale-[0.98]"
+              >
+                Άκυρο
+              </button>
+            </div>
+          </div>
+        )}
+        {elapsedDays >= 0 && (
+          <p className="mt-2 text-center text-[11px] font-semibold text-pink-100/70">
+            Έναρξη: {formatShortDate(config.startDate)} · Εβδομάδα {weekNo}/13 · Λήξη {formatShortDate(milestones.month3Date)}
+          </p>
+        )}
+
         <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-[10px] leading-tight text-pink-100/60">
           {[
             ['Μήνας 1', milestones.month1Date],
@@ -429,15 +466,15 @@ export default function GoalsSection() {
           remaining={
             currentWeight === undefined
               ? 'Χρειάζεται μέτρηση'
-              : currentWeight <= 65
-                ? '✓ Μέσα στον στόχο 64–65 kg'
-                : `Μένουν ${num(currentWeight - 65)} kg για τα 65 kg`
+              : currentWeight <= 63
+                ? '✓ Στόχος τριμήνου 63 kg επιτεύχθηκε'
+                : `Μένουν ${num(currentWeight - 63)} kg για τα 63 kg`
           }
           expected={weightTl.expectedLabel}
           deviation={weightTl.deviation}
           milestones={weightTl.milestoneLabels}
           weekly={weightTl.weeklyLabel}
-          source={`Πλάνο 69 → 64–65 kg${currentWeightDate ? ` · μέτρηση ${formatShortDate(currentWeightDate)}` : ''}`}
+          source={`Τρίμηνο 69 → 63 kg · τελικός στόχος 59 kg${currentWeightDate ? ` · μέτρηση ${formatShortDate(currentWeightDate)}` : ''}`}
         >
           <button
             type="button"
