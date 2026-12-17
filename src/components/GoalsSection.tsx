@@ -93,7 +93,7 @@ function Ring({ pct, size = 76 }: { pct: number; size?: number }) {
   const c = 2 * Math.PI * r;
   const filled = (clamp(pct) / 100) * c;
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} aria-label={`Πρόοδος ${clamp(pct)}%`}>
+    <div className="relative max-w-full shrink-0" style={{ width: size, height: size, maxWidth: '100%' }} aria-label={`Πρόοδος ${clamp(pct)}%`}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="rgba(27,4,22,.72)" stroke="rgba(255,255,255,.14)" strokeWidth="7" />
         <circle
@@ -153,7 +153,7 @@ function GoalCard(p: GoalCardProps) {
         )}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,4,22,.05),rgba(27,4,22,.88))]" />
         <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-2">
-          <h3 className="min-w-0 break-words text-sm font-extrabold leading-tight text-white">{p.title}</h3>
+          <h3 className="min-w-0 break-words text-[13px] font-extrabold leading-tight text-white">{p.title}</h3>
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-pink-300/40 bg-[#2A0720]/80 text-pink-200 shadow-[0_0_12px_rgba(255,79,163,.4)]">
             {p.icon}
           </span>
@@ -168,7 +168,7 @@ function GoalCard(p: GoalCardProps) {
           <span className="font-semibold tabular-nums">{p.target}</span>
         </p>
         {p.remaining && (
-          <p className="rounded-full border border-pink-300/35 bg-pink-500/15 px-2.5 py-0.5 text-[11px] font-extrabold leading-snug text-pink-100">
+          <p className="max-w-full break-words rounded-2xl border border-pink-300/35 bg-pink-500/15 px-2 py-0.5 text-[10px] font-extrabold leading-snug text-pink-100">
             {p.remaining}
           </p>
         )}
@@ -178,12 +178,12 @@ function GoalCard(p: GoalCardProps) {
           </p>
         )}
         {p.deviation && (
-          <p className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold leading-snug ${toneClass[p.deviation.tone]}`}>
+          <p className={`max-w-full break-words rounded-2xl border px-2 py-0.5 text-[10px] font-bold leading-snug ${toneClass[p.deviation.tone]}`}>
             {p.deviation.label}
           </p>
         )}
         {p.milestones && (
-          <div className="mt-1 grid w-full grid-cols-3 gap-1 text-[10px] leading-tight text-pink-100/60">
+          <div className="mt-1 grid w-full min-w-0 grid-cols-3 gap-1 text-[9px] [&>*]:min-w-0 leading-tight text-pink-100/60">
             {p.milestones.map((m, i) => (
               <span key={i} className="min-w-0 rounded-lg bg-black/30 px-1 py-1">
                 Μήνας {i + 1}
@@ -204,7 +204,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2.5">
       <h3 className="px-1 text-xs font-extrabold uppercase tracking-[0.16em] text-pink-200/80">{title}</h3>
-      <div className="grid grid-cols-2 items-stretch gap-3">{children}</div>
+      <div className="grid min-w-0 grid-cols-2 items-stretch gap-2.5 [&>*]:min-w-0 sm:gap-3">{children}</div>
     </section>
   );
 }
@@ -369,7 +369,7 @@ export default function GoalsSection() {
         <div className="flex items-center gap-2.5">
           <Target className="text-pink-300" size={22} />
           <h2 className="text-xl font-extrabold text-white">Στόχοι</h2>
-          <span className="ml-auto rounded-full border border-pink-300/35 bg-pink-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-pink-100">
+          <span className="ml-auto max-w-full break-words rounded-2xl border border-pink-300/35 bg-pink-500/15 px-2 py-0.5 text-[10px] font-extrabold text-pink-100">
             {elapsedDays < 0
               ? `Ξεκινά σε ${Math.abs(elapsedDays)} μέρες`
               : `Εβδομάδα ${weekNo}/13`}
@@ -516,7 +516,7 @@ export default function GoalsSection() {
         <GoalCard
           icon={<Beef size={17} />}
           photo="/images/foods/protein-shake.jpg"
-          title="Πρωτεΐνη σήμερα"
+          title="Πρωτεΐνη"
           current={`${num(proteinToday, 0)} g`}
           target={`${mealTargets.protein} g`}
           progress={mealTargets.protein > 0 ? (proteinToday / mealTargets.protein) * 100 : 0}
@@ -527,7 +527,7 @@ export default function GoalsSection() {
         />
         <GoalCard
           icon={<Droplets size={17} />}
-          title="Νερό σήμερα"
+          title="Νερό"
           current={`${num(todayEntry.water, 2)} L`}
           target={`${num(todayEntry.waterGoal)} L`}
           progress={todayEntry.waterGoal > 0 ? (todayEntry.water / todayEntry.waterGoal) * 100 : 0}
@@ -552,7 +552,7 @@ export default function GoalsSection() {
         <GoalCard
           icon={<Dumbbell size={17} />}
           photo="/images/hero-dumbbells.jpg"
-          title="Προπονήσεις εβδομάδας"
+          title="Προπονήσεις"
           current={`${workoutsThisWeek}`}
           target="3+"
           progress={(workoutsThisWeek / 3) * 100}
@@ -563,7 +563,7 @@ export default function GoalsSection() {
         />
         <GoalCard
           icon={<BookOpen size={17} />}
-          title="Γερμανικά σήμερα"
+          title="Γερμανικά"
           current={`${germanToday}/3`}
           target="3/3"
           progress={(germanToday / 3) * 100}

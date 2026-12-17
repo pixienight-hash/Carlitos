@@ -348,9 +348,9 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
                                   </p>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-1">
-                                  <button type="button" disabled={item.grams <= 10} onClick={() => changeItemGrams(mealIndex, item.foodId, item.grams - 10)} aria-label={`Μείωση ${name} κατά 10 γραμμάρια`} className="neon-stepper disabled:opacity-35"><Minus size={14} /></button>
-                                  <span className="w-14 text-center text-sm font-extrabold text-white tabular-nums">{formatAmount(item.grams)}g</span>
-                                  <button type="button" onClick={() => changeItemGrams(mealIndex, item.foodId, item.grams + 10)} aria-label={`Αύξηση ${name} κατά 10 γραμμάρια`} className="neon-stepper"><Plus size={14} /></button>
+                                  <button type="button" disabled={item.grams <= 10} onClick={() => changeItemGrams(mealIndex, item.foodId, item.grams - 10)} aria-label={`Μείωση ${name} κατά 10 γραμμάρια`} className="neon-stepper !h-9 !w-9 disabled:opacity-35"><Minus size={14} /></button>
+                                  <span className="w-11 shrink-0 text-center text-sm font-extrabold text-white tabular-nums">{formatAmount(item.grams)}g</span>
+                                  <button type="button" onClick={() => changeItemGrams(mealIndex, item.foodId, item.grams + 10)} aria-label={`Αύξηση ${name} κατά 10 γραμμάρια`} className="neon-stepper !h-9 !w-9"><Plus size={14} /></button>
                                   <button type="button" onClick={() => removeItem(mealIndex, item.foodId)} aria-label={`Αφαίρεση ${name} από ${meal.title}`} className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-500/25 text-primary-100 active:scale-90"><X size={14} /></button>
                                 </div>
                               </div>

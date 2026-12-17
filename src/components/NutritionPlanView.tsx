@@ -153,11 +153,11 @@ export default function NutritionPlanView() {
                                     disabled={item.grams <= 10}
                                     onClick={() => commit(updateMealItemGrams(template.meals, mealIndex, item.foodId, Math.max(10, item.grams - 10)))}
                                     aria-label={`Μείωση ${name} κατά 10 γραμμάρια`}
-                                    className="neon-stepper disabled:opacity-35"
+                                    className="neon-stepper !h-9 !w-9 disabled:opacity-35"
                                   >
                                     <Minus size={14} />
                                   </button>
-                                  <span className="w-14 text-center text-sm font-extrabold text-white tabular-nums">{formatAmount(item.grams)}g</span>
+                                  <span className="w-11 shrink-0 text-center text-sm font-extrabold text-white tabular-nums">{formatAmount(item.grams)}g</span>
                                   <button
                                     type="button"
                                     onClick={() => commit(updateMealItemGrams(template.meals, mealIndex, item.foodId, item.grams + 10))}

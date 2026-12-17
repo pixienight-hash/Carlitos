@@ -271,7 +271,7 @@ export default function FeedbackExportCard() {
                   <button
                     type="button"
                     onClick={() => handleCopyPart(part.index, part.text)}
-                    className={`flex-1 min-w-[110px] py-2.5 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ease-spring active:translate-y-0.5 ${
+                    className={`min-w-0 flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ease-spring active:translate-y-0.5 ${
                       copiedPart === part.index
                         ? 'bg-gradient-to-b from-secondary-400 to-secondary-500 text-white shadow-[0_4px_0_#047857,0_8px_18px_rgba(52,211,153,0.3)]'
                         : 'btn-primary py-2.5'

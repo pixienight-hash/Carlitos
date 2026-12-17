@@ -21,7 +21,7 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
         aria-label="Κύρια πλοήγηση"
         className="pointer-events-auto max-w-xl mx-auto glass rounded-3xl border border-primary-400/40 shadow-[inset_0_1px_0_rgba(255,190,225,0.25),0_0_24px_rgba(247,37,133,0.3),0_14px_38px_rgba(0,0,0,0.58)]"
       >
-        <div className="flex items-center justify-around px-1.5 py-1.5">
+        <div className="flex min-w-0 items-stretch justify-around px-1 py-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = active === item.screen;
@@ -29,12 +29,12 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
               <button
                 key={item.screen}
                 onClick={() => onChange(item.screen)}
-                className="flex flex-col items-center justify-center gap-0.5 py-1 px-2 min-w-[54px] tap-target transition-all duration-200 ease-spring active:scale-90 group"
+                className="flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1 transition-all duration-200 ease-spring active:scale-90 group"
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
               >
                 <div
-                  className={`relative px-3.5 py-1.5 rounded-2xl transition-all duration-200 ease-spring ${
+                  className={`relative max-w-full px-2.5 py-1.5 rounded-2xl transition-all duration-200 ease-spring ${
                     isActive
                       ? 'bg-gradient-to-br from-primary-400/45 to-fuchsia-600/35 border border-primary-300/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_18px_rgba(247,37,133,0.55)] -translate-y-0.5'
                       : 'border border-transparent group-hover:bg-white/[0.06]'
@@ -51,7 +51,7 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
                   />
                 </div>
                 <span
-                  className={`text-[10px] tracking-tight transition-colors duration-200 ${
+                  className={`max-w-full truncate text-[10px] tracking-tight transition-colors duration-200 ${
                     isActive ? 'font-bold text-primary-200' : 'font-medium text-gray-400 group-hover:text-gray-200'
                   }`}
                 >

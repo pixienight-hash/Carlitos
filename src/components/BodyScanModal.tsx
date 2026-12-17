@@ -160,7 +160,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-gradient-to-b from-base-700/95 to-base-800 border border-primary-200/15 p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,232,242,0.12),0_24px_60px_rgba(0,0,0,0.65)] animate-scale-in"
+        className="w-full min-w-0 max-w-full sm:max-w-md max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-gradient-to-b from-base-700/95 to-base-800 border border-primary-200/15 p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,232,242,0.12),0_24px_60px_rgba(0,0,0,0.65)] animate-scale-in"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

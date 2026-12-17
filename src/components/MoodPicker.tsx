@@ -19,7 +19,7 @@ function NeonFace({ level, selected }: { level: MoodLevel; selected: boolean }) 
     fire: 'M14 24 Q20 33 26 24',
   };
   return (
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"
+    <svg width="34" height="34" className="mx-auto h-auto max-w-full" viewBox="0 0 40 40" fill="none" aria-hidden="true"
       style={selected ? { filter: 'drop-shadow(0 0 7px rgba(247,37,133,0.95))' } : undefined}>
       <circle cx="20" cy="20" r="16" stroke={stroke} strokeWidth={selected ? 2.4 : 1.7} />
       {level === 'happy' || level === 'fire' ? (
@@ -42,7 +42,7 @@ export default function MoodPicker({ value, onChange }: MoodPickerProps) {
   const selectedOption = moodOptions.find((m) => m.level === value);
   return (
     <div>
-      <div className="flex items-center justify-between">
+      <div className="flex min-w-0 items-center justify-between gap-1">
         {moodOptions.map((option) => {
           const isSelected = value === option.level;
           return (
@@ -52,7 +52,7 @@ export default function MoodPicker({ value, onChange }: MoodPickerProps) {
               onClick={() => onChange(option.level)}
               aria-label={option.labelEl}
               aria-pressed={isSelected}
-              className={`rounded-full p-0.5 transition-all duration-200 ease-spring active:scale-90 ${
+              className={`flex min-h-[44px] min-w-0 flex-1 items-center justify-center rounded-full p-0.5 transition-all duration-200 ease-spring active:scale-90 ${
                 isSelected ? 'scale-110 bg-primary-500/15 shadow-[0_0_16px_rgba(247,37,133,0.55)]' : 'opacity-80 hover:opacity-100'
               }`}
             >

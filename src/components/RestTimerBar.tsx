@@ -16,7 +16,7 @@ export default function RestTimerBar() {
       className="fixed inset-x-0 z-50 px-4 pointer-events-none"
       style={{ bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px))' }}
     >
-      <div className="mx-auto max-w-md pointer-events-auto card border-primary-400/30 p-3 flex items-center gap-2 animate-slide-up shadow-xl shadow-black/40">
+      <div className="mx-auto w-full min-w-0 max-w-full sm:max-w-md pointer-events-auto card border-primary-400/30 p-3 flex items-center gap-2 animate-slide-up shadow-xl shadow-black/40">
         <div className="flex-1 min-w-0">
           <p className="label-sm">ΔΙΑΛΕΙΜΜΑ · {timer.label}</p>
           <p className="text-xl font-bold tabular-nums text-gray-100">{formatClock(leftMs)}</p>

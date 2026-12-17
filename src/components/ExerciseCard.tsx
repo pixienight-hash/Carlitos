@@ -361,7 +361,7 @@ export default function ExerciseCard({
 
       {/* Per-Set Inputs */}
       <div className="border-t border-primary-300/15 px-4 py-3 space-y-2">
-        <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-center text-[10px] font-semibold uppercase tracking-wide text-primary-200/60">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] gap-2 items-center text-[10px] font-semibold uppercase tracking-wide text-primary-200/60">
           <span className="w-16">Σετ</span>
           <span>kg</span>
           <span>Επαναλήψεις</span>
@@ -374,7 +374,7 @@ export default function ExerciseCard({
           const repsPlaceholder = safeStr(targetSet?.reps) || exercise.reps || 'επ.';
 
           return (
-            <div key={setNum} className="grid grid-cols-[auto_1fr_1fr] gap-2 items-center">
+            <div key={setNum} className="grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] gap-2 items-center">
               <button
                 type="button"
                 onClick={() => handleSetToggle(idx)}

@@ -35,7 +35,7 @@ export default function ProgressRing({
   const strokePaint = gradientColors ? `url(#${gradId})` : color;
 
   return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+    <div className="relative inline-flex max-w-full items-center justify-center" style={{ width: size, height: size, maxWidth: '100%' }}>
       {glow && (
         <div
           className="absolute inset-2 rounded-full blur-xl opacity-35 pointer-events-none transition-opacity duration-500"
@@ -49,7 +49,7 @@ export default function ProgressRing({
       <svg
         width={size}
         height={size}
-        className="-rotate-90 relative"
+        className="relative h-auto max-w-full -rotate-90"
         style={glow ? { filter: `drop-shadow(0 0 10px ${color}40)` } : undefined}
       >
         {gradientColors && (

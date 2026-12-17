@@ -50,7 +50,7 @@ export default function WorkoutCard({
         }`}
       >
         <div className="flex items-stretch">
-          <div className="relative w-28 shrink-0 overflow-hidden">
+          <div className="relative w-24 shrink-0 sm:w-28 overflow-hidden">
             <img
               src={photo}
               alt=""
@@ -83,7 +83,7 @@ export default function WorkoutCard({
   return (
     <button
       onClick={onClick}
-      className={`relative w-full text-left card card-hover overflow-hidden group min-h-[168px] ${
+      className={`relative w-full text-left card card-hover overflow-hidden group min-h-[132px] ${
         highlighted
           ? 'border-primary-300/60 ring-1 ring-primary-400/40 shadow-[0_0_28px_rgba(247,37,133,0.4)]'
           : ''
@@ -97,16 +97,16 @@ export default function WorkoutCard({
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#2b021f]/95 via-fuchsia-950/70 to-fuchsia-900/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1b0416]/90 via-transparent to-transparent" />
-      <div className="relative flex min-h-[168px] flex-col justify-end p-5">
+      <div className="relative flex min-h-[132px] min-w-0 flex-col justify-end p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="label-sm text-primary-200">{workout.dayEl}</span>
           {badge && (
             <span className="chip chip-active text-[10px] py-0.5 px-2.5 shrink-0">{badge}</span>
           )}
         </div>
-        <div className="mt-1 flex items-end justify-between gap-3">
+        <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-2xl font-extrabold leading-tight text-white drop-shadow">
+            <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow">
               {workout.nameEl}
             </h3>
             <div className="mt-1 flex items-center gap-2 text-sm text-primary-100/90">
@@ -123,7 +123,7 @@ export default function WorkoutCard({
           {(actionLabel || progressLabel) && (
             <div className="flex items-center gap-2 shrink-0">
               {actionLabel && (
-                <span className="rounded-full bg-gradient-to-r from-primary-400 to-fuchsia-500 px-4 py-2 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,0.55)]">
+                <span className="rounded-full bg-gradient-to-r from-primary-400 to-fuchsia-500 px-3 py-2 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,0.55)]">
                   {actionLabel} ›
                 </span>
               )}

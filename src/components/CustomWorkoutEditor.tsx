@@ -63,7 +63,7 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 animate-fade-in" onClick={onCancel}>
       <div
-        className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-t-2xl bg-base-800 border-t border-white/10 p-5 space-y-4"
+        className="w-full min-w-0 max-w-full sm:max-w-md max-h-[85vh] overflow-y-auto rounded-t-2xl bg-base-800 border-t border-white/10 p-5 space-y-4"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
