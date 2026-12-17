@@ -9,7 +9,7 @@ import WorkoutCard from '@/components/WorkoutCard';
 import WorkoutPicker from '@/components/WorkoutPicker';
 import DayMealsCard from '@/components/DayMealsCard';
 import type { ScreenName, KneeStatus, HeadacheStatus, BowelStatus } from '@/types';
-import { ArrowLeftRight, BookOpen, Check, ChevronDown, Flame, Heart, Flower2, Minus, Pencil, Plus, Utensils, Sun, Pill, Zap } from 'lucide-react';
+import { ArrowLeftRight, BookOpen, Brain, Check, ChevronDown, Droplet, Flame, Footprints, Heart, Flower2, Minus, Pencil, Plus, Radio, RefreshCw, Scale, Smartphone, Sparkles, Utensils, Sun, Pill, Zap } from 'lucide-react';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import { getDayLogs } from '@/services/workoutLogs';
 
@@ -61,16 +61,20 @@ export default function Today({ onOpenWorkout }: TodayProps) {
   const adjustWater = (delta: number) =>
     updateTodayEntry({ water: Math.max(0, Math.round((todayEntry.water + delta) * 100) / 100) });
 
-  const toggleRow = (items: { key: string; label: string; value: boolean }[]) => (
+  const toggleRow = (items: { key: string; label: string; value: boolean; Icon: typeof Radio }[]) => (
     <div className="space-y-2">
       {items.map((item) => (
         <button key={item.key} type="button" aria-pressed={item.value}
           onClick={() => updateTodayEntry({ [item.key]: !item.value } as Partial<typeof todayEntry>)}
-          className={`w-full flex items-center justify-between p-3 rounded-2xl border active:scale-[0.98] tap-target ${
-            item.value ? 'bg-primary-500/20 border-primary-300/50 text-white' : 'bg-white/[0.04] border-white/[0.07] text-gray-300'}`}>
-          <span className="text-sm font-medium">{item.label}</span>
-          <span className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${item.value ? 'bg-primary-400 border-primary-300 shadow-[0_0_10px_rgba(247,37,133,0.7)]' : 'border-gray-500'}`}>
-            {item.value && <Check size={13} className="text-white" strokeWidth={3} />}
+          className={`neon-toggle tap-target ${item.value ? 'neon-toggle-on' : 'text-primary-50/90'}`}>
+          <span className="flex min-w-0 items-center gap-3">
+            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${item.value ? 'border-primary-200/70 bg-white/15 shadow-[0_0_12px_rgba(255,79,163,0.7)]' : 'border-primary-300/30 bg-primary-500/10'}`}>
+              <item.Icon size={17} className={item.value ? 'text-white' : 'text-primary-300'} />
+            </span>
+            <span className="truncate text-sm font-bold">{item.label}</span>
+          </span>
+          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${item.value ? 'border-primary-200 bg-gradient-to-br from-primary-300 to-primary-500 shadow-[0_0_14px_rgba(247,37,133,0.9)]' : 'border-primary-300/40'}`}>
+            {item.value && <Check size={14} className="text-white" strokeWidth={3.5} />}
           </span>
         </button>
       ))}
@@ -78,11 +82,10 @@ export default function Today({ onOpenWorkout }: TodayProps) {
   );
 
   const statusRow = <T extends string>(options: { status: T; labelEl: string }[], value: T | null, onPick: (s: T) => void) => (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-3 gap-2 min-w-0 [&>*]:min-w-0">
       {options.map((opt) => (
         <button key={opt.status} type="button" aria-pressed={value === opt.status} onClick={() => onPick(opt.status)}
-          className={`p-2.5 rounded-2xl border text-xs font-bold active:scale-95 tap-target ${
-            value === opt.status ? 'bg-primary-500/25 border-primary-300/60 text-white shadow-[0_0_12px_rgba(247,37,133,0.45)]' : 'bg-white/[0.04] border-white/[0.07] text-gray-300'}`}>
+          className={`neon-pill tap-target ${value === opt.status ? 'neon-pill-on' : ''}`}>
           {opt.labelEl}
         </button>
       ))}
@@ -96,7 +99,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         {icon}
         <div className="flex-1 min-w-0">
           <h2 className="text-base font-extrabold text-white leading-tight">{title}</h2>
-          <span className="mt-1 inline-block rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-xs font-bold text-gray-200">{badge}</span>
+          <span className="mt-1 inline-block rounded-full border border-primary-300/40 bg-primary-500/15 px-2.5 py-0.5 text-xs font-extrabold text-primary-100 shadow-[0_0_10px_rgba(247,37,133,0.3)]">{badge}</span>
         </div>
         <ChevronDown size={16} className={`text-primary-300 transition-transform ${panel === p ? 'rotate-180' : ''}`} />
       </div>
@@ -109,7 +112,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-4xl font-extrabold tracking-tight text-white">Carlito<span className="text-primary-400">.</span></h1>
-            <p className="text-sm text-gray-300/90 mt-1">
+            <p className="mt-1 text-sm font-semibold text-primary-100/80">
               {dayName} {dateStr}
               {streak > 0 && <span className="ml-2 inline-flex items-center gap-1 text-amber-300 font-bold"><Flame size={14} /> {streak}</span>}
             </p>
@@ -143,14 +146,14 @@ export default function Today({ onOpenWorkout }: TodayProps) {
                 <span className="text-2xl font-extrabold text-white tabular-nums leading-none">
                   {todayEntry.water.toLocaleString('el-GR', { maximumFractionDigits: 2 })} L
                 </span>
-                <span className="text-[11px] text-gray-400 mt-1">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
+                <span className="mt-1 text-[11px] font-semibold text-primary-200/70">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
               </ProgressRing>
               <button onClick={() => adjustWater(-0.25)} aria-label="Μείον 250 ml"
                 className="absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Minus size={16} /></button>
               <button onClick={() => adjustWater(0.25)} aria-label="Συν 250 ml"
                 className="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Plus size={16} /></button>
             </div>
-            <span className="text-xs text-gray-400 mt-2">250 ml</span>
+            <span className="mt-2 text-xs font-semibold text-primary-200/70">250 ml</span>
           </div>
 
           <div className={`card p-4 flex flex-col items-center ${panel === 'meals' ? 'border-primary-300/60' : ''}`}>
@@ -184,11 +187,11 @@ export default function Today({ onOpenWorkout }: TodayProps) {
                 <button key={item.key} type="button" aria-pressed={item.value}
                   onClick={() => updateTodayEntry({ [item.key]: !item.value } as Partial<typeof todayEntry>)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-extrabold active:scale-95 transition-all ${
-                    item.value ? 'border-primary-300/70 bg-primary-500/25 text-white shadow-[0_0_12px_rgba(247,37,133,0.45)]' : 'border-white/15 bg-white/[0.04] text-gray-300'}`}>
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center ${item.value ? 'bg-primary-400' : 'border border-gray-500'}`}>
+                    item.value ? 'border-primary-300/70 bg-primary-500/25 text-white shadow-[0_0_12px_rgba(247,37,133,0.45)]' : 'border-primary-300/25 bg-primary-500/[0.07] text-primary-50/90'}`}>
+                  <span className={`w-4 h-4 rounded-full flex items-center justify-center ${item.value ? 'bg-primary-400' : 'border border-primary-300/40'}`}>
                     {item.value && <Check size={11} className="text-white" strokeWidth={3} />}
                   </span>
-                  <item.Icon size={14} className={item.value ? 'text-primary-200' : 'text-gray-400'} />
+                  <item.Icon size={14} className={item.value ? 'text-primary-200' : 'text-primary-300/70'} />
                   {item.label}
                 </button>
               ))}
@@ -197,11 +200,11 @@ export default function Today({ onOpenWorkout }: TodayProps) {
           {summaryCard('german', <BookOpen size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />, 'Γερμανικά', `${germanCount}/3`)}
         </div>
         {panel === 'german' && (
-          <div className="card p-3.5 animate-slide-up">
+          <div className="neon-panel p-4 animate-slide-up">
             {toggleRow([
-              { key: 'germanNews', label: '📻 Γερμανικά νέα', value: todayEntry.germanNews },
-              { key: 'germanApp', label: '📱 Ασκήσεις app', value: todayEntry.germanApp },
-              { key: 'germanReading', label: '📚 Γερμανικά ανάγνωση', value: todayEntry.germanReading },
+              { key: 'germanNews', label: 'Γερμανικά νέα', value: todayEntry.germanNews, Icon: Radio },
+              { key: 'germanApp', label: 'Ασκήσεις app', value: todayEntry.germanApp, Icon: Smartphone },
+              { key: 'germanReading', label: 'Γερμανικά ανάγνωση', value: todayEntry.germanReading, Icon: BookOpen },
             ])}
           </div>
         )}
@@ -212,32 +215,32 @@ export default function Today({ onOpenWorkout }: TodayProps) {
           {summaryCard('wellness', <Heart size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />, 'Wellness', `${wellnessCount}/5`)}
         </div>
         {panel === 'selfcare' && (
-          <div className="card p-3.5 animate-slide-up">
+          <div className="neon-panel p-4 animate-slide-up">
             {toggleRow([
-              { key: 'skincareFace', label: '🧴 Προσώπου', value: todayEntry.skincareFace },
-              { key: 'skincareBody', label: '🧴 Σώματος', value: todayEntry.skincareBody },
-              { key: 'teeth', label: '🦷 Δόντια + πλύσιμο', value: todayEntry.teeth },
+              { key: 'skincareFace', label: 'Προσώπου', value: todayEntry.skincareFace, Icon: Sparkles },
+              { key: 'skincareBody', label: 'Σώματος', value: todayEntry.skincareBody, Icon: Droplet },
+              { key: 'teeth', label: 'Δόντια + πλύσιμο', value: todayEntry.teeth, Icon: Sparkles },
             ])}
           </div>
         )}
         {panel === 'wellness' && (
-          <div className="card p-3.5 space-y-4 animate-slide-up">
+          <div className="neon-panel p-4 space-y-4 animate-slide-up">
             <div>
-              <p className="text-xs font-bold text-gray-300 mb-2">🦵 Γόνατο</p>
+              <p className="neon-section-label mb-2"><Footprints size={15} /> Γόνατο</p>
               {statusRow(kneeStatusOptions, todayEntry.knee, (s) => updateTodayEntry({ knee: s as KneeStatus }))}
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-300 mb-2">🤕 Πονοκέφαλος</p>
+              <p className="neon-section-label mb-2"><Brain size={15} /> Πονοκέφαλος</p>
               {statusRow(headacheStatusOptions, todayEntry.headache, (s) => updateTodayEntry({ headache: s as HeadacheStatus }))}
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-300 mb-2">Εντέρου</p>
+              <p className="neon-section-label mb-2"><RefreshCw size={15} /> Εντέρου</p>
               {statusRow<Exclude<BowelStatus, null>>([{ status: 'yes', labelEl: 'Ναι' }, { status: 'no', labelEl: 'Όχι' }],
                 todayEntry.bowel, (s) => updateTodayEntry({ bowel: s }))}
             </div>
             <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
               <label className="block">
-                <span className="text-xs font-bold text-gray-300">⚖️ Βάρος (kg)</span>
+                <span className="neon-section-label"><Scale size={15} /> Βάρος (kg)</span>
                 <input type="number" step="0.1" min={30} max={200} inputMode="decimal" placeholder="π.χ. 68.6"
                   value={todayEntry.weight ?? ''}
                   onChange={(e) => {
@@ -246,22 +249,28 @@ export default function Today({ onOpenWorkout }: TodayProps) {
                     const val = parseFloat(raw.replace(',', '.'));
                     if (Number.isFinite(val) && val > 0) updateTodayEntry({ weight: Math.round(val * 10) / 10 });
                   }}
-                  className="mt-1.5 w-full bg-base-600/50 border border-white/10 rounded-xl px-3 py-2 text-sm font-semibold text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40 tabular-nums" />
+                  className="neon-input mt-2 tabular-nums" />
               </label>
               <div>
-                <span className="text-xs font-bold text-gray-300">🩸 Ημέρα κύκλου</span>
-                <div className="mt-1.5 flex items-center gap-2">
+                <span className="neon-section-label justify-center"><Droplet size={15} /> Ημέρα κύκλου</span>
+                <div className="mt-2 flex items-center justify-center gap-1.5">
                   <button type="button" aria-label="Μείον ημέρα κύκλου"
                     onClick={() => updateTodayEntry({ cycleDay: Math.max(1, (todayEntry.cycleDay ?? 1) - 1) })}
-                    className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-gray-200 active:scale-90">−</button>
-                  <span className="flex-1 text-center text-lg font-bold tabular-nums text-gray-100">{todayEntry.cycleDay ?? '–'}</span>
+                    className="neon-stepper !h-8 !w-8 !rounded-full">−</button>
+                  <span className="neon-cycle-ring" aria-label={todayEntry.cycleDay ? `Ημέρα κύκλου ${todayEntry.cycleDay}` : 'Ημέρα κύκλου δεν έχει καταγραφεί'}>
+                    <span className="neon-cycle-core">
+                      <Droplet size={16} className="text-primary-300 drop-shadow-[0_0_6px_rgba(255,79,163,0.9)]" fill="currentColor" />
+                      <span className="text-[22px] font-extrabold leading-none tabular-nums">{todayEntry.cycleDay ?? '–'}</span>
+                      <span className="mt-0.5 text-[9px] font-extrabold uppercase tracking-[0.18em] text-primary-200">ημέρα</span>
+                    </span>
+                  </span>
                   <button type="button" aria-label="Συν ημέρα κύκλου"
                     onClick={() => updateTodayEntry({ cycleDay: Math.min(45, (todayEntry.cycleDay ?? 0) + 1) })}
-                    className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-gray-200 active:scale-90">+</button>
+                    className="neon-stepper !h-8 !w-8 !rounded-full">+</button>
                 </div>
               </div>
             </div>
-            <p className="text-[10px] text-gray-500 text-center">Παρατήρηση, όχι ιατρική διάγνωση.</p>
+            <p className="text-center text-[10px] font-semibold text-primary-200/50">Παρατήρηση, όχι ιατρική διάγνωση.</p>
           </div>
         )}
 
@@ -274,13 +283,19 @@ export default function Today({ onOpenWorkout }: TodayProps) {
           {summaryCard('notes', <Pencil size={26} className="text-primary-300 shrink-0" strokeWidth={1.6} />, 'Σημειώσεις', todayEntry.notes ? 'Υπάρχουν' : 'Προσθήκη')}
         </div>
         {panel === 'notes' && (
-          <div className="card p-3.5 animate-slide-up">
-            <textarea value={todayEntry.notes} onChange={(e) => updateTodayEntry({ notes: e.target.value })}
-              placeholder="Σημειώσεις για σήμερα..." rows={3} aria-label="Σημειώσεις για σήμερα"
-              className="w-full bg-base-600/50 border border-white/10 rounded-xl p-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-400/40 resize-none" />
-            <textarea value={todayEntry.moodNote} onChange={(e) => updateTodayEntry({ moodNote: e.target.value })}
-              placeholder="Σημείωση διάθεσης..." rows={2} aria-label="Σημείωση διάθεσης"
-              className="mt-2 w-full bg-base-600/50 border border-white/10 rounded-xl p-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-400/40 resize-none" />
+          <div className="neon-panel space-y-3 p-4 animate-slide-up">
+            <div>
+              <p className="neon-section-label mb-2"><Pencil size={15} /> Σημειώσεις</p>
+              <textarea value={todayEntry.notes} onChange={(e) => updateTodayEntry({ notes: e.target.value })}
+                placeholder="Σημειώσεις για σήμερα..." rows={3} aria-label="Σημειώσεις για σήμερα"
+                className="neon-input resize-none" />
+            </div>
+            <div>
+              <p className="neon-section-label mb-2"><Heart size={15} /> Σημείωση διάθεσης</p>
+              <textarea value={todayEntry.moodNote} onChange={(e) => updateTodayEntry({ moodNote: e.target.value })}
+                placeholder="Σημείωση διάθεσης..." rows={2} aria-label="Σημείωση διάθεσης"
+                className="neon-input resize-none" />
+            </div>
           </div>
         )}
       </div>

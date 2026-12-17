@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '@/context/AppContext';
-import { goals } from '@/data/goals';
 import { achievements as defaultAchievements } from '@/data/achievements';
 import {
   getStreak, getGermanDaysCompleted, getNutritionConsistency,
@@ -31,23 +30,14 @@ import {
   type WeekTargetImportReport,
   type WeekTargetsMap,
 } from '@/services/weekTargets';
-import ProgramCard from '@/components/ProgramCard';
 import AchievementCard from '@/components/AchievementCard';
 import FeedbackExportCard from '@/components/FeedbackExportCard';
 import type { Achievement } from '@/types';
 import {
-  Target, Download, Trash2, Shield, Info, ChevronRight, ChevronDown, ChevronUp,
-  Scale, Dumbbell, BookOpen, Sparkles, Activity, TrendingUp,
+  Download, Trash2, Shield, Info, ChevronRight, ChevronDown, ChevronUp,
+  Dumbbell, Sparkles, TrendingUp,
   FileSpreadsheet, Check, AlertCircle, Upload, RefreshCw, Cloud,
 } from 'lucide-react';
-
-const goalIcons: Record<string, typeof Target> = {
-  weight: Scale,
-  fitness: Dumbbell,
-  skill: Activity,
-  habit: TrendingUp,
-  language: BookOpen,
-};
 
 export default function Profile() {
   const { todayDate, allEntries } = useApp();
@@ -355,51 +345,6 @@ export default function Profile() {
           <div className="card card-hover p-3 text-center">
             <p className="text-xl font-extrabold tabular-nums text-sky-300">{avgWater}L</p>
             <p className="text-[9px] font-semibold text-gray-400 mt-0.5">ΝΕΡΟ</p>
-          </div>
-        </div>
-
-        <div className="animate-slide-up" style={{ animationDelay: '50ms' }}>
-          <ProgramCard />
-        </div>
-
-        {/* Goals */}
-        <div className="animate-slide-up" style={{ animationDelay: '100ms' }}>
-          <div className="flex items-center gap-2 mb-3">
-            <Target size={16} className="text-primary-400" />
-            <span className="label-sm">ΣΤΟΧΟΙ</span>
-          </div>
-          <div className="space-y-2">
-            {goals.map((goal) => {
-              const Icon = goalIcons[goal.category] ?? Target;
-              return (
-                <div key={goal.id} className="card p-3.5 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
-                    <Icon size={17} className="text-primary-300" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-semibold text-gray-100">{goal.nameEl}</h4>
-                    {(goal.current || goal.target) && (
-                      <p className="text-xs text-gray-400 mt-0.5">
-                        {goal.current && <span>{goal.current}</span>}
-                        {goal.current && goal.target && <span className="text-primary-300/60 mx-1">→</span>}
-                        {goal.target && <span className="text-gray-200">{goal.target}</span>}
-                      </p>
-                    )}
-                  </div>
-                  {goal.progress !== undefined && (
-                    <div className="shrink-0 w-16">
-                      <div className="h-2 rounded-full bg-base-500/60 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-300"
-                          style={{ width: `${goal.progress}%` }}
-                        />
-                      </div>
-                      <span className="text-[10px] font-bold text-primary-300 mt-1 block text-right tabular-nums">{goal.progress}%</span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
           </div>
         </div>
 

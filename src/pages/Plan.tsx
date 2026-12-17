@@ -3,7 +3,6 @@ import { useApp } from '@/context/AppContext';
 import { workouts, dayLabels, dayOfDate } from '@/data/workouts';
 import { resolveDayWorkout, hasDayWorkoutOverride } from '@/services/daySchedule';
 import WorkoutCard from '@/components/WorkoutCard';
-import ProgramCard from '@/components/ProgramCard';
 import NutritionPlanView from '@/components/NutritionPlanView';
 import { Bike, Dumbbell, Moon } from 'lucide-react';
 
@@ -123,7 +122,6 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
               })}
             </div>
 
-            <ProgramCard />
           </>
         ) : (
           <NutritionPlanView />
