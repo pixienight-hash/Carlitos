@@ -52,15 +52,15 @@ export const nutritionMedalEmojis: Record<NutritionMedal, string> = {
 };
 
 export const kneeStatusOptions = [
-  { status: 'good' as const, emoji: '✅', labelEl: 'Καλά' },
-  { status: 'discomfort' as const, emoji: '🟡', labelEl: 'Ενόχληση' },
-  { status: 'pain' as const, emoji: '🔴', labelEl: 'Πόνος' },
+  { status: 'good' as const, emoji: '🟢', labelEl: 'Καλά', shortEl: 'Καλά' },
+  { status: 'discomfort' as const, emoji: '🟡', labelEl: 'Ενόχληση', shortEl: 'Λίγο' },
+  { status: 'pain' as const, emoji: '🔴', labelEl: 'Πόνος', shortEl: 'Πόνος' },
 ];
 
 export const headacheStatusOptions = [
-  { status: 'none' as const, emoji: '🙂', labelEl: 'Κανένας' },
-  { status: 'mild' as const, emoji: '😐', labelEl: 'Ήπιος' },
-  { status: 'strong' as const, emoji: '😣', labelEl: 'Έντονος' },
+  { status: 'none' as const, emoji: '🟢', labelEl: 'Κανένας', shortEl: 'Όχι' },
+  { status: 'mild' as const, emoji: '🟡', labelEl: 'Ήπιος', shortEl: 'Ήπιος' },
+  { status: 'strong' as const, emoji: '🔴', labelEl: 'Έντονος', shortEl: 'Πολύ' },
 ];
 
 export const waterQuickAdd = [
