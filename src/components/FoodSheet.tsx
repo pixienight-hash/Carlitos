@@ -119,21 +119,21 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
       <Row
         key={food.id}
         {...(onPick ? { onClick: () => handlePick(food.id) } : {})}
-        className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl text-left border transition-all duration-200 ${onPick ? 'hover:bg-white/10' : ''} ${
+        className={`w-full flex items-center justify-between gap-3 p-3 rounded-2xl text-left border transition-all duration-200 ${onPick ? 'hover:bg-primary-500/20' : ''} ${
           highlightFrequent
             ? 'bg-primary-500/10 border-primary-400/20'
-            : 'bg-white/5 border-white/5'
+            : 'bg-primary-500/10 border-primary-300/20'
         }`}
       >
         <div className="min-w-0 flex items-center gap-2">
-          <span className="text-sm font-semibold text-gray-100 truncate">{food.name}</span>
+          <span className="text-sm font-semibold text-white truncate">{food.name}</span>
           {count > 0 && (
             <span className="text-[10px] font-semibold tabular-nums text-primary-300/90 shrink-0">
               {count}×
             </span>
           )}
         </div>
-        <span className="text-[11px] text-gray-500 tabular-nums shrink-0">
+        <span className="text-[11px] text-primary-200/60 tabular-nums shrink-0">
           {formatAmount(food.kcalPer100)} kcal · {formatAmount(food.proteinPer100)} g P / 100 g
         </span>
       </Row>
@@ -144,18 +144,18 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
     <div className={sheetOverlay} onClick={onClose}>
       <div className={sheetPanel} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Τρόφιμα">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-gray-100">{onPick ? 'Επίλεξε τρόφιμο' : 'Τρόφιμα'}</h2>
+          <h2 className="text-base font-bold text-white">{onPick ? 'Επίλεξε τρόφιμο' : 'Τρόφιμα'}</h2>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-primary-300/30 bg-primary-500/15"
             aria-label="Κλείσιμο"
           >
-            <X size={18} className="text-gray-300" />
+            <X size={18} className="text-primary-100" />
           </button>
         </div>
 
-        <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+        <div className="relative min-w-0">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary-200/60" />
           <input
             type="text"
             value={query}
@@ -167,7 +167,7 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
 
         {q ? (
           <div className="space-y-2">
-            {visible.length === 0 && <p className="text-xs text-gray-500 text-center py-4">Δεν βρέθηκε τρόφιμο με αυτό το όνομα.</p>}
+            {visible.length === 0 && <p className="text-xs text-primary-200/60 text-center py-4">Δεν βρέθηκε τρόφιμο με αυτό το όνομα.</p>}
             {visible.map((food) => renderFoodButton(food))}
           </div>
         ) : (
@@ -183,7 +183,7 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
             )}
             <div className="space-y-2">
               {frequent.length > 0 && (
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 block">Όλα τα τρόφιμα</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-200/60 block">Όλα τα τρόφιμα</span>
               )}
               {rest.map((food) => renderFoodButton(food))}
             </div>
@@ -193,21 +193,21 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
         {!formOpen ? (
           <button
             onClick={() => setFormOpen(true)}
-            className="w-full flex items-center justify-center gap-2 p-3 rounded-xl text-sm text-primary-300 bg-white/5 hover:bg-white/10 transition-all duration-200"
+            className="neon-pill flex w-full items-center justify-center gap-2 rounded-2xl p-3 text-sm transition-all duration-200"
           >
             <Plus size={16} /> Νέο τρόφιμο
           </button>
         ) : (
-          <div className="p-3 rounded-xl bg-base-600/40 border border-white/5 space-y-3 animate-fade-in">
+          <div className="neon-inner p-3.5 space-y-3 animate-fade-in">
             <span className="label-sm block">ΝΕΟ ΤΡΟΦΙΜΟ</span>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5">
+            <div className="neon-inner grid grid-cols-2 gap-1.5 p-1.5">
               {modeOptions.map((opt) => (
                 <button
                   key={opt.mode}
                   onClick={() => setMode(opt.mode)}
                   aria-pressed={mode === opt.mode}
-                  className={`h-9 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                    mode === opt.mode ? 'bg-primary-500/20 text-primary-200 border border-primary-400/30' : 'text-gray-400'
+                  className={`h-10 rounded-2xl text-xs font-extrabold transition-all duration-200 ${
+                    mode === opt.mode ? 'neon-pill-on' : 'text-primary-200/75'
                   }`}
                 >
                   {opt.label}
@@ -251,10 +251,10 @@ export default function FoodSheet({ foods, onPick, onFoodAdded, onClose }: FoodS
             </div>
             {error && <p className="text-xs text-danger-400">{error}</p>}
             <div className="grid grid-cols-2 gap-2">
-              <button onClick={resetForm} className="p-2.5 rounded-xl text-sm text-gray-300 bg-white/5 hover:bg-white/10 transition-all duration-200">
+              <button onClick={resetForm} className="neon-pill rounded-2xl p-2.5 text-sm transition-all duration-200">
                 Άκυρο
               </button>
-              <button onClick={handleAdd} className="p-2.5 rounded-xl text-sm font-semibold text-white bg-primary-500 hover:bg-primary-400 transition-all duration-200">
+              <button onClick={handleAdd} className="neon-pill-on rounded-2xl p-2.5 text-sm transition-all duration-200">
                 Προσθήκη
               </button>
             </div>
