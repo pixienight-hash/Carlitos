@@ -44,10 +44,10 @@
   body {
     @apply bg-base-900 text-gray-100 font-sans antialiased;
     background-image:
-      radial-gradient(ellipse 100% 55% at 50% -12%, rgba(247, 37, 133, 0.42), transparent 68%),
-      radial-gradient(ellipse 80% 45% at 95% 8%, rgba(181, 23, 158, 0.3), transparent 66%),
-      radial-gradient(ellipse 85% 50% at 8% 104%, rgba(114, 9, 183, 0.34), transparent 70%),
-      linear-gradient(180deg, #2A0722 0%, #1B0416 55%, #24061E 100%);
+      radial-gradient(ellipse 92% 48% at 50% -14%, rgba(247, 37, 133, 0.34), transparent 68%),
+      radial-gradient(ellipse 72% 42% at 102% 6%, rgba(181, 23, 158, 0.24), transparent 68%),
+      radial-gradient(ellipse 78% 46% at -8% 106%, rgba(114, 9, 183, 0.27), transparent 72%),
+      linear-gradient(180deg, #2A0722 0%, #180313 52%, #20051B 100%);
     background-attachment: fixed;
     overscroll-behavior-y: none;
     overflow-x: hidden;
@@ -73,11 +73,11 @@
 
 @layer components {
   .card {
-    @apply bg-gradient-to-b from-base-600/80 to-base-800/90 backdrop-blur-md border border-primary-400/30 rounded-3xl shadow-[inset_0_1px_0_rgba(255,190,225,0.22),0_0_18px_rgba(247,37,133,0.14),0_14px_34px_rgba(0,0,0,0.42)];
+    @apply backdrop-blur-xl border border-primary-300/25 rounded-3xl; background: linear-gradient(165deg, rgba(94,21,75,.72), rgba(42,7,34,.88) 58%, rgba(27,4,22,.94)); box-shadow: inset 0 1px 0 rgba(255,210,235,.2), 0 0 16px rgba(247,37,133,.12), 0 16px 36px rgba(0,0,0,.38);
   }
 
   .card-hero {
-    @apply relative overflow-hidden bg-gradient-to-br from-base-500/85 via-base-700/90 to-base-800/95 backdrop-blur-xl border border-primary-300/40 rounded-3xl shadow-[inset_0_1.5px_0_rgba(255,210,235,0.28),0_0_28px_rgba(247,37,133,0.28),0_18px_42px_rgba(0,0,0,0.48)];
+    @apply relative overflow-hidden bg-gradient-to-br from-base-500/85 via-base-700/90 to-base-800/95 backdrop-blur-xl border border-primary-300/35 rounded-3xl shadow-[inset_0_1px_0_rgba(255,210,235,0.24),0_0_24px_rgba(247,37,133,0.22),0_18px_42px_rgba(0,0,0,0.44)];
   }
 
   .card-hover {
@@ -85,7 +85,7 @@
   }
 
   .label-sm {
-    @apply max-w-full break-words text-[11px] font-extrabold uppercase tracking-[0.08em] text-primary-200/90;
+    @apply max-w-full break-words text-[10px] font-extrabold uppercase tracking-[0.12em] text-primary-300/90;
   }
 
   .metric-xl {
@@ -117,11 +117,11 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-primary-400 via-primary-500 to-rose-500 text-white font-bold rounded-2xl py-3 px-5 tap-target transition-all duration-200 ease-spring active:scale-[0.96] active:translate-y-0.5 hover:brightness-110 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.35),inset_0_-3px_0_rgba(130,24,63,0.4),0_10px_24px_rgba(219,58,114,0.36)];
+    @apply bg-gradient-to-r from-primary-400 via-primary-500 to-primary-700 text-white font-extrabold rounded-2xl py-3 px-5 tap-target transition-all duration-200 ease-spring active:scale-[0.96] active:translate-y-0.5 hover:brightness-110 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.35),inset_0_-3px_0_rgba(130,24,63,0.4),0_10px_24px_rgba(219,58,114,0.36)];
   }
 
   .btn-secondary {
-    @apply bg-gradient-to-b from-white/[0.08] to-white/[0.04] text-gray-100 font-semibold rounded-2xl py-3 px-5 tap-target transition-all duration-200 ease-spring active:scale-[0.97] active:translate-y-0.5 hover:from-white/[0.12] hover:to-white/[0.06] hover:border-primary-200/25 border border-primary-100/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-2px_0_rgba(0,0,0,0.3),0_6px_16px_rgba(0,0,0,0.2)];
+    @apply bg-gradient-to-b from-white/[0.08] to-white/[0.04] text-gray-100 font-semibold rounded-2xl py-3 px-5 tap-target transition-all duration-200 ease-spring active:scale-[0.97] active:translate-y-0.5 hover:from-white/[0.12] hover:to-white/[0.06] hover:border-primary-300/35 border border-primary-300/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),inset_0_-2px_0_rgba(0,0,0,0.3),0_6px_16px_rgba(0,0,0,0.2)];
   }
 
   .toggle-pill {
@@ -147,15 +147,15 @@
   /* Inline expansions / popups: same magenta neon glass as the mockup cards,
      never the old flat gray rows. Shared by Today panels, meals, sheets. */
   .neon-panel {
-    @apply relative overflow-hidden rounded-3xl border border-primary-300/40 backdrop-blur-xl;
+    @apply relative overflow-hidden rounded-3xl border border-primary-300/30 backdrop-blur-xl;
     background:
-      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(247, 37, 133, 0.32), transparent 70%),
-      radial-gradient(ellipse 70% 50% at 100% 110%, rgba(114, 9, 183, 0.28), transparent 70%),
-      linear-gradient(165deg, rgba(94, 21, 75, 0.92) 0%, rgba(59, 10, 48, 0.94) 55%, rgba(36, 6, 30, 0.96) 100%);
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(247, 37, 133, 0.24), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 100% 110%, rgba(114, 9, 183, 0.2), transparent 70%),
+      linear-gradient(165deg, rgba(94, 21, 75, 0.82) 0%, rgba(59, 10, 48, 0.9) 55%, rgba(36, 6, 30, 0.94) 100%);
     box-shadow:
       inset 0 1.5px 0 rgba(255, 210, 235, 0.3),
-      0 0 24px rgba(247, 37, 133, 0.28),
-      0 18px 42px rgba(0, 0, 0, 0.48);
+      0 0 20px rgba(247, 37, 133, 0.2),
+      0 18px 42px rgba(0, 0, 0, 0.42);
   }
 
   .neon-section-label {
@@ -241,14 +241,14 @@
 
   /* Mockup screens: photo-first hero + big neon stats, shared by Plan/Progress/Calendar/Profile/Workout */
   .photo-hero { @apply relative max-w-full overflow-hidden rounded-3xl border border-primary-300/45; box-shadow: inset 0 1.5px 0 rgba(255,210,235,.3),0 0 28px rgba(247,37,133,.32),0 18px 42px rgba(0,0,0,.5); }
-  .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; filter: saturate(1.18) contrast(1.05); }
+  .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; filter: saturate(1.22) contrast(1.06) brightness(.96); }
   .photo-hero > :not(img):not(.photo-hero-shade) { min-width: 0; }
-  .photo-hero-shade { @apply absolute inset-0; background: linear-gradient(90deg,rgba(27,4,22,.94),rgba(77,14,62,.62) 58%,rgba(181,23,158,.18)),linear-gradient(0deg,rgba(27,4,22,.92),transparent 62%); }
+  .photo-hero-shade { @apply absolute inset-0; background: linear-gradient(90deg,rgba(24,3,19,.95),rgba(77,14,62,.58) 58%,rgba(181,23,158,.14)),linear-gradient(0deg,rgba(24,3,19,.94),transparent 64%),radial-gradient(ellipse 70% 55% at 88% 0%,rgba(247,37,133,.28),transparent 70%); }
   .neon-stat { @apply relative overflow-hidden rounded-3xl border border-primary-300/35 p-4 text-center; background: radial-gradient(ellipse 90% 70% at 50% -10%,rgba(247,37,133,.34),transparent 70%),linear-gradient(165deg,rgba(94,21,75,.92),rgba(36,6,30,.96)); box-shadow: inset 0 1.5px 0 rgba(255,210,235,.28),0 0 18px rgba(247,37,133,.22),0 14px 34px rgba(0,0,0,.42); }
   .neon-icon { @apply mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl border border-primary-300/45 text-primary-200; background: linear-gradient(145deg,rgba(247,37,133,.42),rgba(114,9,183,.32)); box-shadow: inset 0 1px 0 rgba(255,225,243,.4),0 0 14px rgba(247,37,133,.45); }
   .neon-bar-track { @apply h-3 overflow-hidden rounded-full border border-primary-300/20; background: rgba(27,4,22,.72); box-shadow: inset 0 2px 6px rgba(0,0,0,.55); }
   .neon-bar-fill { @apply h-full rounded-full transition-all duration-500; background: linear-gradient(90deg,#FF8FC7,#F72585 55%,#B5179E); box-shadow: 0 0 14px rgba(247,37,133,.75),inset 0 1px 0 rgba(255,255,255,.45); }
-  .screen-title { @apply font-display text-4xl font-bold tracking-wide text-white; text-shadow: 0 0 22px rgba(247,37,133,.55); }
+  .screen-title { @apply text-[2rem] font-extrabold leading-none tracking-tight text-white; text-shadow: 0 2px 24px rgba(247,37,133,.5); }
 
   .neon-sheet {
     @apply w-full max-w-full sm:max-w-md overflow-y-auto rounded-t-[2rem] border-t border-primary-300/50 backdrop-blur-xl;
@@ -258,6 +258,18 @@
     box-shadow: inset 0 1.5px 0 rgba(255, 210, 235, 0.3), 0 -12px 44px rgba(247, 37, 133, 0.3);
   }
 }
+
+  /* Every editable field reads as the same neon glass, even legacy inline classes. */
+  :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select) {
+    border-color: rgba(255, 143, 199, 0.28) !important;
+    background-color: rgba(36, 6, 30, 0.72);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,210,235,.08);
+  }
+  :where(input, textarea, select, button):focus-visible {
+    outline: 2px solid rgba(255, 79, 163, 0.75);
+    outline-offset: 2px;
+  }
+  :where(button) { -webkit-tap-highlight-color: transparent; }
 
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
