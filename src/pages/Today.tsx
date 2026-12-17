@@ -7,11 +7,11 @@ import ProgressRing from '@/components/ProgressRing';
 import MoodPicker from '@/components/MoodPicker';
 import WorkoutCard from '@/components/WorkoutCard';
 import WorkoutPicker from '@/components/WorkoutPicker';
-import DayMealsCard from '@/components/DayMealsCard';
 import type { ScreenName, KneeStatus, HeadacheStatus, BowelStatus } from '@/types';
 import { ArrowLeftRight, BookOpen, Brain, Check, Droplet, Flame, Footprints, Heart, Minus, Pencil, Plus, Radio, RefreshCw, Scale, Smartphone, Sparkles, Utensils, Sun, Pill, Zap } from 'lucide-react';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import { getDayLogs } from '@/services/workoutLogs';
+import { mealMacros, sumMacros } from '@/services/mealPlan';
 
 interface TodayProps {
   onNavigate: (screen: ScreenName) => void;
@@ -24,21 +24,21 @@ interface TodayProps {
 // Today = the mockup, and the mockup controls ARE the controls.
 // No duplicate old cards below, no scroll-to-old-card buttons:
 // tapping a card expands its real controls inline.
-export default function Today({ onOpenWorkout }: TodayProps) {
+export default function Today({ onNavigate, onOpenWorkout }: TodayProps) {
   const { todayDate, todayEntry, updateTodayEntry } = useApp();
-  const [mealsOpen, setMealsOpen] = useState(false);
   const [workoutPickerOpen, setWorkoutPickerOpen] = useState(false);
   const { dayName, dateStr } = formatGreekDateString(todayDate);
   const score = calculateDailyScore(todayEntry);
   const streak = getStreak(todayDate);
   const todayWorkout = resolveDayWorkout(todayDate);
 
-  useEffect(() => { setMealsOpen(false); setWorkoutPickerOpen(false); }, [todayDate]);
+  useEffect(() => { setWorkoutPickerOpen(false); }, [todayDate]);
 
     const selfCareCount = [todayEntry.skincareFace, todayEntry.skincareBody, todayEntry.teeth].filter(Boolean).length;
   const selfCarePct = Math.round((selfCareCount / 3) * 100);
   const germanCount = [todayEntry.germanNews, todayEntry.germanApp, todayEntry.germanReading].filter(Boolean).length;
-  const { dayState: mealDayState } = useMealPlan(todayDate);
+  const { plan: mealPlan, dayState: mealDayState } = useMealPlan(todayDate);
+  const mealTotals = sumMacros(mealDayState.meals.filter((m) => mealDayState.eaten[m.id]).map((m) => mealMacros(m, mealPlan.foods)));
   const mealEatenCount = mealDayState.meals.filter((m) => mealDayState.eaten[m.id]).length;
   const mealDisplayCount = mealEatenCount + (mealDayState.freeText.trim() && mealEatenCount === 0 ? 1 : 0);
   const mealDisplayTotal = Math.max(mealDayState.meals.length, mealDisplayCount, 1);
@@ -134,43 +134,41 @@ export default function Today({ onOpenWorkout }: TodayProps) {
           </div>
         )}
 
-        {/* Water + Meals: smaller, square, symmetric */}
+        {/* Water + Meals summary: recording lives once, in Plan > Διατροφή */}
         <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
-          <div className="card flex h-[132px] flex-col items-center justify-center p-2.5">
-            <h2 className="mb-1 text-sm font-extrabold text-white">Νερό</h2>
-            <div className="relative">
-              <ProgressRing value={todayEntry.waterGoal > 0 ? Math.min(100, (todayEntry.water / todayEntry.waterGoal) * 100) : 0}
-                size={80} strokeWidth={8} color="#FF4FA3" gradientColors={['#FF8FC7', '#F72585']} glow>
-                <span className="text-xl font-extrabold leading-none text-white tabular-nums">
-                  {todayEntry.water.toLocaleString('el-GR', { maximumFractionDigits: 2 })} L
-                </span>
-                <span className="mt-1 text-[10px] font-semibold text-primary-200/70">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
-              </ProgressRing>
-              <button onClick={() => adjustWater(-0.25)} aria-label="Μείον 250 ml"
-                className="absolute -left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary-300/50 bg-base-700/90 text-white active:scale-90"><Minus size={15} /></button>
-              <button onClick={() => adjustWater(0.25)} aria-label="Συν 250 ml"
-                className="absolute -right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-primary-300/50 bg-base-700/90 text-white active:scale-90"><Plus size={15} /></button>
-            </div>
-            <span className="mt-1.5 text-[11px] font-semibold text-primary-200/70">± 250 ml</span>
-          </div>
-
-          <div className={`card flex h-[132px] flex-col items-center justify-center p-2.5 ${mealsOpen ? 'border-primary-300/60' : ''}`}>
-            <h2 className="mb-1 text-sm font-extrabold text-white">Γεύματα</h2>
-            <ProgressRing value={(mealDisplayCount / mealDisplayTotal) * 100} size={80} strokeWidth={8}
-              color="#C77DFF" gradientColors={['#E0AAFF', '#9D4EDD']} glow>
-              <Utensils size={18} className="mb-0.5 text-primary-200" />
-              <span className="text-2xl font-extrabold leading-none text-white tabular-nums">{mealDisplayCount}/{mealDisplayTotal}</span>
+          <div className="card flex h-[168px] min-w-0 flex-col items-center justify-between p-2.5">
+            <h2 className="text-sm font-extrabold text-white">Νερό</h2>
+            <ProgressRing value={todayEntry.waterGoal > 0 ? Math.min(100, (todayEntry.water / todayEntry.waterGoal) * 100) : 0}
+              size={52} strokeWidth={7} color="#FF4FA3" gradientColors={['#FF8FC7', '#F72585']} glow>
+              <Droplet size={20} className="text-primary-200" />
             </ProgressRing>
-            <button onClick={() => setMealsOpen((o) => !o)} aria-expanded={mealsOpen}
-              className="mt-1 min-h-[44px] rounded-full border border-primary-300/40 bg-primary-500/15 px-3 py-1 text-xs font-bold text-primary-100 active:scale-95">
-              {mealsOpen ? 'Κλείσιμο' : 'Καταγραφή'}
-            </button>
+            <p className="text-center leading-tight">
+              <span className="text-lg font-extrabold tabular-nums text-white">{todayEntry.water.toLocaleString('el-GR', { maximumFractionDigits: 2 })} L</span>
+              <span className="block text-[10px] font-semibold text-primary-200/70">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <button onClick={() => adjustWater(-0.25)} aria-label="Μείον 250 ml"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-300/50 bg-base-700/90 text-white active:scale-90"><Minus size={15} /></button>
+              <button onClick={() => adjustWater(0.25)} aria-label="Συν 250 ml"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-300/50 bg-base-700/90 text-white active:scale-90"><Plus size={15} /></button>
+            </div>
           </div>
-        </div>
 
-        {mealsOpen && (
-          <div className="animate-slide-up"><DayMealsCard key={todayDate} date={todayDate} water={todayEntry.water} waterGoal={todayEntry.waterGoal} /></div>
-        )}
+          <button type="button" aria-label="Γεύματα, άνοιγμα διατροφής στο Πλάνο"
+            onClick={() => { sessionStorage.setItem('carlito_plan_tab', 'nutrition'); onNavigate('plan'); }}
+            className="card flex h-[168px] min-w-0 flex-col items-center justify-between p-2.5 text-center active:scale-[0.98]">
+            <h2 className="text-sm font-extrabold text-white">Γεύματα</h2>
+            <ProgressRing value={(mealDisplayCount / mealDisplayTotal) * 100} size={52} strokeWidth={7}
+              color="#C77DFF" gradientColors={['#E0AAFF', '#9D4EDD']} glow>
+              <Utensils size={20} className="text-primary-200" />
+            </ProgressRing>
+            <p className="leading-tight">
+              <span className="text-lg font-extrabold tabular-nums text-white">{mealDisplayCount}/{mealDisplayTotal}</span>
+              <span className="block text-[10px] font-semibold tabular-nums text-primary-200/70">{Math.round(mealTotals.kcal)} kcal · {Math.round(mealTotals.protein)}g πρωτ.</span>
+            </p>
+            <span className="flex min-h-[44px] items-center text-[11px] font-bold text-primary-300">Πλάνο › Διατροφή</span>
+          </button>
+        </div>
 
         {/* Compact matrix: supplements / German / self-care, one card */}
         <div className="card space-y-2 p-2.5">

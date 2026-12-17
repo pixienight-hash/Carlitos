@@ -19,7 +19,7 @@ const tabs: { id: PlanTab; label: string }[] = [
 
 export default function Plan({ onOpenWorkout }: PlanProps) {
   const { todayDate } = useApp();
-  const [tab, setTab] = useState<PlanTab>('workout');
+  const [tab, setTab] = useState<PlanTab>(() => sessionStorage.getItem('carlito_plan_tab') === 'nutrition' ? 'nutrition' : 'workout');
   const todayDay = dayOfDate(todayDate);
   const todayWorkout = resolveDayWorkout(todayDate);
   const isOverridden = hasDayWorkoutOverride(todayDate);
