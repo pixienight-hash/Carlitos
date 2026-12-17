@@ -66,7 +66,7 @@
   }
 
   .label-sm {
-    @apply text-[10px] font-bold uppercase tracking-[0.15em] text-gray-400/90;
+    @apply text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary-200/90;
   }
 
   .metric-xl {
@@ -110,7 +110,7 @@
   }
 
   .toggle-pill-on {
-    @apply bg-gradient-to-r from-secondary-500 to-secondary-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_14px_rgba(52,211,153,0.38)];
+    @apply bg-gradient-to-r from-primary-400 via-primary-500 to-primary-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_16px_rgba(247,37,133,0.55)];
   }
 
   .toggle-pill-off {
@@ -218,6 +218,17 @@
       linear-gradient(165deg, #4D0E3E, #24061E);
     box-shadow: inset 0 1.5px 0 rgba(255, 210, 235, 0.35), inset 0 -8px 18px rgba(0, 0, 0, 0.45);
   }
+
+
+  /* Mockup screens: photo-first hero + big neon stats, shared by Plan/Progress/Calendar/Profile/Workout */
+  .photo-hero { @apply relative overflow-hidden rounded-3xl border border-primary-300/45; box-shadow: inset 0 1.5px 0 rgba(255,210,235,.3),0 0 28px rgba(247,37,133,.32),0 18px 42px rgba(0,0,0,.5); }
+  .photo-hero > img { @apply absolute inset-0 h-full w-full object-cover; }
+  .photo-hero-shade { @apply absolute inset-0; background: linear-gradient(90deg,rgba(27,4,22,.94),rgba(77,14,62,.62) 58%,rgba(181,23,158,.18)),linear-gradient(0deg,rgba(27,4,22,.92),transparent 62%); }
+  .neon-stat { @apply relative overflow-hidden rounded-3xl border border-primary-300/35 p-4 text-center; background: radial-gradient(ellipse 90% 70% at 50% -10%,rgba(247,37,133,.34),transparent 70%),linear-gradient(165deg,rgba(94,21,75,.92),rgba(36,6,30,.96)); box-shadow: inset 0 1.5px 0 rgba(255,210,235,.28),0 0 18px rgba(247,37,133,.22),0 14px 34px rgba(0,0,0,.42); }
+  .neon-icon { @apply mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl border border-primary-300/45 text-primary-200; background: linear-gradient(145deg,rgba(247,37,133,.42),rgba(114,9,183,.32)); box-shadow: inset 0 1px 0 rgba(255,225,243,.4),0 0 14px rgba(247,37,133,.45); }
+  .neon-bar-track { @apply h-3 overflow-hidden rounded-full border border-primary-300/20; background: rgba(27,4,22,.72); box-shadow: inset 0 2px 6px rgba(0,0,0,.55); }
+  .neon-bar-fill { @apply h-full rounded-full transition-all duration-500; background: linear-gradient(90deg,#FF8FC7,#F72585 55%,#B5179E); box-shadow: 0 0 14px rgba(247,37,133,.75),inset 0 1px 0 rgba(255,255,255,.45); }
+  .screen-title { @apply font-display text-4xl font-bold tracking-wide text-white; text-shadow: 0 0 22px rgba(247,37,133,.55); }
 
   .neon-sheet {
     @apply w-full max-w-md overflow-y-auto rounded-t-[2rem] border-t border-primary-300/50 backdrop-blur-xl;
