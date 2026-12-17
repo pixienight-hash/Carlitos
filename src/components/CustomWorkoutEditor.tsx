@@ -18,7 +18,7 @@ interface Row {
 
 const emptyRow: Row = { name: '', sets: '', reps: '', weight: '' };
 
-const inputClass = 'w-full bg-base-600/50 border border-white/5 rounded-xl p-2.5 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-primary-400/30';
+const inputClass = 'neon-input !p-2.5';
 
 export default function CustomWorkoutEditor({ initial, onSave, onCancel }: CustomWorkoutEditorProps) {
   const [name, setName] = useState(initial?.name ?? '');
@@ -63,25 +63,25 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 animate-fade-in" onClick={onCancel}>
       <div
-        className="w-full min-w-0 max-w-full sm:max-w-md max-h-[85vh] overflow-y-auto rounded-t-2xl bg-base-800 border-t border-white/10 p-5 space-y-4"
+        className="neon-sheet min-w-0 max-h-[85vh] p-4 space-y-4"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Δική μου προπόνηση"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-gray-100">Δική μου προπόνηση</h2>
+          <h2 className="text-base font-bold text-white">Δική μου προπόνηση</h2>
           <button
             onClick={onCancel}
-            className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center"
+            className="w-9 h-9 rounded-2xl bg-primary-500/10 hover:bg-primary-500/15 flex items-center justify-center"
             aria-label="Κλείσιμο"
           >
-            <X size={18} className="text-gray-300" />
+            <X size={18} className="text-primary-100/85" />
           </button>
         </div>
 
         <label className="block space-y-1">
-          <span className="text-[10px] text-gray-500 uppercase tracking-wide">Όνομα</span>
+          <span className="text-[10px] text-primary-100/50 uppercase tracking-wide">Όνομα</span>
           <input
             type="text"
             value={name}
@@ -92,9 +92,9 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
         </label>
 
         <div className="space-y-3">
-          <span className="text-[10px] text-gray-500 uppercase tracking-wide">Ασκήσεις</span>
+          <span className="text-[10px] text-primary-100/50 uppercase tracking-wide">Ασκήσεις</span>
           {rows.map((row, i) => (
-            <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/5 space-y-2">
+            <div key={i} className="p-3 rounded-2xl bg-primary-500/10 border border-primary-300/15 space-y-2">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
@@ -105,10 +105,10 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
                 />
                 <button
                   onClick={() => removeRow(i)}
-                  className="shrink-0 w-10 h-10 rounded-xl bg-white/5 hover:bg-danger-500/10 flex items-center justify-center transition-colors"
+                  className="shrink-0 w-10 h-10 rounded-2xl bg-primary-500/10 hover:bg-danger-500/10 flex items-center justify-center transition-colors"
                   aria-label="Διαγραφή άσκησης"
                 >
-                  <Trash2 size={16} className="text-gray-400" />
+                  <Trash2 size={16} className="text-primary-100/60" />
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -138,7 +138,7 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
           ))}
           <button
             onClick={() => setRows((prev) => [...prev, { ...emptyRow }])}
-            className="w-full flex items-center justify-center gap-2 p-3 rounded-xl text-sm text-primary-300 bg-white/5 hover:bg-white/10 transition-all duration-200"
+            className="w-full flex items-center justify-center gap-2 p-3 rounded-2xl text-sm text-primary-300 bg-primary-500/10 hover:bg-primary-500/15 transition-all duration-200"
           >
             <Plus size={16} /> Προσθήκη άσκησης
           </button>
@@ -149,13 +149,13 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
         <div className="grid grid-cols-2 gap-2 pt-1">
           <button
             onClick={onCancel}
-            className="p-3 rounded-xl text-sm text-gray-300 bg-white/5 hover:bg-white/10 transition-all duration-200"
+            className="p-3 rounded-2xl text-sm text-primary-100/85 bg-primary-500/10 hover:bg-primary-500/15 transition-all duration-200"
           >
             Άκυρο
           </button>
           <button
             onClick={handleSave}
-            className="p-3 rounded-xl text-sm font-semibold text-white bg-primary-500 hover:bg-primary-400 transition-all duration-200"
+            className="p-3 rounded-2xl text-sm font-semibold text-white bg-primary-500 hover:bg-primary-400 transition-all duration-200"
           >
             Αποθήκευση
           </button>

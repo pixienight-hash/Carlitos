@@ -31,9 +31,9 @@ export default function WorkoutCard({
   actionLabel,
 }: WorkoutCardProps) {
   const categoryConfig = {
-    cycling: { icon: Bike, text: 'text-sky-300' },
+    cycling: { icon: Bike, text: 'text-primary-300' },
     strength: { icon: Dumbbell, text: 'text-primary-300' },
-    recovery: { icon: Moon, text: 'text-secondary-300' },
+    recovery: { icon: Moon, text: 'text-primary-300' },
   };
   const config = categoryConfig[workout.category];
   const Icon = config.icon;
@@ -72,7 +72,7 @@ export default function WorkoutCard({
             </div>
             <ChevronRight
               size={18}
-              className="text-gray-500 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+              className="text-primary-100/50 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
             />
           </div>
         </div>

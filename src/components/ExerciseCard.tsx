@@ -208,7 +208,7 @@ export default function ExerciseCard({
     <div
       className={`neon-panel overflow-hidden transition-all duration-200 ${
         log.done
-          ? 'border-secondary-400/35 bg-gradient-to-br from-secondary-500/[0.08] via-base-700/90 to-base-800/90 shadow-[0_10px_28px_rgba(52,211,153,0.1)]'
+          ? 'border-primary-400/35 bg-gradient-to-br from-primary-500/[0.08] via-base-700/90 to-base-800/90 shadow-[0_10px_28px_rgba(247,37,133,0.1)]'
           : ''
       }`}
     >
@@ -225,7 +225,7 @@ export default function ExerciseCard({
                 <p className="text-sm font-bold text-primary-200">{exercise.sets} × {exercise.reps}{exercise.weight ? ` · ${exercise.weight}` : ''}</p>
               </div>
               <button type="button" onClick={handleToggleDone} aria-label={log.done ? 'Ολοκληρώθηκε' : 'Σημείωση ολοκλήρωσης'} aria-pressed={log.done}
-                className={`shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all active:scale-90 ${log.done ? 'bg-secondary-500 border-secondary-300 shadow-[0_0_16px_rgba(52,211,153,0.55)]' : 'border-white/60 bg-black/35 backdrop-blur'}`}>
+                className={`shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all active:scale-90 ${log.done ? 'bg-primary-500 border-primary-300 shadow-[0_0_16px_rgba(247,37,133,0.55)]' : 'border-white/60 bg-black/35 backdrop-blur'}`}>
                 {log.done && <Check size={17} className="text-white" strokeWidth={2.8} />}
               </button>
             </div>
@@ -246,7 +246,7 @@ export default function ExerciseCard({
                 <h3 className="font-bold text-sm text-white mt-0.5 leading-snug">{exercise.nameEl}</h3>
               </div>
               <button type="button" onClick={handleToggleDone} aria-pressed={log.done}
-                className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center ${log.done ? 'bg-secondary-500 border-secondary-300' : 'border-base-400 bg-primary-500/10'}`}>
+                className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center ${log.done ? 'bg-primary-500 border-primary-300' : 'border-base-400 bg-primary-500/10'}`}>
                 {log.done && <Check size={15} className="text-white" strokeWidth={2.8} />}
               </button>
             </div>
@@ -267,7 +267,7 @@ export default function ExerciseCard({
       {/* Optional Automatic Progression Suggestion Banner (hidden behind setting, default OFF) */}
       {showAutoProgression && advice && adviceStyle && (
         <div className="px-4 pb-3">
-          <div className={`p-3 rounded-xl border space-y-2 ${adviceStyle.box}`}>
+          <div className={`p-3 rounded-2xl border space-y-2 ${adviceStyle.box}`}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2 min-w-0">
                 {advice.action === 'increase' ? (
@@ -285,7 +285,7 @@ export default function ExerciseCard({
                 <button
                   type="button"
                   onClick={handleApplySuggestion}
-                  className="shrink-0 h-7 px-2.5 rounded-lg bg-primary-500/20 hover:bg-primary-500/25 text-[11px] font-semibold text-white inline-flex items-center gap-1 transition-all active:scale-95"
+                  className="shrink-0 h-7 px-2.5 rounded-2xl bg-primary-500/20 hover:bg-primary-500/25 text-[11px] font-semibold text-white inline-flex items-center gap-1 transition-all active:scale-95"
                 >
                   <ArrowUpRight size={12} />
                   Εφαρμογή
@@ -318,7 +318,7 @@ export default function ExerciseCard({
           )}
 
           {previous && (
-            <div className="px-3 py-2 rounded-xl bg-primary-500/10 border border-primary-300/25 space-y-1.5">
+            <div className="px-3 py-2 rounded-2xl bg-primary-500/10 border border-primary-300/25 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] text-primary-100/85 truncate tabular-nums">
                   Προηγούμενη φορά ({formatShortDate(previous.date)}):{' '}
@@ -341,7 +341,7 @@ export default function ExerciseCard({
                   {history.map((entry, idx) => (
                     <div
                       key={`${entry.date}-${entry.exerciseId}-${idx}`}
-                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-primary-500/10 text-primary-100/85"
+                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-2xl bg-primary-500/10 text-primary-100/85"
                     >
                       <span className="text-primary-100/85 tabular-nums shrink-0">{formatShortDate(entry.date)}</span>
                       <span className="font-medium tabular-nums truncate">{formatHistoryLine(entry)}</span>
@@ -379,7 +379,7 @@ export default function ExerciseCard({
                 type="button"
                 onClick={() => handleSetToggle(idx)}
                 aria-pressed={setItem.done}
-                className={`w-16 h-9 px-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 border transition-all duration-150 ease-spring active:scale-90 ${
+                className={`w-16 h-9 px-2 rounded-2xl text-xs font-bold inline-flex items-center justify-center gap-1 border transition-all duration-150 ease-spring active:scale-90 ${
                   setItem.done
                     ? 'neon-pill-on'
                     : 'neon-pill'

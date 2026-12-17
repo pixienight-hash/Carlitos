@@ -327,7 +327,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
           <span
             className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums border ${
               totalDelta <= 0
-                ? 'bg-secondary-500/15 text-primary-200 border-secondary-500/30'
+                ? 'bg-primary-500/15 text-primary-200 border-primary-500/30'
                 : 'bg-warning-500/15 text-primary-300 border-warning-500/30'
             }`}
           >
@@ -346,7 +346,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
         <>
           {/* Selected / Latest scan readout */}
           {activePoint && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-primary-500/10 border border-primary-300/15 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-primary-500/10 border border-primary-300/15 text-xs">
               <div className="flex items-center gap-2">
                 <span className="text-primary-100/85 tabular-nums">{formatShortDate(activePoint.dateStr)}</span>
                 <span className="text-base font-bold text-primary-200 tabular-nums">

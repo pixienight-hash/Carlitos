@@ -121,7 +121,7 @@ export default function FeedbackExportCard() {
         className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
         aria-expanded={open}
       >
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
           <FileText size={17} className="text-primary-300" />
         </div>
         <span className="flex-1 text-left text-sm font-medium text-white">Εξαγωγή ανά ημέρα (μήνας / εβδομάδα)</span>
@@ -136,7 +136,7 @@ export default function FeedbackExportCard() {
               type="button"
               onClick={() => setMode('month')}
               aria-pressed={mode === 'month'}
-              className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
+              className={`h-9 rounded-2xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'month'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
                   : 'text-primary-100/85 hover:text-white'
@@ -148,7 +148,7 @@ export default function FeedbackExportCard() {
               type="button"
               onClick={() => setMode('week')}
               aria-pressed={mode === 'week'}
-              className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
+              className={`h-9 rounded-2xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'week'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
                   : 'text-primary-100/85 hover:text-white'
@@ -160,7 +160,7 @@ export default function FeedbackExportCard() {
               type="button"
               onClick={() => setMode('last7')}
               aria-pressed={mode === 'last7'}
-              className={`h-9 rounded-xl text-xs font-bold transition-all duration-200 ease-spring ${
+              className={`h-9 rounded-2xl text-xs font-bold transition-all duration-200 ease-spring ${
                 mode === 'last7'
                   ? 'bg-gradient-to-br from-primary-400/25 to-primary-500/15 text-primary-100 border border-primary-300/35 shadow-[0_4px_12px_rgba(244,114,160,0.2)]'
                   : 'text-primary-100/85 hover:text-white'
@@ -176,7 +176,7 @@ export default function FeedbackExportCard() {
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
+                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-2xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
               >
                 {availableMonths.map((ym) => (
                   <option key={ym} value={ym} className="bg-base-800 text-white">
@@ -193,7 +193,7 @@ export default function FeedbackExportCard() {
               <select
                 value={selectedWeek}
                 onChange={(e) => setSelectedWeek(e.target.value)}
-                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
+                className="w-full bg-primary-500/10 border border-primary-300/25 rounded-2xl p-2.5 text-sm text-white focus:outline-none focus:border-primary-400/30"
               >
                 {availableWeeks.map((w) => (
                   <option key={w.weekStart} value={w.weekStart} className="bg-base-800 text-white">
@@ -205,7 +205,7 @@ export default function FeedbackExportCard() {
           )}
 
           {/* Summary-only toggle */}
-          <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-primary-500/10 border border-primary-300/15">
+          <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-primary-500/10 border border-primary-300/15">
             <span className="text-xs font-medium text-white">Μόνο σύνοψη</span>
             <button
               type="button"
@@ -251,7 +251,7 @@ export default function FeedbackExportCard() {
           {/* Parts output */}
           <div className="space-y-3">
             {result.parts.map((part) => (
-              <div key={part.index} className="p-3 rounded-xl bg-primary-500/10 border border-primary-300/25 space-y-2.5">
+              <div key={part.index} className="p-3 rounded-2xl bg-primary-500/10 border border-primary-300/25 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-primary-300">
                     {part.total > 1 ? `Μέρος ${part.index}/${part.total}` : part.title}
@@ -264,7 +264,7 @@ export default function FeedbackExportCard() {
                   readOnly
                   value={part.text}
                   rows={Math.min(10, Math.max(4, part.text.split('\n').length))}
-                  className="w-full bg-primary-500/10 border border-primary-300/15 rounded-xl p-2.5 text-[11px] font-mono text-primary-100/85 focus:outline-none resize-y leading-relaxed"
+                  className="w-full bg-primary-500/10 border border-primary-300/15 rounded-2xl p-2.5 text-[11px] font-mono text-primary-100/85 focus:outline-none resize-y leading-relaxed"
                 />
 
                 <div className="flex flex-wrap gap-2">
@@ -273,7 +273,7 @@ export default function FeedbackExportCard() {
                     onClick={() => handleCopyPart(part.index, part.text)}
                     className={`min-w-0 flex-1 py-2.5 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ease-spring active:translate-y-0.5 ${
                       copiedPart === part.index
-                        ? 'bg-gradient-to-b from-secondary-400 to-secondary-500 text-white shadow-[0_4px_0_#047857,0_8px_18px_rgba(52,211,153,0.3)]'
+                        ? 'bg-gradient-to-b from-primary-400 to-primary-500 text-white shadow-[0_4px_0_#7209B7,0_8px_18px_rgba(247,37,133,0.3)]'
                         : 'btn-primary py-2.5'
                     }`}
                   >

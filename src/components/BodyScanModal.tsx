@@ -160,22 +160,22 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
       onClick={onClose}
     >
       <div
-        className="w-full min-w-0 max-w-full sm:max-w-md max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-gradient-to-b from-base-700/95 to-base-800 border border-primary-200/15 p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,232,242,0.12),0_24px_60px_rgba(0,0,0,0.65)] animate-scale-in"
+        className="neon-sheet min-w-0 max-h-[88vh] p-4 space-y-4 animate-scale-in sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Καταγραφή μέτρησης σώματος"
       >
-        <div className="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-1 mb-1 sm:hidden" />
+        <div className="w-10 h-1 rounded-full bg-primary-300/40 mx-auto -mt-1 mb-1 sm:hidden" />
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-rose-500/15 border border-primary-300/30 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-primary-700/20 border border-primary-300/30 flex items-center justify-center shrink-0">
               <Scale size={18} className="text-primary-200" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base font-bold text-gray-100 leading-tight">Μέτρηση σώματος</h2>
-              <p className="text-[11px] text-gray-400 mt-0.5 truncate">
+              <h2 className="text-base font-bold text-white leading-tight">Μέτρηση σώματος</h2>
+              <p className="text-[11px] text-primary-100/60 mt-0.5 truncate">
                 {prefilledFrom
                   ? isExisting
                     ? `Επεξεργασία καταγραφής ${formatShortDate(prefilledFrom)}`
@@ -187,17 +187,17 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl bg-white/[0.06] hover:bg-white/10 border border-white/10 flex items-center justify-center shrink-0 transition-all active:scale-90"
+            className="w-9 h-9 rounded-2xl bg-primary-500/10 hover:bg-primary-500/15 border border-primary-300/20 flex items-center justify-center shrink-0 transition-all active:scale-90"
             aria-label="Κλείσιμο"
           >
-            <X size={18} className="text-gray-200" />
+            <X size={18} className="text-primary-50" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Date */}
           <label className="block space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Ημερομηνία</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-primary-100/60">Ημερομηνία</span>
             <input
               type="date"
               value={date}
@@ -213,7 +213,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
             </span>
             <div className="grid grid-cols-2 gap-2.5">
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Βάρος (kg)</span>
+                <span className="text-[11px] text-primary-100/60">Βάρος (kg)</span>
                 <input
                   type="number"
                   step="0.1"
@@ -225,7 +225,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Λίπος (%)</span>
+                <span className="text-[11px] text-primary-100/60">Λίπος (%)</span>
                 <input
                   type="number"
                   step="0.1"
@@ -237,7 +237,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Μυϊκή μάζα (kg)</span>
+                <span className="text-[11px] text-primary-100/60">Μυϊκή μάζα (kg)</span>
                 <input
                   type="number"
                   step="0.1"
@@ -249,7 +249,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Μάζα λίπους (kg)</span>
+                <span className="text-[11px] text-primary-100/60">Μάζα λίπους (kg)</span>
                 <input
                   type="number"
                   step="0.1"
@@ -270,7 +270,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
             </span>
             <div className="grid grid-cols-3 gap-2">
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Μέση</span>
+                <span className="text-[11px] text-primary-100/60">Μέση</span>
                 <input
                   type="number"
                   step="0.1"
@@ -282,7 +282,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Γλουτοί</span>
+                <span className="text-[11px] text-primary-100/60">Γλουτοί</span>
                 <input
                   type="number"
                   step="0.1"
@@ -294,7 +294,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-[11px] text-gray-400">Μηρός</span>
+                <span className="text-[11px] text-primary-100/60">Μηρός</span>
                 <input
                   type="number"
                   step="0.1"
@@ -314,7 +314,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
               type="button"
               onClick={() => setShowMore((v) => !v)}
               aria-expanded={showMore}
-              className="w-full flex items-center justify-between text-[11px] font-medium text-gray-400 hover:text-gray-200 py-1 transition-colors"
+              className="w-full flex items-center justify-between text-[11px] font-medium text-primary-100/60 hover:text-primary-50 py-1 transition-colors"
             >
               <span>Επιπλέον πεδία (Πόδι Δ / Α)</span>
               {showMore ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -322,7 +322,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
             {showMore && (
               <div className="grid grid-cols-2 gap-2.5 pt-2 animate-fade-in">
                 <label className="space-y-1">
-                  <span className="text-[11px] text-gray-400">Πόδι Δ (kg)</span>
+                  <span className="text-[11px] text-primary-100/60">Πόδι Δ (kg)</span>
                   <input
                     type="number"
                     step="0.1"
@@ -334,7 +334,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[11px] text-gray-400">Πόδι Α (kg)</span>
+                  <span className="text-[11px] text-primary-100/60">Πόδι Α (kg)</span>
                   <input
                     type="number"
                     step="0.1"
@@ -350,7 +350,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
           </div>
 
           {/* Photo reminder */}
-          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-info-500/5 border border-info-500/15 text-[11px] text-gray-400">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-primary-500/5 border border-primary-500/15 text-[11px] text-primary-100/60">
             <Camera size={13} className="text-info-400 shrink-0" />
             <span>Υπενθύμιση: φωτογραφίες (μπροστά, πλάι, πίσω) στον ίδιο φωτισμό.</span>
           </div>
@@ -368,7 +368,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
               type="submit"
               disabled={saved}
               className={`py-2.5 px-4 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                saved ? 'bg-secondary-500 text-white' : 'btn-primary'
+                saved ? 'bg-primary-500 text-white' : 'btn-primary'
               }`}
             >
               {saved ? (
@@ -384,12 +384,12 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
 
         {/* Collapsible history for quick editing */}
         {recentDates.length > 0 && (
-          <div className="pt-2 border-t border-white/5 space-y-1.5">
+          <div className="pt-2 border-t border-primary-300/15 space-y-1.5">
             <button
               type="button"
               onClick={() => setShowHistory((v) => !v)}
               aria-expanded={showHistory}
-              className="w-full flex items-center justify-between text-[11px] font-medium text-gray-400 hover:text-gray-200 py-0.5 transition-colors"
+              className="w-full flex items-center justify-between text-[11px] font-medium text-primary-100/60 hover:text-primary-50 py-0.5 transition-colors"
             >
               <span>Πρόσφατες καταγραφές ({recentDates.length})</span>
               {showHistory ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -412,13 +412,13 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
                       key={d}
                       type="button"
                       onClick={() => handleDateChange(d)}
-                      className={`w-full text-left flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-lg transition-colors ${
+                      className={`w-full text-left flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-2xl transition-colors ${
                         d === date
                           ? 'bg-primary-500/15 border border-primary-400/30 text-primary-100'
-                          : 'bg-white/[0.03] hover:bg-white/[0.07] text-gray-300'
+                          : 'bg-primary-500/10 hover:bg-primary-500/15 text-primary-100/85'
                       }`}
                     >
-                      <span className="font-medium text-gray-400 tabular-nums shrink-0">{d}</span>
+                      <span className="font-medium text-primary-100/60 tabular-nums shrink-0">{d}</span>
                       <span className="tabular-nums text-[11px] truncate">{summary || '—'}</span>
                     </button>
                   );

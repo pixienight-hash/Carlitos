@@ -139,7 +139,7 @@ const toneClass = {
   ahead: 'border-fuchsia-300/50 bg-fuchsia-500/25 text-fuchsia-50',
   pace: 'border-pink-300/40 bg-pink-500/20 text-pink-50',
   behind: 'border-amber-300/40 bg-amber-500/15 text-amber-100',
-  none: 'border-white/15 bg-white/5 text-pink-100/70',
+  none: 'border-white/15 bg-primary-500/10 text-pink-100/70',
 } as const;
 
 function GoalCard(p: GoalCardProps) {
@@ -154,7 +154,7 @@ function GoalCard(p: GoalCardProps) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,4,22,.05),rgba(27,4,22,.88))]" />
         <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between gap-2">
           <h3 className="min-w-0 break-words text-[13px] font-extrabold leading-tight text-white">{p.title}</h3>
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-pink-300/40 bg-[#2A0720]/80 text-pink-200 shadow-[0_0_12px_rgba(255,79,163,.4)]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-2xl border border-pink-300/40 bg-[#2A0720]/80 text-pink-200 shadow-[0_0_12px_rgba(255,79,163,.4)]">
             {p.icon}
           </span>
         </div>
@@ -185,7 +185,7 @@ function GoalCard(p: GoalCardProps) {
         {p.milestones && (
           <div className="mt-1 grid w-full min-w-0 grid-cols-3 gap-1 text-[9px] [&>*]:min-w-0 leading-tight text-pink-100/60">
             {p.milestones.map((m, i) => (
-              <span key={i} className="min-w-0 rounded-lg bg-black/30 px-1 py-1">
+              <span key={i} className="min-w-0 rounded-2xl bg-black/30 px-1 py-1">
                 Μήνας {i + 1}
                 <span className="block truncate font-bold tabular-nums text-pink-100">{m}</span>
               </span>
@@ -364,7 +364,7 @@ export default function GoalsSection() {
   const behind = paceStates.filter((t) => t === 'behind').length;
 
   return (
-    <div className="min-w-0 space-y-5 animate-slide-up">
+    <div className="min-w-0 space-y-4 animate-slide-up">
       <header className="rounded-3xl border border-pink-400/30 bg-[radial-gradient(circle_at_top_right,rgba(255,79,163,.35),transparent_55%),linear-gradient(145deg,#4A0E38,#1B0416)] p-4 shadow-[0_0_28px_rgba(247,37,133,.22)]">
         <div className="flex items-center gap-2.5">
           <Target className="text-pink-300" size={22} />
@@ -396,14 +396,14 @@ export default function GoalsSection() {
               <button
                 type="button"
                 onClick={() => { saveGoalsConfig({ startDate: today }); setConfirmStart(false); setRevision((r) => r + 1); }}
-                className="rounded-xl bg-[linear-gradient(90deg,#F72585,#B5179E)] px-3 py-2.5 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,.5)] transition active:scale-[0.98]"
+                className="rounded-2xl bg-[linear-gradient(90deg,#F72585,#B5179E)] px-3 py-2.5 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,.5)] transition active:scale-[0.98]"
               >
                 Ναι, έναρξη
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmStart(false)}
-                className="rounded-xl border border-white/20 bg-white/5 px-3 py-2.5 text-sm font-bold text-pink-100 transition active:scale-[0.98]"
+                className="rounded-2xl border border-white/20 bg-primary-500/10 px-3 py-2.5 text-sm font-bold text-pink-100 transition active:scale-[0.98]"
               >
                 Άκυρο
               </button>
@@ -422,14 +422,14 @@ export default function GoalsSection() {
             ['Μήνας 2', month2Date],
             ['Μήνας 3', milestones.month3Date],
           ].map(([label, date]) => (
-            <span key={label} className="min-w-0 rounded-xl bg-black/30 px-1 py-1.5">
+            <span key={label} className="min-w-0 rounded-2xl bg-black/30 px-1 py-1.5">
               {label}
               <span className="block font-bold text-pink-100">{formatShortDate(date)}</span>
             </span>
           ))}
         </div>
 
-        <p className="mt-3 flex items-start gap-2 rounded-2xl border border-white/10 bg-black/25 px-3 py-2 text-xs leading-snug text-pink-100/80">
+        <p className="mt-3 flex items-start gap-2 rounded-2xl border border-primary-300/20 bg-black/25 px-3 py-2 text-xs leading-snug text-pink-100/80">
           <CalendarRange size={15} className="mt-0.5 shrink-0 text-pink-300" />
           <span>
             Εβδομαδιαία ανασκόπηση: {onPace} στόχοι σώματος μέσα στον ρυθμό
@@ -438,7 +438,7 @@ export default function GoalsSection() {
           </span>
         </p>
 
-        <label className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/25 px-3 py-2 text-xs text-pink-100/75">
+        <label className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary-300/20 bg-black/25 px-3 py-2 text-xs text-pink-100/75">
           <span>Έναρξη τριμήνου · λήξη {formatShortDate(milestones.month3Date)}</span>
           <input
             type="date"
@@ -449,7 +449,7 @@ export default function GoalsSection() {
                 setRevision((r) => r + 1);
               }
             }}
-            className="min-w-0 rounded-lg border border-pink-300/30 bg-[#2A0720] px-2 py-1.5 text-xs font-semibold text-white [color-scheme:dark]"
+            className="min-w-0 rounded-2xl border border-pink-300/30 bg-[#2A0720] px-2 py-1.5 text-xs font-semibold text-white [color-scheme:dark]"
             aria-label="Ημερομηνία έναρξης στόχων"
           />
         </label>
@@ -536,7 +536,7 @@ export default function GoalsSection() {
           weekly={waterDays > 0 ? `Μ.ό. 7 ημερών: ${num(waterSum / waterDays, 2)} L (${waterDays} καταγραμμένες)` : 'Χωρίς καταγραφή νερού ακόμη'}
           source="Ο στόχος νερού της ημέρας"
         >
-          <label className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/25 px-2.5 py-1.5 text-[11px] text-pink-100/75">
+          <label className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-primary-300/20 bg-black/25 px-2.5 py-1.5 text-[11px] text-pink-100/75">
             <span>Στόχος (L)</span>
             <input
               type="number" min="0.5" max="5" step="0.25" value={todayEntry.waterGoal}
@@ -544,7 +544,7 @@ export default function GoalsSection() {
                 const value = Number(e.target.value);
                 if (Number.isFinite(value) && value >= 0.5 && value <= 5) updateTodayEntry({ waterGoal: value });
               }}
-              className="w-16 min-w-0 rounded-lg border border-pink-300/30 bg-[#2A0720] px-2 py-1 text-right text-xs font-bold text-white"
+              className="w-16 min-w-0 rounded-2xl border border-pink-300/30 bg-[#2A0720] px-2 py-1 text-right text-xs font-bold text-white"
               aria-label="Στόχος νερού σε λίτρα"
             />
           </label>

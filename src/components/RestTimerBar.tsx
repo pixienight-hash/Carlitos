@@ -19,33 +19,33 @@ export default function RestTimerBar() {
       <div className="mx-auto w-full min-w-0 max-w-full sm:max-w-md pointer-events-auto card border-primary-400/30 p-3 flex items-center gap-2 animate-slide-up shadow-xl shadow-black/40">
         <div className="flex-1 min-w-0">
           <p className="label-sm">ΔΙΑΛΕΙΜΜΑ · {timer.label}</p>
-          <p className="text-xl font-bold tabular-nums text-gray-100">{formatClock(leftMs)}</p>
+          <p className="text-xl font-bold tabular-nums text-white">{formatClock(leftMs)}</p>
         </div>
         <button
           onClick={() => adjust(-15)}
-          className="h-10 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300 tap-target transition-all duration-200 active:scale-95"
+          className="h-10 px-2.5 rounded-2xl bg-primary-500/10 hover:bg-primary-500/15 text-xs font-semibold text-primary-100/85 tap-target transition-all duration-200 active:scale-95"
         >
           −15″
         </button>
         <button
           onClick={() => adjust(15)}
-          className="h-10 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300 tap-target transition-all duration-200 active:scale-95"
+          className="h-10 px-2.5 rounded-2xl bg-primary-500/10 hover:bg-primary-500/15 text-xs font-semibold text-primary-100/85 tap-target transition-all duration-200 active:scale-95"
         >
           +15″
         </button>
         <button
           onClick={togglePause}
           aria-label={paused ? 'Συνέχεια' : 'Παύση'}
-          className="w-10 h-10 rounded-xl bg-primary-500/15 hover:bg-primary-500/25 flex items-center justify-center tap-target transition-all duration-200 active:scale-95"
+          className="w-10 h-10 rounded-2xl bg-primary-500/15 hover:bg-primary-500/25 flex items-center justify-center tap-target transition-all duration-200 active:scale-95"
         >
           {paused ? <Play size={18} className="text-primary-300" /> : <Pause size={18} className="text-primary-300" />}
         </button>
         <button
           onClick={stop}
           aria-label="Παράλειψη"
-          className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center tap-target transition-all duration-200 active:scale-95"
+          className="w-10 h-10 rounded-2xl bg-primary-500/10 hover:bg-primary-500/15 flex items-center justify-center tap-target transition-all duration-200 active:scale-95"
         >
-          <SkipForward size={18} className="text-gray-300" />
+          <SkipForward size={18} className="text-primary-100/85" />
         </button>
       </div>
     </div>
