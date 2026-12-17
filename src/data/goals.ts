@@ -6,7 +6,7 @@ export const goals: Goal[] = [
     name: 'Weight',
     nameEl: 'Βάρος',
     current: '69 kg',
-    target: '64 kg',
+    target: '63 kg (τρίμηνο) · 59 kg τελικός',
     progress: 0,
     category: 'weight',
   },
