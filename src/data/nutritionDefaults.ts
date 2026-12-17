@@ -12,6 +12,10 @@ export const DEFAULT_FOODS: FoodItem[] = [
   { id: 'mango', name: 'Μάνγκο', kcalPer100: 60, proteinPer100: 0.8 },
   { id: 'avocado', name: 'Αβοκάντο', kcalPer100: 160, proteinPer100: 2 },
   { id: 'chicken', name: 'Στήθος κοτόπουλο μαγειρεμένο', kcalPer100: 165, proteinPer100: 31 },
+  // Maria weighs chicken raw (150 g). Raw kcal/protein are not in her
+  // database, so they stay 0 = unknown instead of inventing numbers or
+  // misusing cooked values.
+  { id: 'chicken-raw', name: 'Στήθος κοτόπουλο ωμό', kcalPer100: 0, proteinPer100: 0 },
   { id: 'salmon', name: 'Σολομός μαγειρεμένος', kcalPer100: 206, proteinPer100: 22 },
   { id: 'sea-bream', name: 'Τσιπούρα μαγειρεμένη', kcalPer100: 125, proteinPer100: 21 },
   { id: 'rice', name: 'Ρύζι μαγειρεμένο', kcalPer100: 130, proteinPer100: 2.7 },
@@ -37,6 +41,7 @@ export const DEFAULT_FOOD_GRAMS: Record<string, number> = {
   mango: 150,
   avocado: 80,
   chicken: 150,
+  'chicken-raw': 150,
   salmon: 150,
   'sea-bream': 150,
   rice: 180,
