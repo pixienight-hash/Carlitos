@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { workouts, dayLabels, dayOfDate } from '@/data/workouts';
-import { phases, getActivePhase } from '@/data/phases';
 import { resolveDayWorkout, hasDayWorkoutOverride } from '@/services/daySchedule';
 import WorkoutCard from '@/components/WorkoutCard';
-import PhaseTimeline from '@/components/PhaseTimeline';
+import ProgramCard from '@/components/ProgramCard';
 import NutritionPlanView from '@/components/NutritionPlanView';
 import { Bike, Dumbbell, Moon } from 'lucide-react';
 
@@ -22,7 +21,6 @@ const tabs: { id: PlanTab; label: string }[] = [
 export default function Plan({ onOpenWorkout }: PlanProps) {
   const { todayDate } = useApp();
   const [tab, setTab] = useState<PlanTab>('workout');
-  const activePhase = getActivePhase(todayDate);
   const todayDay = dayOfDate(todayDate);
   const todayWorkout = resolveDayWorkout(todayDate);
   const isOverridden = hasDayWorkoutOverride(todayDate);
@@ -125,13 +123,7 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
               })}
             </div>
 
-            {/* Phase timeline */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="label-sm">ΦΑΣΕΙΣ ΠΡΟΠΟΝΗΣΗΣ</span>
-              </div>
-              <PhaseTimeline phases={phases} activePhaseId={activePhase.id} />
-            </div>
+            <ProgramCard />
           </>
         ) : (
           <NutritionPlanView />

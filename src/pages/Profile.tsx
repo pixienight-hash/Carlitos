@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import { goals } from '@/data/goals';
-import { phases } from '@/data/phases';
-import { getActivePhase } from '@/data/phases';
 import { achievements as defaultAchievements } from '@/data/achievements';
 import {
   getStreak, getGermanDaysCompleted, getNutritionConsistency,
@@ -33,7 +31,7 @@ import {
   type WeekTargetImportReport,
   type WeekTargetsMap,
 } from '@/services/weekTargets';
-import PhaseTimeline from '@/components/PhaseTimeline';
+import ProgramCard from '@/components/ProgramCard';
 import AchievementCard from '@/components/AchievementCard';
 import FeedbackExportCard from '@/components/FeedbackExportCard';
 import type { Achievement } from '@/types';
@@ -82,7 +80,6 @@ export default function Profile() {
   const knownExercises = getKnownExercises();
   const activeTargetIds = Object.keys(weekTargets);
 
-  const activePhase = getActivePhase(todayDate);
   const streak = getStreak(todayDate);
   const germanDays = getGermanDaysCompleted();
   const nutritionConsistency = getNutritionConsistency(7, todayDate);
@@ -361,10 +358,8 @@ export default function Profile() {
           </div>
         </div>
 
-        {/* Current phase */}
         <div className="animate-slide-up" style={{ animationDelay: '50ms' }}>
-          <span className="label-sm mb-3 block">ΤΡΕΧΟΥΣΑ ΦΑΣΗ</span>
-          <PhaseTimeline phases={phases} activePhaseId={activePhase.id} />
+          <ProgramCard />
         </div>
 
         {/* Goals */}
