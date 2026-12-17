@@ -8,9 +8,8 @@ import MoodPicker from '@/components/MoodPicker';
 import WorkoutCard from '@/components/WorkoutCard';
 import WorkoutPicker from '@/components/WorkoutPicker';
 import DayMealsCard from '@/components/DayMealsCard';
-import ProgramCard from '@/components/ProgramCard';
 import type { ScreenName, KneeStatus, HeadacheStatus, BowelStatus } from '@/types';
-import { ArrowLeftRight, BookOpen, Check, ChevronDown, Flame, Heart, Flower2, Minus, Pencil, Plus, Utensils } from 'lucide-react';
+import { ArrowLeftRight, BookOpen, Check, ChevronDown, Flame, Heart, Flower2, Minus, Pencil, Plus, Utensils, Sun, Pill, Zap } from 'lucide-react';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import { getDayLogs } from '@/services/workoutLogs';
 
@@ -105,7 +104,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
   );
 
   return (
-    <div className="min-h-screen pb-nav">
+    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
       <div className="safe-top px-5 pt-6 pb-3">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -121,7 +120,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         </div>
       </div>
 
-      <div className="px-4 space-y-3">
+      <div className="px-4 space-y-3 w-full min-w-0">
         {todayWorkout && (
           <div className="animate-slide-up">
             <WorkoutCard workout={todayWorkout} onClick={() => onOpenWorkout(todayWorkout.id)}
@@ -135,7 +134,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         )}
 
         {/* Water + Meals: the rings themselves are the controls */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
           <div className="card p-4 flex flex-col items-center">
             <h2 className="text-lg font-extrabold text-white mb-2">Νερό</h2>
             <div className="relative">
@@ -147,9 +146,9 @@ export default function Today({ onOpenWorkout }: TodayProps) {
                 <span className="text-[11px] text-gray-400 mt-1">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
               </ProgressRing>
               <button onClick={() => adjustWater(-0.25)} aria-label="Μείον 250 ml"
-                className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Minus size={16} /></button>
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Minus size={16} /></button>
               <button onClick={() => adjustWater(0.25)} aria-label="Συν 250 ml"
-                className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Plus size={16} /></button>
+                className="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90"><Plus size={16} /></button>
             </div>
             <span className="text-xs text-gray-400 mt-2">250 ml</span>
           </div>
@@ -173,22 +172,23 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         )}
 
         {/* Supplements (direct toggles) + German (inline expand) */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="card p-3.5">
-            <h2 className="text-sm font-extrabold text-white text-center mb-2.5">Συμπληρώματα</h2>
+        <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
+          <div className="card p-3.5 bg-gradient-to-br from-primary-500/20 via-base-700/90 to-violet-900/40 border-primary-300/40 shadow-[0_0_22px_rgba(247,37,133,0.25)]">
+            <h2 className="text-sm font-extrabold text-white text-center mb-2.5">✨ Συμπληρώματα</h2>
             <div className="flex flex-wrap justify-center gap-1.5">
               {[
-                { key: 'protein' as const, label: 'D3+K2', value: todayEntry.protein },
-                { key: 'creatine' as const, label: 'Κρεατίνη 5g', value: todayEntry.creatine },
-                { key: 'magnesium' as const, label: 'Mg', value: todayEntry.magnesium },
+                { key: 'protein' as const, label: 'D3+K2', value: todayEntry.protein, Icon: Sun },
+                { key: 'creatine' as const, label: 'Κρεατίνη 5g', value: todayEntry.creatine, Icon: Zap },
+                { key: 'magnesium' as const, label: 'Mg', value: todayEntry.magnesium, Icon: Pill },
               ].map((item) => (
                 <button key={item.key} type="button" aria-pressed={item.value}
                   onClick={() => updateTodayEntry({ [item.key]: !item.value } as Partial<typeof todayEntry>)}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-bold active:scale-95 ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-extrabold active:scale-95 transition-all ${
                     item.value ? 'border-primary-300/70 bg-primary-500/25 text-white shadow-[0_0_12px_rgba(247,37,133,0.45)]' : 'border-white/15 bg-white/[0.04] text-gray-300'}`}>
                   <span className={`w-4 h-4 rounded-full flex items-center justify-center ${item.value ? 'bg-primary-400' : 'border border-gray-500'}`}>
                     {item.value && <Check size={11} className="text-white" strokeWidth={3} />}
                   </span>
+                  <item.Icon size={14} className={item.value ? 'text-primary-200' : 'text-gray-400'} />
                   {item.label}
                 </button>
               ))}
@@ -207,7 +207,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         )}
 
         {/* Self-care + Wellness (inline expand) */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
           {summaryCard('selfcare', <Flower2 size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />, 'Self-care', `${selfCarePct}%`)}
           {summaryCard('wellness', <Heart size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />, 'Wellness', `${wellnessCount}/5`)}
         </div>
@@ -235,7 +235,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
               {statusRow<Exclude<BowelStatus, null>>([{ status: 'yes', labelEl: 'Ναι' }, { status: 'no', labelEl: 'Όχι' }],
                 todayEntry.bowel, (s) => updateTodayEntry({ bowel: s }))}
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 min-w-0 [&>*]:min-w-0">
               <label className="block">
                 <span className="text-xs font-bold text-gray-300">⚖️ Βάρος (kg)</span>
                 <input type="number" step="0.1" min={30} max={200} inputMode="decimal" placeholder="π.χ. 68.6"
@@ -266,7 +266,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         )}
 
         {/* Mood + Notes */}
-        <div className="grid grid-cols-[1.5fr_1fr] gap-3">
+        <div className="grid grid-cols-[1.5fr_1fr] gap-3 min-w-0 [&>*]:min-w-0">
           <div className="card p-3.5">
             <h2 className="text-base font-extrabold text-white mb-2">Πώς νιώθεις;</h2>
             <MoodPicker value={todayEntry.mood} onChange={(mood) => updateTodayEntry({ mood })} />
@@ -283,8 +283,6 @@ export default function Today({ onOpenWorkout }: TodayProps) {
               className="mt-2 w-full bg-base-600/50 border border-white/10 rounded-xl p-3 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-primary-400/40 resize-none" />
           </div>
         )}
-
-        <ProgramCard />
       </div>
 
       {workoutPickerOpen && (
