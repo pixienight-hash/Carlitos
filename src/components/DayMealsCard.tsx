@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Check, ChevronDown, Droplets, Flame, Beef, PencilLine, Plus, Settings2, Undo2, X } from 'lucide-react';
-import MealEditor from '@/components/MealEditor';
+import { Check, ChevronDown, Droplets, Flame, Beef, PencilLine, Plus, Undo2, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import type { Meal } from '@/types';
@@ -52,7 +50,6 @@ const ONE_TAP_PRESETS: {
 export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardProps) {
   const { todayDate } = useApp();
   const { plan, dayState, refresh } = useMealPlan(date);
-  const [editing, setEditing] = useState(false);
   const [textOpen, setTextOpen] = useState(false);
   const [textFeedback, setTextFeedback] = useState<string | null>(null);
   const [lastPreset, setLastPreset] = useState<{
@@ -230,7 +227,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
         <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
           Τα δικά μου · 1 πάτημα = καταγραφή
         </p>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 min-w-0 [&>*]:min-w-0">
           {ONE_TAP_PRESETS.map((preset) => {
             const macros = preset.items.reduce(
               (acc, it) => {
@@ -378,25 +375,6 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
         )}
       </div>
 
-      {/* Advanced editor stays available, out of the primary flow */}
-      <button
-        type="button"
-        onClick={() => setEditing(true)}
-        className="mx-auto flex items-center gap-1.5 py-1 text-[11px] font-semibold text-gray-500 active:text-gray-300"
-      >
-        <Settings2 size={12} /> Περισσότερα (πρότυπα &amp; επεξεργασία)
-      </button>
-      {editing && typeof document !== 'undefined' && createPortal(
-        <MealEditor
-          date={date}
-          templateId={templateId}
-          initialMeals={meals}
-          foods={plan.foods}
-          onChanged={refresh}
-          onClose={() => setEditing(false)}
-        />,
-        document.body,
-      )}
     </div>
   );
 }
