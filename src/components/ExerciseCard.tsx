@@ -13,6 +13,7 @@ import { formatShortDate } from '@/services/dates';
 import { parseRestSeconds } from '@/services/restTime';
 import { useRestTimer } from '@/context/RestTimerContext';
 import ExerciseIllustration from './ExerciseIllustration';
+import { exercisePhoto } from '@/data/exerciseImages';
 import { ArrowUpRight, Check, ChevronDown, ChevronUp, History, Sparkles, Target, Timer, TrendingUp } from 'lucide-react';
 
 interface ExerciseCardProps {
@@ -213,52 +214,55 @@ export default function ExerciseCard({
           : ''
       }`}
     >
+      {(() => {
+        const photo = exercisePhoto(exercise.name, exercise.illustrationType);
+        return photo ? (
+          <div className="relative h-40 overflow-hidden">
+            <img src={photo} alt={exercise.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1b0416]/95 via-fuchsia-950/35 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+              <div className="min-w-0">
+                <span className="label-sm text-primary-200">ΑΣΚΗΣΗ {index + 1}</span>
+                <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow">{exercise.nameEl}</h3>
+                <p className="text-sm font-bold text-primary-200">{exercise.sets} × {exercise.reps}{exercise.weight ? ` · ${exercise.weight}` : ''}</p>
+              </div>
+              <button type="button" onClick={handleToggleDone} aria-label={log.done ? 'Ολοκληρώθηκε' : 'Σημείωση ολοκλήρωσης'} aria-pressed={log.done}
+                className={`shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all active:scale-90 ${log.done ? 'bg-secondary-500 border-secondary-300 shadow-[0_0_16px_rgba(52,211,153,0.55)]' : 'border-white/60 bg-black/35 backdrop-blur'}`}>
+                {log.done && <Check size={17} className="text-white" strokeWidth={2.8} />}
+              </button>
+            </div>
+          </div>
+        ) : null;
+      })()}
       <div className="flex items-stretch gap-3.5 p-4">
-        {exercise.illustrationType && (
-          <div className="shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500/15 via-base-600/60 to-base-800/80 flex items-center justify-center overflow-hidden border border-primary-200/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+        {!exercisePhoto(exercise.name, exercise.illustrationType) && exercise.illustrationType && (
+          <div className="shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500/15 via-base-600/60 to-base-800/80 flex items-center justify-center overflow-hidden border border-primary-200/15">
             <ExerciseIllustration type={exercise.illustrationType} />
           </div>
         )}
-
         <div className="flex-1 min-w-0">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <span className="label-sm text-primary-300">ΑΣΚΗΣΗ {index + 1}</span>
-              <h3 className="font-bold text-sm text-gray-100 mt-0.5 leading-snug">{exercise.nameEl}</h3>
+          {!exercisePhoto(exercise.name, exercise.illustrationType) && (
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="label-sm text-primary-300">ΑΣΚΗΣΗ {index + 1}</span>
+                <h3 className="font-bold text-sm text-gray-100 mt-0.5 leading-snug">{exercise.nameEl}</h3>
+              </div>
+              <button type="button" onClick={handleToggleDone} aria-pressed={log.done}
+                className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center ${log.done ? 'bg-secondary-500 border-secondary-300' : 'border-base-400 bg-white/[0.03]'}`}>
+                {log.done && <Check size={15} className="text-white" strokeWidth={2.8} />}
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={handleToggleDone}
-              className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-spring active:scale-90 tap-target ${
-                log.done
-                  ? 'bg-secondary-500 border-secondary-300 animate-pop shadow-[0_0_14px_rgba(52,211,153,0.45)]'
-                  : 'border-base-400 bg-white/[0.03] hover:border-primary-300/70'
-              }`}
-              aria-label={log.done ? 'Ολοκληρώθηκε' : 'Σημείωση ολοκλήρωσης'}
-              aria-pressed={log.done}
-            >
-              {log.done && <Check size={15} className="text-white" strokeWidth={2.8} />}
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-            <span className="text-sm font-extrabold text-primary-200">
-              {exercise.sets} × {exercise.reps}
-            </span>
-            {exercise.weight && (
-              <span className="text-xs text-gray-300">{exercise.weight}</span>
-            )}
+          )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-sm font-extrabold text-primary-200">{exercise.sets} × {exercise.reps}</span>
+            {exercise.weight && <span className="text-xs text-gray-300">{exercise.weight}</span>}
             {exercise.rest && (
               <span className="text-xs text-gray-400 inline-flex items-center gap-1">
-                <Timer size={12} className="text-primary-300/80" />
-                διάλειμμα {exercise.rest}
+                <Timer size={12} className="text-primary-300/80" /> διάλειμμα {exercise.rest}
               </span>
             )}
           </div>
-
-          {exercise.notesEl && (
-            <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">{exercise.notesEl}</p>
-          )}
+          {exercise.notesEl && <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">{exercise.notesEl}</p>}
         </div>
       </div>
 

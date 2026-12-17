@@ -7,6 +7,8 @@ interface WorkoutCardProps {
   compact?: boolean;
   highlighted?: boolean;
   badge?: string;
+  progressLabel?: string;
+  actionLabel?: string;
 }
 
 function photoForWorkout(workout: Workout): string {
@@ -25,6 +27,8 @@ export default function WorkoutCard({
   compact = false,
   highlighted = false,
   badge,
+  progressLabel,
+  actionLabel,
 }: WorkoutCardProps) {
   const categoryConfig = {
     cycling: { icon: Bike, text: 'text-sky-300' },
@@ -115,6 +119,20 @@ export default function WorkoutCard({
               )}
             </div>
           </div>
+          {(actionLabel || progressLabel) && (
+            <div className="flex items-center gap-2 shrink-0">
+              {actionLabel && (
+                <span className="rounded-full bg-gradient-to-r from-primary-400 to-fuchsia-500 px-4 py-2 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(247,37,133,0.55)]">
+                  {actionLabel} ›
+                </span>
+              )}
+              {progressLabel && (
+                <span className="rounded-full border border-white/25 bg-black/40 px-3 py-2 text-sm font-bold text-white backdrop-blur">
+                  {progressLabel}
+                </span>
+              )}
+            </div>
+          )}
           <ChevronRight
             size={24}
             className="shrink-0 text-primary-200 group-hover:translate-x-0.5 transition-transform duration-200"
