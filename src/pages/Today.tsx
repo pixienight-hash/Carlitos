@@ -17,7 +17,9 @@ import DayMealsCard from '@/components/DayMealsCard';
 import CardioWeekCard from '@/components/CardioWeekCard';
 import WeeklyConsistencyCard from '@/components/WeeklyConsistencyCard';
 import type { ScreenName, KneeStatus, HeadacheStatus, ExerciseMedal, BowelStatus } from '@/types';
-import { ArrowLeftRight, Flame, Dumbbell } from 'lucide-react';
+import { ArrowLeftRight, BookOpen, Check, Flame, Heart, Flower2, Minus, Pencil, Plus, Utensils } from 'lucide-react';
+import { useMealPlan } from '@/hooks/useMealPlan';
+import { getDayLogs } from '@/services/workoutLogs';
 
 interface TodayProps {
   onNavigate: (screen: ScreenName) => void;
@@ -43,152 +45,231 @@ export default function Today({ onOpenWorkout }: TodayProps) {
     ? getNutritionTargetForToday(todayWorkout?.type, activePhase.nutrition)
     : null;
 
-  const scoreBreakdown = [
-    { label: 'Διατροφή', value: score.nutrition, color: '#34D399' },
-    { label: 'Προπόνηση', value: score.training, color: '#F472A0' },
-    { label: 'Πρωτεΐνη', value: score.protein, color: '#60A5FA' },
-    { label: 'Ενυδάτωση', value: score.hydration, color: '#3B82F6' },
-    { label: 'Γερμανικά', value: score.german, color: '#F59E0B' },
-    { label: 'Self-care', value: score.selfCare, color: '#FB7185' },
-    { label: 'Διάθεση', value: score.mood, color: '#EC4899' },
-    { label: 'Wellness', value: score.wellness, color: '#F9A8C9' },
-  ];
 
   const selfCareCount = [todayEntry.skincareFace, todayEntry.skincareBody, todayEntry.teeth].filter(Boolean).length;
   const selfCarePct = Math.round((selfCareCount / 3) * 100);
   const germanCount = [todayEntry.germanNews, todayEntry.germanApp, todayEntry.germanReading].filter(Boolean).length;
+  const { dayState: mealDayState } = useMealPlan(todayDate);
+  const mealEatenCount = mealDayState.meals.filter((m) => mealDayState.eaten[m.id]).length;
+  const mealDisplayCount = mealEatenCount + (mealDayState.freeText.trim() && mealEatenCount === 0 ? 1 : 0);
+  const mealDisplayTotal = Math.max(mealDayState.meals.length, mealDisplayCount, 1);
+  const dayLogs = getDayLogs(todayDate);
+  const workoutDoneCount = todayWorkout
+    ? (todayWorkout.exercises ?? []).filter((ex) => dayLogs[ex.id]?.done).length
+    : 0;
+  const wellnessCount = [
+    todayEntry.knee !== null,
+    todayEntry.headache !== null,
+    todayEntry.cycleDay !== null,
+    todayEntry.bowel !== null,
+    typeof todayEntry.weight === 'number' && todayEntry.weight > 0,
+  ].filter(Boolean).length;
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const adjustWater250 = (delta: number) =>
+    updateTodayEntry({ water: Math.max(0, Math.round((todayEntry.water + delta) * 100) / 100) });
 
-  const getScoreMood = (total: number) => {
-    if (total >= 80) return { label: 'Φωτιά! 🔥', cls: 'bg-amber-400/15 text-amber-200 border-amber-300/35' };
-    if (total >= 60) return { label: 'Δυνατή μέρα 💪', cls: 'bg-primary-400/15 text-primary-200 border-primary-300/35' };
-    if (total >= 30) return { label: 'Καλός ρυθμός ✨', cls: 'bg-secondary-400/15 text-secondary-200 border-secondary-300/35' };
-    return { label: 'Ζέσταμα ☀️', cls: 'bg-white/[0.06] text-gray-300 border-white/10' };
-  };
-
-  const scoreMood = getScoreMood(score.total);
 
   return (
     <div className="min-h-screen pb-nav">
-      {/* Header */}
-      <div className="safe-top px-5 pt-6 pb-4">
-        <div className="flex items-center justify-between gap-3">
+      {/* Header — mockup: Carlito. + date + real daily score ring */}
+      <div className="safe-top px-5 pt-6 pb-3">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-wide text-gradient-rose">
-              Carlito
+            <h1 className="text-4xl font-extrabold tracking-tight text-white">
+              Carlito<span className="text-primary-400">.</span>
             </h1>
-            <p className="text-xs text-gray-300/80 mt-0.5 tracking-wide">
-              {dayName} <span className="text-primary-300/70 mx-1">·</span> {dateStr}
+            <p className="text-sm text-gray-300/90 mt-1">
+              {dayName} {dateStr}
+              {streak > 0 && (
+                <span className="ml-2 inline-flex items-center gap-1 text-amber-300 font-bold">
+                  <Flame size={14} /> {streak}
+                </span>
+              )}
             </p>
           </div>
-          {streak > 0 && (
-            <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-gradient-to-br from-amber-500/20 to-rose-500/15 border border-amber-300/30 shadow-[0_6px_18px_rgba(251,191,36,0.18)]">
-              <Flame size={18} className="text-amber-300" />
-              <span className="font-extrabold text-amber-200 tabular-nums">{streak}</span>
-              <span className="text-[10px] font-semibold text-amber-200/80">ημ.</span>
-            </div>
-          )}
+          <ProgressRing
+            value={score.total}
+            size={76}
+            strokeWidth={7}
+            color="#FF4FA3"
+            gradientColors={['#FF8FC7', '#F72585']}
+            glow
+          >
+            <span className="text-lg font-extrabold text-white tabular-nums leading-none">
+              {score.total}
+              <span className="text-[10px] text-primary-200/80">/100</span>
+            </span>
+          </ProgressRing>
         </div>
       </div>
 
-      <div className="px-5 space-y-4">
-        {/* Daily Score — Hero Card */}
-        <div className="card-hero p-5 animate-slide-up">
-          <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-primary-400/15 blur-3xl pointer-events-none" />
-          <div className="flex items-center justify-between gap-2 mb-4 relative">
-            <span className="label-sm">ΣΚΟΡ ΗΜΕΡΑΣ</span>
-            <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${scoreMood.cls}`}>
-              {scoreMood.label}
-            </span>
-          </div>
-          <div className="flex items-center justify-center mb-5 relative">
-            <ProgressRing
-              value={score.total}
-              size={146}
-              strokeWidth={11}
-              color={score.total >= 80 ? '#34D399' : '#F472A0'}
-              gradientColors={score.total >= 80 ? ['#6EE7B7', '#34D399'] : ['#FDA4C5', '#F472A0']}
-              glow
-            >
-              <span className="metric-xl text-white drop-shadow-[0_2px_10px_rgba(244,114,160,0.3)]">
-                {score.total}
-              </span>
-              <span className="label-sm mt-0.5 text-primary-200/70">ΣΚΟΡ</span>
-            </ProgressRing>
-          </div>
-          <div className="grid grid-cols-4 gap-2 relative">
-            {scoreBreakdown.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col items-center gap-1 py-2 px-1 rounded-2xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] transition-colors"
-              >
-                <ProgressRing value={item.value} size={44} strokeWidth={4} color={item.color}>
-                  <span className="text-[10px] font-bold tabular-nums">{item.value}</span>
-                </ProgressRing>
-                <span className="text-[9px] text-gray-400 font-semibold text-center leading-tight">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Mood */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '50ms' }}>
-          <p className="text-sm font-semibold text-gray-200 mb-3 text-center">Πώς νιώθεις σήμερα;</p>
-          <MoodPicker
-            value={todayEntry.mood}
-            onChange={(mood) => updateTodayEntry({ mood })}
-          />
-          {todayEntry.mood && (
-            <button
-              onClick={() => setShowMoodNote(!showMoodNote)}
-              className="mt-3 text-xs text-primary-400 hover:text-primary-300 transition-colors w-full text-center"
-            >
-              {showMoodNote ? 'Απόκρυψη σημείωσης' : '+ Σημείωση διάθεσης'}
-            </button>
-          )}
-          {showMoodNote && todayEntry.mood && (
-            <textarea
-              value={todayEntry.moodNote}
-              onChange={(e) => updateTodayEntry({ moodNote: e.target.value })}
-              placeholder="Πώς νιώθεις..."
-              className="mt-2 w-full bg-base-600/50 border border-white/5 rounded-xl p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-primary-400/30 resize-none animate-fade-in"
-              rows={2}
-            />
-          )}
-        </div>
-
-        {/* Today's Workout */}
+      <div className="px-4 space-y-3">
+        {/* Workout photo hero */}
         {todayWorkout && (
-          <div className="animate-slide-up" style={{ animationDelay: '100ms' }}>
-            <div className="flex items-center justify-between mb-2">
-              <span className="label-sm">ΣΗΜΕΡΙΝΗ ΠΡΟΠΟΝΗΣΗ</span>
-            </div>
+          <div className="animate-slide-up">
             <WorkoutCard
               workout={todayWorkout}
               onClick={() => onOpenWorkout(todayWorkout.id)}
+              actionLabel={todayWorkout.type === 'rest' ? 'Προβολή' : workoutDoneCount > 0 ? 'Συνέχεια' : 'Έναρξη'}
+              progressLabel={`${workoutDoneCount}/${(todayWorkout.exercises ?? []).length}`}
             />
             <button
-              onClick={() => onOpenWorkout(todayWorkout.id)}
-              className="btn-primary w-full mt-2 flex items-center justify-center gap-2"
+              onClick={() => setWorkoutPickerOpen(true)}
+              className="mt-2 w-full text-center text-xs font-semibold text-primary-300/90 inline-flex items-center justify-center gap-1.5 py-1"
             >
-              <Dumbbell size={18} />
-              {todayWorkout.type === 'rest' ? 'Προβολή' : 'Έναρξη Προπόνησης'}
+              <ArrowLeftRight size={13} /> Άλλαγή προπόνησης
             </button>
           </div>
         )}
 
-        <button
-          onClick={() => setWorkoutPickerOpen(true)}
-          className="btn-secondary w-full flex items-center justify-center gap-2"
-        >
-          <ArrowLeftRight size={16} />
-          Άλλαγή προπόνησης
-        </button>
+        {/* Water + Meals rings */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="card p-4 flex flex-col items-center">
+            <h2 className="text-lg font-extrabold text-white mb-2">Νερό</h2>
+            <div className="relative">
+              <ProgressRing
+                value={todayEntry.waterGoal > 0 ? Math.min(100, (todayEntry.water / todayEntry.waterGoal) * 100) : 0}
+                size={118}
+                strokeWidth={10}
+                color="#FF4FA3"
+                gradientColors={['#FF8FC7', '#F72585']}
+                glow
+              >
+                <span className="text-2xl font-extrabold text-white tabular-nums leading-none">
+                  {todayEntry.water.toLocaleString('el-GR', { maximumFractionDigits: 2 })} L
+                </span>
+                <span className="text-[11px] text-gray-400 mt-1">από {todayEntry.waterGoal.toLocaleString('el-GR')} L</span>
+              </ProgressRing>
+              <button onClick={() => adjustWater250(-0.25)} aria-label="Μείον 250 ml"
+                className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90">
+                <Minus size={16} />
+              </button>
+              <button onClick={() => adjustWater250(0.25)} aria-label="Συν 250 ml"
+                className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full border border-primary-300/50 bg-base-700/90 text-white flex items-center justify-center active:scale-90">
+                <Plus size={16} />
+              </button>
+            </div>
+            <span className="text-xs text-gray-400 mt-2">250 ml</span>
+          </div>
 
-        {/* Weekly Consistency — Workout Streak Contribution Heatmap */}
+          <div className="card p-4 flex flex-col items-center">
+            <h2 className="text-lg font-extrabold text-white mb-2">Γεύματα</h2>
+            <ProgressRing
+              value={(mealDisplayCount / mealDisplayTotal) * 100}
+              size={118}
+              strokeWidth={10}
+              color="#C77DFF"
+              gradientColors={['#E0AAFF', '#9D4EDD']}
+              glow
+            >
+              <Utensils size={20} className="text-primary-200 mb-1" />
+              <span className="text-3xl font-extrabold text-white tabular-nums leading-none">
+                {mealDisplayCount}/{mealDisplayTotal}
+              </span>
+            </ProgressRing>
+            <button onClick={() => scrollToId('today-meals')}
+              className="mt-2 rounded-full border border-primary-300/40 bg-primary-500/15 px-4 py-1.5 text-xs font-bold text-primary-100 active:scale-95">
+              Καταγραφή
+            </button>
+          </div>
+        </div>
+
+        {/* Supplements + German */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="card p-3.5">
+            <h2 className="text-sm font-extrabold text-white text-center mb-2.5">Συμπληρώματα</h2>
+            <div className="flex flex-wrap justify-center gap-1.5">
+              {[
+                { key: 'protein' as const, label: 'D3+K2', value: todayEntry.protein },
+                { key: 'creatine' as const, label: 'Κρεατίνη 5g', value: todayEntry.creatine },
+                { key: 'magnesium' as const, label: 'Mg', value: todayEntry.magnesium },
+              ].map((item) => (
+                <button key={item.key}
+                  onClick={() => updateTodayEntry({ [item.key]: !item.value } as Partial<typeof todayEntry>)}
+                  aria-pressed={item.value}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-bold active:scale-95 ${
+                    item.value
+                      ? 'border-primary-300/70 bg-primary-500/25 text-white shadow-[0_0_12px_rgba(247,37,133,0.45)]'
+                      : 'border-white/15 bg-white/[0.04] text-gray-300'
+                  }`}>
+                  <span className={`w-4 h-4 rounded-full flex items-center justify-center ${item.value ? 'bg-primary-400' : 'border border-gray-500'}`}>
+                    {item.value && <Check size={11} className="text-white" strokeWidth={3} />}
+                  </span>
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button onClick={() => scrollToId('today-german')} className="card p-3.5 text-left active:scale-[0.98]">
+            <div className="flex items-center gap-3">
+              <BookOpen size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />
+              <div>
+                <h2 className="text-base font-extrabold text-white leading-tight">Γερμανικά</h2>
+                <span className="mt-1 inline-block rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-xs font-bold text-gray-200">
+                  {germanCount}/3
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Self-care + Wellness */}
+        <div className="grid grid-cols-2 gap-3">
+          <button onClick={() => scrollToId('today-selfcare')} className="card p-3.5 text-left active:scale-[0.98]">
+            <div className="flex items-center gap-3">
+              <Flower2 size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />
+              <div>
+                <h2 className="text-base font-extrabold text-white leading-tight">Self-care</h2>
+                <span className="mt-1 inline-block rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-xs font-bold text-gray-200">
+                  {selfCarePct}%
+                </span>
+              </div>
+            </div>
+          </button>
+          <button onClick={() => scrollToId('today-wellness')} className="card p-3.5 text-left active:scale-[0.98]">
+            <div className="flex items-center gap-3">
+              <Heart size={30} className="text-primary-300 shrink-0" strokeWidth={1.6} />
+              <div>
+                <h2 className="text-base font-extrabold text-white leading-tight">Wellness</h2>
+                <span className="mt-1 inline-block rounded-full bg-white/[0.06] border border-white/10 px-2.5 py-0.5 text-xs font-bold text-gray-200">
+                  {wellnessCount}/5
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Mood + Notes */}
+        <div className="grid grid-cols-[1.5fr_1fr] gap-3">
+          <div className="card p-3.5">
+            <h2 className="text-base font-extrabold text-white mb-2">Πώς νιώθεις;</h2>
+            <MoodPicker value={todayEntry.mood} onChange={(mood) => updateTodayEntry({ mood })} />
+            {todayEntry.mood && (
+              <button onClick={() => setShowMoodNote(!showMoodNote)} className="mt-2 text-xs text-primary-300">
+                {showMoodNote ? 'Απόκρυψη σημείωσης' : '+ Σημείωση διάθεσης'}
+              </button>
+            )}
+            {showMoodNote && todayEntry.mood && (
+              <textarea value={todayEntry.moodNote}
+                onChange={(e) => updateTodayEntry({ moodNote: e.target.value })}
+                placeholder="Πώς νιώθεις..."
+                className="mt-2 w-full bg-base-600/50 border border-white/5 rounded-xl p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-primary-400/30 resize-none"
+                rows={2} />
+            )}
+          </div>
+          <button onClick={() => scrollToId('today-notes')} className="card p-3.5 active:scale-[0.98]">
+            <span className="flex items-center justify-center gap-2 text-base font-extrabold text-white">
+              <Pencil size={18} className="text-primary-300" /> Σημειώσεις
+            </span>
+            {todayEntry.notes && <span className="mt-1 block text-[11px] text-gray-400">Υπάρχουν σημειώσεις</span>}
+          </button>
+        </div>
+
         <WeeklyConsistencyCard />
 
         {/* Meals */}
-        <div className="animate-slide-up" style={{ animationDelay: '75ms' }}>
+        <div id="today-meals" className="animate-slide-up scroll-mt-4" style={{ animationDelay: '75ms' }}>
           <DayMealsCard key={todayDate} date={todayDate} />
         </div>
 
@@ -320,7 +401,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         </HabitCard>
 
         {/* Wellness tracking section */}
-        <div className="space-y-2">
+        <div id="today-wellness" className="space-y-2 scroll-mt-4">
           <span className="label-sm px-1">WELLNESS</span>
 
           {/* Weight */}
@@ -497,6 +578,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
             </div>
           </HabitCard>
 
+          <div id="today-selfcare" className="scroll-mt-4">
           {/* Self-care */}
           <HabitCard
             icon="✨"
@@ -539,6 +621,8 @@ export default function Today({ onOpenWorkout }: TodayProps) {
             </div>
           </HabitCard>
 
+          </div>
+          <div id="today-german" className="scroll-mt-4">
           {/* German */}
           <HabitCard
             icon="🇩🇪"
@@ -574,6 +658,8 @@ export default function Today({ onOpenWorkout }: TodayProps) {
           </HabitCard>
         </div>
 
+        </div>
+        <div id="today-notes" className="scroll-mt-4">
         {/* Notes */}
         <HabitCard
           icon="📝"
@@ -589,6 +675,7 @@ export default function Today({ onOpenWorkout }: TodayProps) {
             rows={3}
           />
         </HabitCard>
+        </div>
       </div>
 
       {workoutPickerOpen && (
