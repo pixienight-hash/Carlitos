@@ -9,6 +9,16 @@ interface WorkoutCardProps {
   badge?: string;
 }
 
+function photoForWorkout(workout: Workout): string {
+  const name = workout.nameEl.toUpperCase();
+  if (workout.category === 'cycling') return '/images/cardio-bike.jpg';
+  if (workout.type === 'rest' || name.includes('ΑΝΑΠΑΥΣΗ')) return '/images/rest-yoga.jpg';
+  if (name.includes('ΠΛΑΤΗ')) return '/images/back-workout.jpg';
+  if (name.includes('ΓΛΟΥΤ') || name.includes('ΟΠΙΣΘΙ') || name.includes('ΠΟΔΙΑ'))
+    return '/images/glutes-legs.jpg';
+  return '/images/hero-dumbbells.jpg';
+}
+
 export default function WorkoutCard({
   workout,
   onClick,
@@ -17,65 +27,99 @@ export default function WorkoutCard({
   badge,
 }: WorkoutCardProps) {
   const categoryConfig = {
-    cycling: {
-      icon: Bike,
-      bg: 'bg-gradient-to-br from-sky-400/25 to-blue-600/15 border border-sky-400/25',
-      text: 'text-sky-300',
-    },
-    strength: {
-      icon: Dumbbell,
-      bg: 'bg-gradient-to-br from-primary-400/25 to-rose-600/15 border border-primary-400/25',
-      text: 'text-primary-300',
-    },
-    recovery: {
-      icon: Moon,
-      bg: 'bg-gradient-to-br from-secondary-400/25 to-emerald-600/15 border border-secondary-400/25',
-      text: 'text-secondary-300',
-    },
+    cycling: { icon: Bike, text: 'text-sky-300' },
+    strength: { icon: Dumbbell, text: 'text-primary-300' },
+    recovery: { icon: Moon, text: 'text-secondary-300' },
   };
-
   const config = categoryConfig[workout.category];
   const Icon = config.icon;
+  const photo = photoForWorkout(workout);
+
+  if (compact) {
+    return (
+      <button
+        onClick={onClick}
+        className={`w-full text-left card card-hover overflow-hidden group ${
+          highlighted
+            ? 'border-primary-300/60 ring-1 ring-primary-400/40 shadow-[0_0_24px_rgba(247,37,133,0.35)]'
+            : ''
+        }`}
+      >
+        <div className="flex items-stretch">
+          <div className="relative w-24 shrink-0 overflow-hidden">
+            <img
+              src={photo}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-fuchsia-900/30 to-base-800/70" />
+          </div>
+          <div className="flex flex-1 items-center gap-3 p-3.5 min-w-0">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="label-sm">{workout.dayEl}</span>
+                {badge && (
+                  <span className="chip chip-active text-[10px] py-0.5 px-2.5 shrink-0">{badge}</span>
+                )}
+              </div>
+              <h3 className="font-bold text-sm text-gray-100 mt-0.5">{workout.nameEl}</h3>
+            </div>
+            <ChevronRight
+              size={18}
+              className="text-gray-500 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+            />
+          </div>
+        </div>
+      </button>
+    );
+  }
 
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left card card-hover p-4 group ${
+      className={`relative w-full text-left card card-hover overflow-hidden group min-h-[168px] ${
         highlighted
-          ? 'border-primary-300/45 ring-1 ring-primary-400/25 bg-gradient-to-br from-primary-500/15 via-base-700/90 to-base-800/90 shadow-[0_8px_24px_rgba(244,114,160,0.16)]'
+          ? 'border-primary-300/60 ring-1 ring-primary-400/40 shadow-[0_0_28px_rgba(247,37,133,0.4)]'
           : ''
       }`}
     >
-      <div className="flex items-center gap-3.5">
-        <div
-          className={`flex items-center justify-center w-12 h-12 rounded-2xl ${config.bg} shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-transform duration-200 ease-spring group-hover:scale-105 group-hover:-rotate-6`}
-        >
-          <Icon size={22} className={config.text} strokeWidth={2.1} />
+      <img
+        src={photo}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2b021f]/95 via-fuchsia-950/70 to-fuchsia-900/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1b0416]/90 via-transparent to-transparent" />
+      <div className="relative flex min-h-[168px] flex-col justify-end p-5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="label-sm text-primary-200">{workout.dayEl}</span>
+          {badge && (
+            <span className="chip chip-active text-[10px] py-0.5 px-2.5 shrink-0">{badge}</span>
+          )}
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between gap-2">
-            <span className="label-sm">{workout.dayEl}</span>
-            {badge && (
-              <span className="chip chip-active text-[10px] py-0.5 px-2.5 shrink-0">{badge}</span>
-            )}
-          </div>
-          <h3 className="font-bold text-sm text-gray-100 mt-0.5">{workout.nameEl}</h3>
-          {!compact && (
-            <div className="flex items-center gap-2 mt-1">
-              {workout.duration && <span className="text-xs text-gray-400">{workout.duration}</span>}
+        <div className="mt-1 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-2xl font-extrabold leading-tight text-white drop-shadow">
+              {workout.nameEl}
+            </h3>
+            <div className="mt-1 flex items-center gap-2 text-sm text-primary-100/90">
+              <Icon size={16} className={config.text} strokeWidth={2.1} />
+              {workout.duration && <span>{workout.duration}</span>}
               {workout.intensityEl && (
                 <>
-                  <span className="text-primary-300/40 text-xs">•</span>
-                  <span className="text-xs text-gray-400">{workout.intensityEl}</span>
+                  <span className="text-primary-300/60">•</span>
+                  <span>{workout.intensityEl}</span>
                 </>
               )}
             </div>
-          )}
+          </div>
+          <ChevronRight
+            size={24}
+            className="shrink-0 text-primary-200 group-hover:translate-x-0.5 transition-transform duration-200"
+          />
         </div>
-        <ChevronRight
-          size={18}
-          className="text-gray-500 group-hover:text-primary-300 group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
-        />
       </div>
     </button>
   );

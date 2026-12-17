@@ -66,6 +66,14 @@ interface DayMealsCardProps {
 
 const NEW_MEAL_SUGGESTIONS = ['Πρωινό', 'Πριν το gym', 'Μεσημεριανό', 'Σνακ', 'Βραδινό'];
 
+const MEAL_PHOTOS = [
+  { src: '/images/meal-salmon.jpg', label: 'Σολομός & ρύζι' },
+  { src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο & ρύζι' },
+  { src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα' },
+  { src: '/images/meal-shake.jpg', label: 'Η πρωτεΐνη μου' },
+  { src: '/images/meal-yogurt.jpg', label: 'Γιαούρτι' },
+];
+
 function shortFoodLabel(name: string): string {
   const clean = name.replace(/\s*\([^)]*\)/g, '').trim();
   const words = clean.split(/\s+/);
@@ -535,6 +543,27 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+          {/* Photo meal suggestions (visual only, logging unchanged) */}
+          <div className="-mx-5 px-5 overflow-x-auto no-scrollbar">
+            <div className="flex gap-3 w-max">
+              {MEAL_PHOTOS.map((photo) => (
+                <figure
+                  key={photo.src}
+                  className="relative w-32 shrink-0 overflow-hidden rounded-3xl border border-primary-300/30 shadow-[0_0_18px_rgba(247,37,133,0.25)]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.label}
+                    loading="lazy"
+                    className="h-36 w-full object-cover"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b021f]/95 to-transparent px-3 pb-2.5 pt-8 text-xs font-bold text-white">
+                    {photo.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
           <div className="space-y-1.5">
             <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5">
               {TEMPLATE_IDS.map((id) => (
