@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Minus, Plus, RefreshCw, Utensils, X } from 'lucide-react';
 import FoodSheet from '@/components/FoodSheet';
+import DayMealsCard from '@/components/DayMealsCard';
 import MacroBar from '@/components/MacroBar';
 import { sortPresetsByFrequency } from '@/data/mealPresets';
 import { useApp } from '@/context/AppContext';
@@ -38,7 +39,7 @@ function mealPhoto(title: string): string {
 // old editor screen, no save-scope question, and editing the template
 // never wipes today's logged meals.
 export default function NutritionPlanView() {
-  const { todayDate: today } = useApp();
+  const { todayDate: today, todayEntry } = useApp();
   const { plan, refresh } = useMealPlan(today);
   const [templateId, setTemplateId] = useState<MealTemplateId>('training');
   const [openMealId, setOpenMealId] = useState<string | null>(null);
@@ -68,6 +69,8 @@ export default function NutritionPlanView() {
 
   return (
     <div className="min-w-0 space-y-6">
+      {/* The one meal-recording place for today */}
+      <DayMealsCard date={today} water={todayEntry.water} waterGoal={todayEntry.waterGoal} />
       <div className="min-w-0 space-y-3">
         <span className="label-sm block">ΓΕΥΜΑΤΑ ΠΛΑΝΟΥ · ΠΑΤΑ ΓΕΥΜΑ ΓΙΑ ΑΛΛΑΓΕΣ</span>
         <div className="neon-inner grid grid-cols-2 gap-1.5 p-1.5">
