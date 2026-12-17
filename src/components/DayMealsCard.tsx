@@ -66,12 +66,21 @@ interface DayMealsCardProps {
 
 const NEW_MEAL_SUGGESTIONS = ['Πρωινό', 'Πριν το gym', 'Μεσημεριανό', 'Σνακ', 'Βραδινό'];
 
-const MEAL_PHOTOS = [
-  { src: '/images/meal-salmon.jpg', label: 'Σολομός & ρύζι' },
-  { src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο & ρύζι' },
-  { src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα' },
-  { src: '/images/meal-shake.jpg', label: 'Η πρωτεΐνη μου' },
-  { src: '/images/meal-yogurt.jpg', label: 'Γιαούρτι' },
+// One-tap preset foods Maria actually eats. Tapping logs immediately.
+// Quantities are hers: chicken 150 g raw, rice 150 g cooked, potato 150 g
+// cooked. Kcal/protein come from her food database; chicken-raw has no
+// database values yet, so it is labeled unknown instead of inventing numbers.
+const ONE_TAP_PRESETS: {
+  id: string; src: string; label: string; detail: string;
+  items: { foodId: string; grams: number }[]; slot: string;
+}[] = [
+  { id: 'protein', src: '/images/meal-shake.jpg', label: 'Η πρωτεΐνη μου', detail: '30 g', items: [{ foodId: 'protein-powder', grams: 30 }], slot: 'snack' },
+  { id: 'yogurt', src: '/images/meal-yogurt.jpg', label: 'Το γιαούρτι μου', detail: '200 g', items: [{ foodId: 'yogurt', grams: 200 }], slot: 'snack' },
+  { id: 'chicken-raw', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο ωμό', detail: '150 g · kcal άγνωστα', items: [{ foodId: 'chicken-raw', grams: 150 }], slot: 'lunch' },
+  { id: 'rice', src: '/images/meal-chicken.jpg', label: 'Ρύζι βρασμένο', detail: '150 g', items: [{ foodId: 'rice', grams: 150 }], slot: 'lunch' },
+  { id: 'potato', src: '/images/meal-salmon.jpg', label: 'Πατάτα βρασμένη', detail: '150 g', items: [{ foodId: 'potato', grams: 150 }], slot: 'lunch' },
+  { id: 'salmon', src: '/images/meal-salmon.jpg', label: 'Σολομός', detail: '150 g', items: [{ foodId: 'salmon', grams: 150 }], slot: 'lunch' },
+  { id: 'eggs-feta', src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα', detail: '150 g + 40 g', items: [{ foodId: 'egg-white', grams: 150 }, { foodId: 'feta', grams: 40 }], slot: 'dinner' },
 ];
 
 function shortFoodLabel(name: string): string {
@@ -101,6 +110,7 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
     added: ParsedFoodMatch[];
     unmatched: string[];
   } | null>(null);
+  const [lastPreset, setLastPreset] = useState<{ label: string; prevMeals: Meal[]; prevEaten: Record<string, boolean> } | null>(null);
   const [usageCounts, setUsageCounts] = useState<Record<string, number>>(() => getFoodUsageCounts());
   const mealRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -212,6 +222,78 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
     setMealEaten(date, mealId, !eaten[mealId]);
     refresh();
   };
+
+  const handleOneTapPreset = (preset: (typeof ONE_TAP_PRESETS)[number]) => {
+    if (meals.length === 0) return;
+    let idx = meals.findIndex((m) => getMealSlotKind(m) === preset.slot && !eaten[m.id]);
+    if (idx === -1) idx = meals.findIndex((m) => !eaten[m.id]);
+    if (idx === -1) idx = meals.findIndex((m) => getMealSlotKind(m) === preset.slot);
+    if (idx === -1) idx = 0;
+    let nextMeals = meals;
+    for (const it of preset.items) {
+      nextMeals = addOrIncrementMealItem(nextMeals, idx, it.foodId, it.grams);
+    }
+    setLastPreset({ label: preset.label, prevMeals: meals, prevEaten: { ...eaten } });
+    saveDayMeals(date, nextMeals);
+    if (!eaten[meals[idx].id]) setMealEaten(date, meals[idx].id, true);
+    recordFoodUsage(preset.items.map((it) => it.foodId));
+    refresh();
+  };
+
+  const undoLastPreset = () => {
+    if (!lastPreset) return;
+    saveDayMeals(date, lastPreset.prevMeals);
+    for (const m of meals) {
+      const was = !!lastPreset.prevEaten[m.id];
+      if (!!eaten[m.id] !== was) setMealEaten(date, m.id, was);
+    }
+    setLastPreset(null);
+    refresh();
+  };
+
+  const renderOneTapPresets = () => (
+    <div>
+      <p className="text-[11px] font-bold uppercase tracking-wider text-primary-200 mb-2">
+        Τα δικά μου · 1 πάτημα = καταγραφή
+      </p>
+      <div className="grid grid-cols-4 gap-2">
+        {ONE_TAP_PRESETS.map((preset) => {
+          const macros = preset.items.reduce(
+            (acc, it) => {
+              const m = itemMacros(it, plan.foods);
+              return { kcal: acc.kcal + m.kcal, protein: acc.protein + m.protein };
+            },
+            { kcal: 0, protein: 0 },
+          );
+          return (
+            <button key={preset.id} type="button" onClick={() => handleOneTapPreset(preset)}
+              className="relative overflow-hidden rounded-2xl border border-primary-300/30 text-left active:scale-95 transition-transform shadow-[0_0_14px_rgba(247,37,133,0.22)]"
+              aria-label={`Καταγραφή ${preset.label} ${preset.detail}`}>
+              <img src={preset.src} alt="" loading="lazy" className="h-20 w-full object-cover" />
+              <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_0_10px_rgba(247,37,133,0.8)]">
+                <Plus size={14} strokeWidth={3} />
+              </span>
+              <span className="block bg-gradient-to-b from-[#3a0530] to-[#24021d] px-2 py-1.5">
+                <span className="block text-[11px] font-bold leading-tight text-white">{preset.label}</span>
+                <span className="block text-[10px] text-primary-200/90">{preset.detail}</span>
+                <span className="block text-[10px] text-gray-400 tabular-nums">
+                  {macros.kcal > 0 ? `${Math.round(macros.kcal)} kcal · ${Math.round(macros.protein)}g πρωτ.` : 'kcal/πρωτ. άγνωστα'}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {lastPreset && (
+        <div className="mt-2 flex items-center justify-between rounded-2xl border border-primary-400/40 bg-primary-500/15 px-3 py-2">
+          <span className="text-xs font-bold text-primary-100">✓ Καταχωρήθηκε: {lastPreset.label}</span>
+          <button type="button" onClick={undoLastPreset} className="text-xs font-bold text-white underline underline-offset-2 active:scale-95">
+            Αναίρεση
+          </button>
+        </div>
+      )}
+    </div>
+  );
 
   const switchTemplate = (id: MealTemplateId) => {
     setDayTemplate(date, id);
@@ -543,27 +625,7 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-          {/* Photo meal suggestions (visual only, logging unchanged) */}
-          <div className="-mx-5 px-5 overflow-x-auto no-scrollbar">
-            <div className="flex gap-3 w-max">
-              {MEAL_PHOTOS.map((photo) => (
-                <figure
-                  key={photo.src}
-                  className="relative w-32 shrink-0 overflow-hidden rounded-3xl border border-primary-300/30 shadow-[0_0_18px_rgba(247,37,133,0.25)]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.label}
-                    loading="lazy"
-                    className="h-36 w-full object-cover"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b021f]/95 to-transparent px-3 pb-2.5 pt-8 text-xs font-bold text-white">
-                    {photo.label}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
+          {renderOneTapPresets()}
           <div className="space-y-1.5">
             <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5">
               {TEMPLATE_IDS.map((id) => (
@@ -1049,6 +1111,8 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
             )}
           </div>
         </div>
+
+        {renderOneTapPresets()}
 
         {/* Compact Macros Progress */}
         <div className="space-y-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">

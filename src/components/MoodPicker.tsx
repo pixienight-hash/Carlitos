@@ -6,73 +6,63 @@ interface MoodPickerProps {
   onChange: (mood: MoodLevel) => void;
 }
 
-const moodAuras: Record<MoodLevel, { ring: string; label: string }> = {
-  exhausted: {
-    ring: 'bg-indigo-500/20 border-indigo-400/45 shadow-[0_6px_18px_rgba(129,140,248,0.28)]',
-    label: 'text-indigo-300',
-  },
-  stressed: {
-    ring: 'bg-orange-500/20 border-orange-400/45 shadow-[0_6px_18px_rgba(251,146,60,0.28)]',
-    label: 'text-orange-300',
-  },
-  neutral: {
-    ring: 'bg-sky-500/20 border-sky-400/45 shadow-[0_6px_18px_rgba(56,189,248,0.24)]',
-    label: 'text-sky-300',
-  },
-  good: {
-    ring: 'bg-secondary-500/20 border-secondary-400/45 shadow-[0_6px_18px_rgba(52,211,153,0.26)]',
-    label: 'text-secondary-300',
-  },
-  happy: {
-    ring: 'bg-primary-400/20 border-primary-300/50 shadow-[0_6px_18px_rgba(244,114,160,0.3)]',
-    label: 'text-primary-200',
-  },
-  fire: {
-    ring: 'bg-gradient-to-br from-amber-500/25 to-rose-500/25 border-amber-300/50 shadow-[0_6px_20px_rgba(251,191,36,0.32)]',
-    label: 'text-amber-300',
-  },
-};
+// Neon outline faces like Maria's mockup: thin stroke face, selected one
+// glowing pink. Direct tap, no old emoji-tile look.
+function NeonFace({ level, selected }: { level: MoodLevel; selected: boolean }) {
+  const stroke = selected ? '#FF6FB5' : 'rgba(255,214,236,0.55)';
+  const mouth: Record<MoodLevel, string> = {
+    exhausted: 'M15 29 Q20 25 25 29',
+    stressed: 'M15 29 Q20 26 25 29',
+    neutral: 'M15 28 L25 28',
+    good: 'M15 26 Q20 31 25 26',
+    happy: 'M14 25 Q20 32 26 25',
+    fire: 'M14 24 Q20 33 26 24',
+  };
+  return (
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"
+      style={selected ? { filter: 'drop-shadow(0 0 7px rgba(247,37,133,0.95))' } : undefined}>
+      <circle cx="20" cy="20" r="16" stroke={stroke} strokeWidth={selected ? 2.4 : 1.7} />
+      {level === 'happy' || level === 'fire' ? (
+        <>
+          <path d="M11 17 Q13.5 14.5 16 17" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M24 17 Q26.5 14.5 29 17" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <circle cx="13.5" cy="16.5" r="1.6" fill={stroke} />
+          <circle cx="26.5" cy="16.5" r="1.6" fill={stroke} />
+        </>
+      )}
+      <path d={mouth[level]} stroke={stroke} strokeWidth="1.9" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function MoodPicker({ value, onChange }: MoodPickerProps) {
   const selectedOption = moodOptions.find((m) => m.level === value);
-  const selectedAura = value ? moodAuras[value] : null;
-
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+    <div>
+      <div className="flex items-center justify-between">
         {moodOptions.map((option) => {
           const isSelected = value === option.level;
-          const aura = moodAuras[option.level];
           return (
             <button
               key={option.level}
+              type="button"
               onClick={() => onChange(option.level)}
-              className={`flex flex-col items-center justify-center p-2.5 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
-                isSelected
-                  ? `${aura.ring} scale-110 -translate-y-0.5`
-                  : 'border-transparent bg-white/[0.03] hover:bg-white/[0.08] hover:scale-105 active:scale-90'
-              }`}
               aria-label={option.labelEl}
               aria-pressed={isSelected}
+              className={`rounded-full p-0.5 transition-all duration-200 ease-spring active:scale-90 ${
+                isSelected ? 'scale-110 bg-primary-500/15 shadow-[0_0_16px_rgba(247,37,133,0.55)]' : 'opacity-80 hover:opacity-100'
+              }`}
             >
-              <span
-                className={`text-3xl sm:text-4xl transition-transform duration-200 ease-spring ${
-                  isSelected ? 'scale-110 animate-wiggle-pop' : value ? 'opacity-55 hover:opacity-95' : 'opacity-80 hover:opacity-100'
-                }`}
-              >
-                {option.emoji}
-              </span>
+              <NeonFace level={option.level} selected={isSelected} />
             </button>
           );
         })}
       </div>
-      {selectedOption && selectedAura && (
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 animate-scale-in">
-          <span className="text-sm">{selectedOption.emoji}</span>
-          <span className={`text-xs font-bold ${selectedAura.label}`}>
-            {selectedOption.labelEl}
-          </span>
-        </div>
+      {selectedOption && (
+        <p className="mt-1.5 text-center text-[11px] font-bold text-primary-200">{selectedOption.labelEl}</p>
       )}
     </div>
   );
