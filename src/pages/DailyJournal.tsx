@@ -243,9 +243,9 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         >
           <div className="space-y-2">
             {[
-              { key: 'protein' as const, label: '🥤 Isoclear / Πρωτεΐνη', value: entry.protein },
+              { key: 'protein' as const, label: '☀️ Βιταμίνη D3+K2', value: entry.protein },
               { key: 'magnesium' as const, label: '💊 Μαγνήσιο', value: entry.magnesium },
-              { key: 'creatine' as const, label: '⚡ Κρεατίνη 4g', value: entry.creatine },
+              { key: 'creatine' as const, label: '⚡ Κρεατίνη 5g', value: entry.creatine },
             ].map((item) => (
               <button
                 key={item.key}

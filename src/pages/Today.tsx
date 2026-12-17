@@ -295,9 +295,9 @@ export default function Today({ onOpenWorkout }: TodayProps) {
         >
           <div className="space-y-2">
             {[
-              { key: 'protein' as const, label: '🥤 Isoclear / Πρωτεΐνη', value: todayEntry.protein },
+              { key: 'protein' as const, label: '☀️ Βιταμίνη D3+K2', value: todayEntry.protein },
               { key: 'magnesium' as const, label: '💊 Μαγνήσιο', value: todayEntry.magnesium },
-              { key: 'creatine' as const, label: '⚡ Κρεατίνη 4g', value: todayEntry.creatine },
+              { key: 'creatine' as const, label: '⚡ Κρεατίνη 5g', value: todayEntry.creatine },
             ].map((item) => (
               <button
                 key={item.key}
