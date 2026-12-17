@@ -19,7 +19,7 @@ import { useApp } from '@/context/AppContext';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import type { Meal } from '@/types';
 import { parseFreeMealTextOffline } from '@/services/mealTextParser';
-import { ONE_TAP_PRESETS } from '@/data/mealPresets';
+import { ONE_TAP_PRESETS, sortPresetsByFrequency } from '@/data/mealPresets';
 import {
   FOOD_USAGE_EVENT,
   MEAL_PLAN_EVENT,
@@ -27,6 +27,7 @@ import {
   eatenMacros,
   foodName,
   formatAmount,
+  getFoodUsageCounts,
   getMealSlotKind,
   getMealTargets,
   itemMacros,
@@ -60,6 +61,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
   const { todayDate } = useApp();
   const { plan, dayState, refresh } = useMealPlan(date);
   const [openSlotId, setOpenSlotId] = useState<string | null>(null);
+  const [usageCounts, setUsageCounts] = useState<Record<string, number>>(() => getFoodUsageCounts());
   const [slotFeedback, setSlotFeedback] = useState<Record<string, string>>({});
   const [lastPreset, setLastPreset] = useState<{
     label: string; mealId: string; mealTitle: string;
@@ -67,7 +69,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
   } | null>(null);
 
   useEffect(() => {
-    const sync = () => refresh();
+    const sync = () => { refresh(); setUsageCounts(getFoodUsageCounts()); };
     window.addEventListener(FOOD_USAGE_EVENT, sync);
     window.addEventListener(MEAL_PLAN_EVENT, sync);
     return () => {
@@ -277,17 +279,8 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
           const slotText = meal.freeText ?? '';
           const hasContent = meal.items.length > 0 || slotText.trim().length > 0;
           const slotKind = getMealSlotKind(meal);
-          // Foods that belong to this slot first, the rest still one tap away.
-          const dinnerFirst = ['salmon', 'chicken-rice', 'chicken-potato', 'eggs-feta'];
-          const orderedPresets = slotKind === 'dinner'
-            ? [
-                ...dinnerFirst.flatMap((id) => ONE_TAP_PRESETS.filter((p) => p.id === id)),
-                ...ONE_TAP_PRESETS.filter((p) => !dinnerFirst.includes(p.id)),
-              ]
-            : [
-                ...ONE_TAP_PRESETS.filter((p) => p.slots.includes(slotKind)),
-                ...ONE_TAP_PRESETS.filter((p) => !p.slots.includes(slotKind)),
-              ];
+          // Most-used foods first (recorded usage), slot relevance breaks ties.
+          const orderedPresets = sortPresetsByFrequency(usageCounts, slotKind);
           return (
             <div
               key={meal.id}

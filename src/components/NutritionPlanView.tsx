@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, Minus, Plus, RefreshCw, Utensils, X } from 'lucide-react';
 import FoodSheet from '@/components/FoodSheet';
 import MacroBar from '@/components/MacroBar';
-import { ONE_TAP_PRESETS } from '@/data/mealPresets';
+import { sortPresetsByFrequency } from '@/data/mealPresets';
 import { useApp } from '@/context/AppContext';
 import { useMealPlan } from '@/hooks/useMealPlan';
 import type { Meal, MealTemplateId } from '@/types';
@@ -11,6 +11,7 @@ import {
   addOrIncrementMealItem,
   foodName,
   formatAmount,
+  getFoodUsageCounts,
   getMealSlotKind,
   getMealTargets,
   itemMacros,
@@ -24,11 +25,11 @@ import {
 
 function mealPhoto(title: string): string {
   const t = title.toLowerCase();
-  if (t.includes('βραδ') || t.includes('δείπν')) return '/images/meal-salmon.jpg';
-  if (t.includes('επιδόρπ') || t.includes('σνακ')) return '/images/meal-yogurt.jpg';
-  if (t.includes('πριν')) return '/images/meal-eggs.jpg';
-  if (t.includes('μετά') || t.includes('μεσημ')) return '/images/meal-chicken.jpg';
-  return '/images/meal-shake.jpg';
+  if (t.includes('βραδ') || t.includes('δείπν')) return '/images/foods/salmon.jpg';
+  if (t.includes('επιδόρπ') || t.includes('σνακ')) return '/images/foods/yogurt.jpg';
+  if (t.includes('πριν')) return '/images/foods/eggs.jpg';
+  if (t.includes('μετά') || t.includes('μεσημ')) return '/images/foods/chicken-rice.jpg';
+  return '/images/foods/protein-shake.jpg';
 }
 
 // Plan > Διατροφή: the template meals themselves are the editor. Tap a
@@ -102,10 +103,7 @@ export default function NutritionPlanView() {
               const macros = mealMacros(meal, plan.foods);
               const open = openMealId === meal.id;
               const slotKind = getMealSlotKind(meal);
-              const orderedPresets = [
-                ...ONE_TAP_PRESETS.filter((p) => p.slots.includes(slotKind)),
-                ...ONE_TAP_PRESETS.filter((p) => !p.slots.includes(slotKind)),
-              ];
+              const orderedPresets = sortPresetsByFrequency(getFoodUsageCounts(), slotKind);
               return (
                 <div key={meal.id} className={`neon-panel min-w-0 overflow-hidden ${open ? 'border-primary-300/50 shadow-[0_0_18px_rgba(247,37,133,0.3)]' : ''}`}>
                   <button
