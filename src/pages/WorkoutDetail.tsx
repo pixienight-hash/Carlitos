@@ -184,9 +184,9 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
   };
 
   const categoryConfig = {
-    cycling: { icon: Bike, color: 'text-primary-200', bg: 'bg-gradient-to-br from-sky-400/25 to-blue-600/15 border border-sky-400/30' },
+    cycling: { icon: Bike, color: 'text-primary-200', bg: 'bg-gradient-to-br from-primary-400/25 to-primary-700/15 border border-primary-400/30' },
     strength: { icon: Dumbbell, color: 'text-primary-300', bg: 'bg-gradient-to-br from-primary-400/25 to-rose-600/15 border border-primary-400/30' },
-    recovery: { icon: Moon, color: 'text-primary-200', bg: 'bg-gradient-to-br from-secondary-400/25 to-emerald-600/15 border border-secondary-400/30' },
+    recovery: { icon: Moon, color: 'text-primary-200', bg: 'bg-gradient-to-br from-primary-400/25 to-primary-700/15 border border-primary-400/30' },
   };
 
   const config = categoryConfig[workout.category];
@@ -352,7 +352,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
               </button>
             </div>
             {cardio.commute && (
-              <label className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-base-600/40 border border-primary-300/15 animate-fade-in">
+              <label className="flex items-center justify-between gap-3 px-3 py-2 rounded-2xl bg-base-600/40 border border-primary-300/15 animate-fade-in">
                 <span className="text-xs text-primary-100/85">Λεπτά μετακίνησης</span>
                 <input
                   type="number"
@@ -362,7 +362,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
                   value={cardio.commuteMin ?? ''}
                   onChange={(e) => updateCommuteMin(e.target.value)}
                   placeholder="30"
-                  className="w-24 bg-base-700 border border-primary-300/25 rounded-lg px-2.5 py-1.5 text-right text-sm font-semibold text-white focus:outline-none focus:border-primary-400/30 tabular-nums"
+                  className="w-24 bg-base-700 border border-primary-300/25 rounded-2xl px-2.5 py-1.5 text-right text-sm font-semibold text-white focus:outline-none focus:border-primary-400/30 tabular-nums"
                 />
               </label>
             )}
@@ -403,7 +403,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
                       type="button"
                       onClick={() => removeSession(idx)}
                       aria-label="Διαγραφή συνεδρίας"
-                      className="w-7 h-7 rounded-lg bg-primary-500/10 hover:bg-danger-500/20 text-primary-100/85 hover:text-danger-400 flex items-center justify-center transition-colors"
+                      className="w-7 h-7 rounded-2xl bg-primary-500/10 hover:bg-danger-500/20 text-primary-100/85 hover:text-danger-400 flex items-center justify-center transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -472,9 +472,9 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
           type="button"
           onClick={handleSave}
           disabled={savedFeedback}
-          className={`w-full font-semibold rounded-xl py-3 px-4 tap-target transition-all duration-200 flex items-center justify-center gap-2 ${
+          className={`w-full font-semibold rounded-2xl py-3 px-4 tap-target transition-all duration-200 flex items-center justify-center gap-2 ${
             savedFeedback
-              ? 'bg-secondary-500 text-white'
+              ? 'bg-primary-500 text-white'
               : 'btn-primary'
           }`}
         >

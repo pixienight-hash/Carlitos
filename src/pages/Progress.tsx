@@ -147,12 +147,12 @@ export default function Progress() {
             {consistency.map((status, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <span className="text-[10px] text-primary-200/60 font-medium">{dayLabels[dayOrder[i]]}</span>
-                <div className={`w-8 h-8 rounded-lg ${consistencyColors[status]} transition-all duration-300`} />
+                <div className={`w-8 h-8 rounded-2xl ${consistencyColors[status]} transition-all duration-300`} />
               </div>
             ))}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-secondary-500" /><span className="text-[10px] text-primary-200/60">Εξαιρετική</span></div>
+            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-primary-500" /><span className="text-[10px] text-primary-200/60">Εξαιρετική</span></div>
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-warning-500" /><span className="text-[10px] text-primary-200/60">Μερική</span></div>
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-danger-500" /><span className="text-[10px] text-primary-200/60">Δύσκολη</span></div>
             <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-base-400" /><span className="text-[10px] text-primary-200/60">Καμία</span></div>
@@ -235,7 +235,7 @@ export default function Progress() {
             </div>
           </div>
           {germanDays >= 20 && (
-            <div className="mt-3 p-3 rounded-xl bg-warning-500/10 border border-warning-500/20 flex items-center gap-2 animate-pop">
+            <div className="mt-3 p-3 rounded-2xl bg-warning-500/10 border border-warning-500/20 flex items-center gap-2 animate-pop">
               <Sparkles size={20} className="text-primary-200 shrink-0" />
               <p className="text-xs text-primary-300">20+ μέρες Γερμανικών — κύπελλο ξεκλειδώθηκε!</p>
             </div>

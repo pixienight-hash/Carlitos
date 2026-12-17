@@ -439,7 +439,7 @@ export default function Profile() {
           </div>
 
           {emptyImportNotice && (
-            <div className="p-3 rounded-xl bg-warning-500/10 border border-warning-500/25 text-xs text-primary-200 flex items-center gap-2 animate-fade-in">
+            <div className="p-3 rounded-2xl bg-warning-500/10 border border-warning-500/25 text-xs text-primary-200 flex items-center gap-2 animate-fade-in">
               <AlertCircle size={14} className="shrink-0" />
               <span>Επικόλλησε τουλάχιστον μία γραμμή με στόχο για εισαγωγή.</span>
             </div>
@@ -447,9 +447,9 @@ export default function Profile() {
 
           {importReport && (
             <div
-              className={`p-3 rounded-xl border space-y-2 text-xs animate-fade-in ${
+              className={`p-3 rounded-2xl border space-y-2 text-xs animate-fade-in ${
                 importReport.errors.length === 0
-                  ? 'bg-primary-500/15 border-primary-300/30 text-secondary-200'
+                  ? 'bg-primary-500/15 border-primary-300/30 text-primary-200'
                   : importReport.importedCount > 0
                     ? 'bg-warning-500/10 border-warning-500/25 text-white'
                     : 'bg-danger-500/10 border-danger-500/25 text-danger-200'
@@ -470,7 +470,7 @@ export default function Profile() {
               </div>
 
               {importReport.errors.length > 0 && (
-                <ul className="space-y-1 text-[11px] text-danger-200 bg-base-800/60 rounded-lg p-2.5 border border-primary-300/15">
+                <ul className="space-y-1 text-[11px] text-danger-200 bg-base-800/60 rounded-2xl p-2.5 border border-primary-300/15">
                   {importReport.errors.map((err) => (
                     <li key={`${err.lineNumber}-${err.raw}`} className="leading-snug">
                       <span className="font-semibold text-primary-200">Γραμμή {err.lineNumber}:</span>{' '}
@@ -494,7 +494,7 @@ export default function Profile() {
                   return (
                     <div
                       key={exId}
-                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-primary-500/10 border border-primary-300/15"
+                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-2xl bg-primary-500/10 border border-primary-300/15"
                     >
                       <span className="font-mono text-primary-300 shrink-0">{exId}</span>
                       <span className="text-white truncate text-right tabular-nums">
@@ -519,7 +519,7 @@ export default function Profile() {
               {showExerciseIds ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
             {showExerciseIds && (
-              <div className="mt-1.5 max-h-44 overflow-y-auto space-y-1 bg-base-600/40 rounded-xl p-2 border border-primary-300/15 animate-fade-in">
+              <div className="mt-1.5 max-h-44 overflow-y-auto space-y-1 bg-base-600/40 rounded-2xl p-2 border border-primary-300/15 animate-fade-in">
                 {knownExercises.map((ex) => (
                   <button
                     key={ex.id}
@@ -528,7 +528,7 @@ export default function Profile() {
                       const prefix = weekTargetText.trim() ? '\n' : '';
                       setWeekTargetText((prev) => `${prev}${prefix}${ex.id}: `);
                     }}
-                    className="w-full text-left flex items-center justify-between gap-2 px-2 py-1 rounded-lg hover:bg-primary-500/10 text-[11px]"
+                    className="w-full text-left flex items-center justify-between gap-2 px-2 py-1 rounded-2xl hover:bg-primary-500/10 text-[11px]"
                   >
                     <span className="font-mono text-primary-300 shrink-0">{ex.id}</span>
                     <span className="text-primary-100/85 truncate">
@@ -548,7 +548,7 @@ export default function Profile() {
           {/* Toggle automatic progression suggestions (default OFF) */}
           <div className="neon-panel p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
                 <TrendingUp size={17} className="text-primary-300" />
               </div>
               <div className="min-w-0">
@@ -575,7 +575,7 @@ export default function Profile() {
             onClick={handleExportCurrentMonthCSV}
             className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/15 border border-primary-400/30 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-primary-500/15 border border-primary-400/30 flex items-center justify-center shrink-0">
               {monthCsvDone ? (
                 <Check size={17} className="text-primary-200" />
               ) : (
@@ -600,7 +600,7 @@ export default function Profile() {
             onClick={() => setShowExport(!showExport)}
             className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/20 to-info-500/10 border border-sky-400/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/20 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
               <Download size={17} className="text-primary-200" />
             </div>
             <span className="flex-1 text-left text-sm font-medium text-white">Εξαγωγή δεδομένων</span>
@@ -616,7 +616,7 @@ export default function Profile() {
           {/* Backup import */}
           <div className="neon-panel p-3.5 space-y-2.5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-warning-500/10 border border-amber-400/25 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400/20 to-warning-500/10 border border-amber-400/25 flex items-center justify-center shrink-0">
                 <Upload size={17} className="text-primary-200" />
               </div>
               <div className="flex-1 min-w-0">
@@ -649,7 +649,7 @@ export default function Profile() {
           {/* Cloud sync */}
           <div className="neon-panel p-3.5 space-y-2.5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary-400/20 to-secondary-500/10 border border-secondary-400/25 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/20 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
                 <Cloud size={17} className="text-primary-200" />
               </div>
               <div className="flex-1 min-w-0">
@@ -788,7 +788,7 @@ export default function Profile() {
             onClick={() => setShowPrivacy(!showPrivacy)}
             className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary-400/20 to-secondary-500/10 border border-secondary-400/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/20 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
               <Shield size={17} className="text-primary-200" />
             </div>
             <span className="flex-1 text-left text-sm font-medium text-white">Ιδιωτικότητα</span>
@@ -809,7 +809,7 @@ export default function Profile() {
             onClick={() => setShowInfo(!showInfo)}
             className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
               <Info size={17} className="text-primary-300" />
             </div>
             <span className="flex-1 text-left text-sm font-medium text-white">Πληροφορίες εφαρμογής</span>
@@ -841,7 +841,7 @@ export default function Profile() {
             onClick={() => setShowReset(!showReset)}
             className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-danger-500/20 to-danger-500/10 border border-danger-400/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-danger-500/20 to-danger-500/10 border border-danger-400/25 flex items-center justify-center shrink-0">
               <Trash2 size={17} className="text-danger-400" />
             </div>
             <span className="flex-1 text-left text-sm font-medium text-danger-400">Επαναφορά δεδομένων</span>

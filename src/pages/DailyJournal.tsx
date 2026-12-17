@@ -46,7 +46,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
   return (
     <div className="min-h-screen pb-nav">
       {/* Sticky header */}
-      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-5 pt-4 pb-3">
+      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-4 pt-4 pb-3">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
@@ -86,7 +86,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         </div>
       </div>
 
-      <div className="px-5 py-4 space-y-4">
+      <div className="px-4 py-4 space-y-4">
         {dayWorkout && (
           <div className="space-y-2">
             <span className="label-sm">ΠΡΟΠΟΝΗΣΗ ΗΜΕΡΑΣ</span>
@@ -140,7 +140,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
               value={entry.moodNote}
               onChange={(e) => updateEntryForDate(date, { moodNote: e.target.value })}
               placeholder="Σημείωση διάθεσης..."
-              className="mt-2 w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none animate-fade-in"
+              className="mt-2 w-full bg-primary-500/10 border border-primary-300/25 rounded-2xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none animate-fade-in"
               rows={2}
             />
           )}
@@ -252,13 +252,13 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 onClick={() => updateEntryForDate(date, { [item.key]: !item.value } as Record<string, unknown>)}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
-                    ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
+                    ? 'bg-primary-500/15 border-primary-400/35 text-primary-100'
                     : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
                 <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-spring ${
-                  item.value ? 'bg-secondary-500 border-secondary-400 animate-pop shadow-[0_0_10px_rgba(52,211,153,0.45)]' : 'border-base-400'
+                  item.value ? 'bg-primary-500 border-primary-400 animate-pop shadow-[0_0_10px_rgba(247,37,133,0.45)]' : 'border-base-400'
                 }`}>
                   {item.value && <span className="text-white text-xs font-bold">✓</span>}
                 </div>
@@ -296,7 +296,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   updateEntryForDate(date, { weight: Math.round(val * 10) / 10 });
                 }
               }}
-              className="w-28 bg-primary-500/10 border border-primary-300/25 rounded-xl px-3 py-2 text-right text-sm font-semibold text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 tabular-nums"
+              className="w-28 bg-primary-500/10 border border-primary-300/25 rounded-2xl px-3 py-2 text-right text-sm font-semibold text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 tabular-nums"
             />
           </label>
         </HabitCard>
@@ -407,13 +407,13 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 onClick={() => updateEntryForDate(date, { [item.key]: !item.value } as Record<string, unknown>)}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
-                    ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
+                    ? 'bg-primary-500/15 border-primary-400/35 text-primary-100'
                     : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
                 <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-spring ${
-                  item.value ? 'bg-secondary-500 border-secondary-400 animate-pop shadow-[0_0_10px_rgba(52,211,153,0.45)]' : 'border-base-400'
+                  item.value ? 'bg-primary-500 border-primary-400 animate-pop shadow-[0_0_10px_rgba(247,37,133,0.45)]' : 'border-base-400'
                 }`}>
                   {item.value && <span className="text-white text-xs font-bold">✓</span>}
                 </div>
@@ -441,13 +441,13 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 onClick={() => updateEntryForDate(date, { [item.key]: !item.value } as Record<string, unknown>)}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
-                    ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
+                    ? 'bg-primary-500/15 border-primary-400/35 text-primary-100'
                     : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
                 <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-spring ${
-                  item.value ? 'bg-secondary-500 border-secondary-400 animate-pop shadow-[0_0_10px_rgba(52,211,153,0.45)]' : 'border-base-400'
+                  item.value ? 'bg-primary-500 border-primary-400 animate-pop shadow-[0_0_10px_rgba(247,37,133,0.45)]' : 'border-base-400'
                 }`}>
                   {item.value && <span className="text-white text-xs font-bold">✓</span>}
                 </div>
@@ -456,7 +456,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
           </div>
           <div className="neon-bar-track mt-2.5 !h-2.5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-secondary-500 to-emerald-300 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-300 transition-all duration-500"
               style={{ width: `${selfCarePct}%` }}
             />
           </div>
@@ -506,7 +506,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
             value={entry.notes}
             onChange={(e) => updateEntryForDate(date, { notes: e.target.value })}
             placeholder="Σημειώσεις για αυτή την ημέρα..."
-            className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none"
+            className="w-full bg-primary-500/10 border border-primary-300/25 rounded-2xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none"
             rows={3}
           />
         </HabitCard>

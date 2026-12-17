@@ -53,7 +53,7 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
         </div>
       </div>
 
-      <div className="px-4 space-y-5 min-w-0">
+      <div className="px-4 space-y-4 min-w-0">
         {tab === 'workout' ? (
           <>
             {todayWorkout && (
@@ -72,7 +72,7 @@ export default function Plan({ onOpenWorkout }: PlanProps) {
                   <div key={workout.id} className="flex items-center gap-2.5 animate-slide-up min-w-0">
                     <div className="shrink-0 w-11 text-center">
                       <span
-                        className={`inline-block text-xs font-bold px-2 py-1 rounded-xl ${
+                        className={`inline-block text-xs font-bold px-2 py-1 rounded-2xl ${
                           isTodayRow
                             ? 'bg-primary-500/20 text-primary-200 border border-primary-400/35'
                             : 'text-primary-100/85'
