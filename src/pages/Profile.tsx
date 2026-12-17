@@ -62,6 +62,8 @@ export default function Profile() {
   const [syncPassword, setSyncPasswordInput] = useState('');
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
+  const [showAllAchievements, setShowAllAchievements] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   useEffect(() => {
     void getSyncStatus().then(setSyncStatus).catch(() => setSyncStatus(null));
@@ -362,12 +364,27 @@ export default function Profile() {
             <span className="label-sm">ΕΠΙΤΕΥΓΜΑΤΑ</span>
           </div>
           <div className="space-y-2">
-            {computedAchievements.map((a) => (
+            {(showAllAchievements ? computedAchievements : computedAchievements.slice(0, 3)).map((a) => (
               <AchievementCard key={a.id} achievement={a} />
             ))}
           </div>
+          {computedAchievements.length > 3 && (
+            <button type="button" onClick={() => setShowAllAchievements((v) => !v)} aria-expanded={showAllAchievements} className="mt-2 flex w-full items-center justify-between rounded-2xl border border-primary-300/25 bg-primary-500/10 px-4 py-3 text-sm font-bold text-white active:scale-[0.99]">
+              {showAllAchievements ? 'Λιγότερα επιτεύγματα' : `Όλα τα επιτεύγματα (${computedAchievements.length})`}
+              <ChevronDown size={17} className={`text-primary-300 transition-transform ${showAllAchievements ? 'rotate-180' : ''}`} />
+            </button>
+          )}
         </div>
 
+        <button type="button" onClick={() => setShowSettings((v) => !v)} aria-expanded={showSettings} className="neon-panel flex w-full items-center justify-between px-4 py-3.5 text-left active:scale-[0.99]">
+          <span className="min-w-0">
+            <span className="block text-sm font-extrabold text-white">Ρυθμίσεις &amp; συγχρονισμός</span>
+            <span className="block text-[11px] font-semibold text-primary-200/70">Στόχοι εβδομάδας, εξαγωγή, backup, sync</span>
+          </span>
+          <ChevronDown size={18} className={`shrink-0 text-primary-300 transition-transform ${showSettings ? 'rotate-180' : ''}`} />
+        </button>
+
+        {showSettings && (<>
         {/* Weekly Exercise Targets ("Στόχοι εβδομάδας") */}
         <div className="animate-slide-up neon-panel p-4 space-y-3" style={{ animationDelay: '175ms' }}>
           <div className="flex items-center justify-between gap-2">
@@ -856,6 +873,7 @@ export default function Profile() {
         <div className="pt-4 pb-2 text-center">
           
         </div>
+        </>)}
       </div>
     </div>
   );

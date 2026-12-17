@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { useApp } from '@/context/AppContext';
 import {
-  calculateDailyScore, getStreak, getWeeklyScore, getConsistencyWeek,
+  calculateDailyScore, getWeeklyScore, getConsistencyWeek,
   getAverageWater, getAverageMood, getKneePainDays, getTrainingSessionsCompleted,
-  getNutritionConsistency, getTrendData, generateInsights, getGermanStreak,
+  getTrendData, generateInsights, getGermanStreak,
   getGermanDaysCompleted, getGermanWeeklyConsistency, getHeadacheStats, getHeadacheCorrelations,
 } from '@/services/analytics';
 import { dayLabels, dayOrder } from '@/data/workouts';
@@ -13,18 +14,17 @@ import BarChart from '@/components/BarChart';
 import InsightCard from '@/components/InsightCard';
 import GoalsSection from '@/components/GoalsSection';
 import WeightTrendChart from '@/components/WeightTrendChart';
-import { Flame, TrendingUp, Droplet, Dumbbell, BookOpen, Heart, Activity, Sparkles, Brain } from 'lucide-react';
+import { Droplet, Dumbbell, BookOpen, Heart, Activity, Sparkles, Brain, ChevronDown } from 'lucide-react';
 
 export default function Progress() {
   const { todayDate, allEntries } = useApp();
-  const streak = getStreak(todayDate);
+  const [showMoreCharts, setShowMoreCharts] = useState(false);
   const weeklyScore = getWeeklyScore(todayDate);
   const consistency = getConsistencyWeek(todayDate);
   const avgWater = getAverageWater(7, todayDate);
   const avgMood = getAverageMood(7, todayDate);
   const kneePainDays = getKneePainDays(30, todayDate);
   const trainingSessions = getTrainingSessionsCompleted(30, todayDate);
-  const nutritionConsistency = getNutritionConsistency(7, todayDate);
   const trendData = getTrendData(14, todayDate);
   const insights = generateInsights(todayDate);
   const germanStreak = getGermanStreak(todayDate);
@@ -97,32 +97,7 @@ export default function Progress() {
       </div>
 
       <div className="px-5 space-y-4">
-        {/* Top stats */}
-        <div className="grid grid-cols-3 gap-2.5 animate-slide-up">
-          <div className="neon-stat !p-3">
-            <div className="neon-icon !h-9 !w-9">
-              <Flame size={16} className="text-primary-200" />
-            </div>
-            <p className="text-3xl font-extrabold tabular-nums text-white">{streak}</p>
-            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΣΤΡΙΚ</p>
-          </div>
-          <div className="neon-stat !p-3">
-            <div className="neon-icon !h-9 !w-9">
-              <TrendingUp size={16} className="text-primary-300" />
-            </div>
-            <p className="text-2xl font-extrabold tabular-nums text-primary-200">{weeklyScore}</p>
-            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΣΚΟΡ ΕΒΔ.</p>
-          </div>
-          <div className="neon-stat !p-3">
-            <div className="neon-icon !h-9 !w-9">
-              <Sparkles size={16} className="text-primary-200" />
-            </div>
-            <p className="text-2xl font-extrabold tabular-nums text-secondary-200">{nutritionConsistency}/7</p>
-            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΔΙΑΤΡΟΦΗ</p>
-          </div>
-        </div>
-
-        {/* Weekly score ring */}
+        {/* Weekly score ring hero */}
         <div className="photo-hero p-5 animate-slide-up" style={{ animationDelay: '50ms' }}>
           <img src="/images/hero-dumbbells.jpg" alt="" />
           <div className="photo-hero-shade" />
@@ -156,6 +131,15 @@ export default function Progress() {
           </div>
         </div>
 
+        {/* Goals today/body/strength with remaining */}
+        <GoalsSection />
+
+        <button type="button" onClick={() => setShowMoreCharts((v) => !v)} aria-expanded={showMoreCharts} className="neon-panel flex w-full items-center justify-between px-4 py-3.5 text-left active:scale-[0.99]">
+          <span className="text-sm font-extrabold text-white">Περισσότερα γραφήματα</span>
+          <ChevronDown size={18} className={`shrink-0 text-primary-300 transition-transform ${showMoreCharts ? 'rotate-180' : ''}`} />
+        </button>
+
+        {showMoreCharts && (<>
         {/* Consistency heatmap */}
         <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
           <span className="label-sm mb-3 block">ΣΥΝΕΠΕΙΑ ΕΒΔΟΜΑΔΑΣ</span>
@@ -177,9 +161,6 @@ export default function Progress() {
 
         {/* Weight trend line chart (D3.js from body scan entries) */}
         <WeightTrendChart todayDate={todayDate} />
-
-        {/* Goals ("Στόχοι") */}
-        <GoalsSection />
 
         {/* Score trend */}
         <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
@@ -328,6 +309,7 @@ export default function Progress() {
             ))}
           </div>
         </div>
+        </>)}
       </div>
     </div>
   );

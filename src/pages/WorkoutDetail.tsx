@@ -13,7 +13,8 @@ import {
 import { useApp } from '@/context/AppContext';
 import { inputClass } from '@/components/sheetStyles';
 import type { CardioDay, CardioSessionType } from '@/types';
-import { ArrowLeft, Clock, Gauge, Activity, Bike, Dumbbell, Moon, Footprints, Plus, Trash2, Check, Info } from 'lucide-react';
+import { ArrowLeft, Clock, Gauge, Activity, Bike, Dumbbell, Moon, Footprints, Plus, Trash2, Check, Info, Droplets, CupSoda } from 'lucide-react';
+import { addOrIncrementMealItem, eatenMacros, findLunchMealIndex, getDayMealState, loadPlan, recordFoodUsage, saveDayMeals, setMealEaten, setSyncedTotals } from '@/services/mealPlan';
 
 interface WorkoutDetailProps {
   workoutId: string;
@@ -32,6 +33,8 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
   const [weekTargets, setWeekTargets] = useState<WeekTargetsMap>(() => getAllWeekTargets());
   const [autoProgression, setAutoProgression] = useState<boolean>(() => getAutoProgressionEnabled());
   const [savedFeedback, setSavedFeedback] = useState(false);
+  const [showPostWorkout, setShowPostWorkout] = useState(false);
+  const [postFeedback, setPostFeedback] = useState('');
 
   useEffect(() => {
     setDayLogs(getDayLogs(date));
@@ -39,6 +42,8 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
     setWeekTargets(getAllWeekTargets());
     setAutoProgression(getAutoProgressionEnabled());
     setSavedFeedback(false);
+    setShowPostWorkout(false);
+    setPostFeedback('');
   }, [date, workoutId]);
 
   useEffect(() => {
@@ -138,6 +143,11 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
       exercise: existingEntry.exercise && existingEntry.exercise !== 'none' ? existingEntry.exercise : 'gold',
     });
     setSavedFeedback(true);
+    const doneCount = (workout.exercises ?? []).filter((e) => dayLogs[e.id]?.done).length;
+    if (doneCount > 0) {
+      setShowPostWorkout(true);
+      return;
+    }
     window.setTimeout(() => {
       if (onSaved) {
         onSaved();
@@ -145,6 +155,32 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
         onBack();
       }
     }, 650);
+  };
+
+  const finishPostWorkout = () => {
+    if (onSaved) onSaved();
+    else onBack();
+  };
+
+  const logProteinPostWorkout = () => {
+    const plan = loadPlan();
+    const state = getDayMealState(date, plan);
+    const idx = findLunchMealIndex(state.meals);
+    if (idx < 0) { setPostFeedback('Δεν βρέθηκε γεύμα μετά το γυμναστήριο.'); return; }
+    const nextMeals = addOrIncrementMealItem(state.meals, idx, 'protein-powder', 30);
+    const nextEaten = { ...state.eaten, [nextMeals[idx].id]: true };
+    saveDayMeals(date, nextMeals);
+    setMealEaten(date, nextMeals[idx].id, true);
+    const totals = eatenMacros(nextMeals, nextEaten, plan.foods);
+    setSyncedTotals(date, { kcal: Math.round(totals.kcal), protein: Math.round(totals.protein * 10) / 10 });
+    recordFoodUsage('protein-powder');
+    setPostFeedback('✓ Η πρωτεΐνη σου καταγράφηκε μετά το γυμναστήριο.');
+  };
+
+  const addWaterPostWorkout = () => {
+    const entry = getEntryForDate(date);
+    updateEntryForDate(date, { water: Math.round((entry.water + 0.25) * 100) / 100 });
+    setPostFeedback('✓ Προστέθηκαν 250 ml νερό.');
   };
 
   const categoryConfig = {
@@ -243,6 +279,28 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
               />
             </div>
           </div>
+        )}
+
+        {showPostWorkout && (
+          <section className="photo-hero p-5 animate-slide-up" aria-label="Μετά την προπόνηση">
+            <img src="/images/meal-shake.jpg" alt="" />
+            <div className="photo-hero-shade" />
+            <div className="relative space-y-3">
+              <span className="label-sm text-primary-200">ΜΕΤΑ ΤΗΝ ΠΡΟΠΟΝΗΣΗ</span>
+              <h2 className="text-2xl font-extrabold leading-tight text-white">Μπράβο, Maria. {completedCount}/{totalExercises} ασκήσεις{workout.duration ? ` · ${workout.duration}` : ''}</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {exercises.filter((e) => dayLogs[e.id]?.done).map((e) => (
+                  <span key={e.id} className="inline-flex items-center gap-1 rounded-full border border-primary-300/40 bg-primary-500/20 px-2.5 py-1 text-xs font-bold text-white"><Check size={12} /> {e.nameEl ?? e.name}</span>
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 [&>*]:min-w-0">
+                <button type="button" onClick={logProteinPostWorkout} className="neon-pill-on flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-sm font-extrabold active:scale-[0.98]"><CupSoda size={17} /> Πρωτεΐνη 30 g</button>
+                <button type="button" onClick={addWaterPostWorkout} className="flex items-center justify-center gap-2 rounded-2xl border border-primary-300/40 bg-primary-500/15 px-3 py-3 text-sm font-extrabold text-white active:scale-[0.98]"><Droplets size={17} /> Νερό +250 ml</button>
+              </div>
+              {postFeedback && <p className="text-sm font-bold text-primary-100">{postFeedback}</p>}
+              <button type="button" onClick={finishPostWorkout} className="btn-primary w-full py-3 text-sm font-extrabold">Τέλος</button>
+            </div>
+          </section>
         )}
 
         {/* Exercises */}
