@@ -202,9 +202,9 @@ function GoalCard(p: GoalCardProps) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-2.5">
+    <section className="space-y-4">
       <h3 className="px-1 text-xs font-extrabold uppercase tracking-[0.16em] text-pink-200/80">{title}</h3>
-      <div className="grid min-w-0 grid-cols-2 items-stretch gap-2.5 [&>*]:min-w-0 sm:gap-3">{children}</div>
+      <div className="grid min-w-0 grid-cols-2 items-stretch gap-3.5 [&>*]:min-w-0 sm:gap-4">{children}</div>
     </section>
   );
 }
@@ -364,7 +364,7 @@ export default function GoalsSection() {
   const behind = paceStates.filter((t) => t === 'behind').length;
 
   return (
-    <div className="min-w-0 space-y-3 animate-slide-up">
+    <div className="min-w-0 space-y-5 animate-slide-up">
       <header className="rounded-[1.35rem] border border-pink-400/30 bg-[radial-gradient(circle_at_top_right,rgba(255,79,163,.35),transparent_55%),linear-gradient(145deg,#4A0E38,#1B0416)] p-3 shadow-[0_0_12px_rgba(247,37,133,.13)]">
         <div className="flex items-center gap-2.5">
           <Target className="text-pink-300" size={22} />
