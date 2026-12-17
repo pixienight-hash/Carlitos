@@ -68,7 +68,9 @@ const ONE_TAP_PRESETS: {
   { id: 'chicken-raw', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο ωμό', detail: '150 g', items: [{ foodId: 'chicken-raw', grams: 150 }], slots: ['lunch'] },
   { id: 'rice', src: '/images/meal-chicken.jpg', label: 'Ρύζι βρασμένο', detail: '150 g', items: [{ foodId: 'rice', grams: 150 }], slots: ['lunch'] },
   { id: 'potato', src: '/images/meal-salmon.jpg', label: 'Πατάτα βρασμένη', detail: '150 g', items: [{ foodId: 'potato', grams: 150 }], slots: ['lunch'] },
-  { id: 'salmon', src: '/images/meal-salmon.jpg', label: 'Σολομός', detail: '150 g', items: [{ foodId: 'salmon', grams: 150 }], slots: ['lunch'] },
+  { id: 'salmon', src: '/images/meal-salmon.jpg', label: 'Σολομός', detail: '150 g', items: [{ foodId: 'salmon', grams: 150 }], slots: ['lunch', 'dinner'] },
+  { id: 'chicken-rice', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο + ρύζι', detail: '150 g ωμό + 150 g βρασμένο', items: [{ foodId: 'chicken-raw', grams: 150 }, { foodId: 'rice', grams: 150 }], slots: ['dinner'], hasUnknown: true },
+  { id: 'chicken-potato', src: '/images/meal-chicken.jpg', label: 'Κοτόπουλο + πατάτα', detail: '150 g ωμό + 150 g βρασμένη', items: [{ foodId: 'chicken-raw', grams: 150 }, { foodId: 'potato', grams: 150 }], slots: ['dinner'], hasUnknown: true },
   { id: 'eggs-feta', src: '/images/meal-eggs.jpg', label: 'Ασπράδια & φέτα', detail: '150 g + 40 g', items: [{ foodId: 'egg-white', grams: 150 }, { foodId: 'feta', grams: 40 }], slots: ['dinner', 'pre'] },
 ];
 
@@ -299,10 +301,16 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
           const hasContent = meal.items.length > 0 || slotText.trim().length > 0;
           const slotKind = getMealSlotKind(meal);
           // Foods that belong to this slot first, the rest still one tap away.
-          const orderedPresets = [
-            ...ONE_TAP_PRESETS.filter((p) => p.slots.includes(slotKind)),
-            ...ONE_TAP_PRESETS.filter((p) => !p.slots.includes(slotKind)),
-          ];
+          const dinnerFirst = ['salmon', 'chicken-rice', 'chicken-potato', 'eggs-feta'];
+          const orderedPresets = slotKind === 'dinner'
+            ? [
+                ...dinnerFirst.flatMap((id) => ONE_TAP_PRESETS.filter((p) => p.id === id)),
+                ...ONE_TAP_PRESETS.filter((p) => !dinnerFirst.includes(p.id)),
+              ]
+            : [
+                ...ONE_TAP_PRESETS.filter((p) => p.slots.includes(slotKind)),
+                ...ONE_TAP_PRESETS.filter((p) => !p.slots.includes(slotKind)),
+              ];
           return (
             <div
               key={meal.id}
@@ -389,8 +397,11 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
                   {/* One-tap options for this slot */}
                   <div>
                     <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-primary-200">
-                      Τα δικά μου · 1 πάτημα = καταγραφή εδώ
+                      {slotKind === 'dinner' ? 'Προτάσεις δείπνου · 1 πάτημα = καταγραφή εδώ' : 'Τα δικά μου · 1 πάτημα = καταγραφή εδώ'}
                     </p>
+                    {slotKind === 'dinner' && (
+                      <p className="mb-2.5 text-xs font-semibold text-primary-200/75">Σολομός, κοτόπουλο με ρύζι ή πατάτα, ασπράδια &amp; φέτα, πρώτα στη λίστα.</p>
+                    )}
                     <div className="grid grid-cols-2 gap-2.5 min-w-0 [&>*]:min-w-0">
                       {orderedPresets.map((preset) => {
                         const presetMacros = preset.items.reduce(
