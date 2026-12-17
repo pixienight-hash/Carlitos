@@ -166,6 +166,13 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
   const eatenTotal = eatenMacros(meals, eaten, plan.foods);
   const eatenCount = meals.filter((m) => eaten[m.id]).length;
   const hasFreeText = freeText.trim().length > 0;
+  // A quick text meal is a real logged meal even before optional conversion.
+  // Count it once when no structured meal is marked eaten yet (conversion marks
+  // structured meals eaten, so this never double-counts). Kcal/protein stay
+  // unknown for text-only entries instead of showing a misleading 0.
+  const textMealCounted = hasFreeText && eatenCount === 0;
+  const displayMealCount = eatenCount + (textMealCounted ? 1 : 0);
+  const displayMealTotal = Math.max(meals.length, displayMealCount);
 
   const openModal = (mealId?: string) => {
     if (mealId) {
@@ -512,7 +519,7 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
                 {isToday ? 'Γεύματα & Τρόφιμα' : 'Γεύματα ημέρας'}
               </h2>
               <p className="text-[11px] text-gray-400 mt-0.5 tabular-nums truncate">
-                {eatenCount}/{meals.length} γεύματα · {formatAmount(eatenTotal.kcal)} kcal · {formatAmount(eatenTotal.protein)} g πρωτ.
+                {displayMealCount}/{displayMealTotal} γεύματα · {textMealCounted ? 'κείμενο αποθηκευμένο · kcal/πρωτεΐνη άγνωστα' : `${formatAmount(eatenTotal.kcal)} kcal · ${formatAmount(eatenTotal.protein)} g πρωτ.`}
               </p>
             </div>
           </div>
@@ -1008,7 +1015,7 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
             </span>
             {meals.length > 0 && (
               <span className="text-xs font-bold text-primary-200 tabular-nums">
-                {eatenCount}/{meals.length}
+                {displayMealCount}/{displayMealTotal}
               </span>
             )}
           </div>
@@ -1033,6 +1040,12 @@ export default function DayMealsCard({ date }: DayMealsCardProps) {
             colorClass="bg-info-400"
           />
         </div>
+
+        {textMealCounted && (
+          <p className="text-xs font-semibold text-primary-100 bg-primary-500/15 border border-primary-400/35 rounded-2xl px-3 py-2">
+            ✓ 1 γεύμα σε κείμενο καταχωρήθηκε · θερμίδες/πρωτεΐνη άγνωστα, δεν μαντεύουμε αριθμούς
+          </p>
+        )}
 
         {/* Quick Meal Status Pills (tap any to open directly at that meal) */}
         {meals.length > 0 && (

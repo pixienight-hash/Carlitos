@@ -1,5 +1,5 @@
 import type { ScreenName } from '@/types';
-import { Calendar, CheckCircle2, LayoutGrid, TrendingUp, User } from 'lucide-react';
+import { BarChart3, Calendar, ClipboardCheck, Home, User } from 'lucide-react';
 
 interface BottomNavProps {
   active: ScreenName;
@@ -7,9 +7,9 @@ interface BottomNavProps {
 }
 
 const navItems: { screen: ScreenName; label: string; icon: typeof Calendar }[] = [
-  { screen: 'today', label: 'Σήμερα', icon: LayoutGrid },
-  { screen: 'progress', label: 'Πρόοδος', icon: TrendingUp },
-  { screen: 'plan', label: 'Πλάνο', icon: CheckCircle2 },
+  { screen: 'today', label: 'Σήμερα', icon: Home },
+  { screen: 'progress', label: 'Πρόοδος', icon: BarChart3 },
+  { screen: 'plan', label: 'Πλάνο', icon: ClipboardCheck },
   { screen: 'calendar', label: 'Ημερολόγιο', icon: Calendar },
   { screen: 'profile', label: 'Προφίλ', icon: User },
 ];
@@ -19,7 +19,7 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
     <div className="fixed bottom-0 left-0 right-0 z-50 px-3 pb-2.5 safe-bottom pointer-events-none">
       <nav
         aria-label="Κύρια πλοήγηση"
-        className="pointer-events-auto max-w-xl mx-auto glass rounded-3xl border border-primary-200/15 shadow-[inset_0_1px_0_rgba(255,232,242,0.12),0_14px_38px_rgba(0,0,0,0.58)]"
+        className="pointer-events-auto max-w-xl mx-auto glass rounded-3xl border border-primary-400/40 shadow-[inset_0_1px_0_rgba(255,190,225,0.25),0_0_24px_rgba(247,37,133,0.3),0_14px_38px_rgba(0,0,0,0.58)]"
       >
         <div className="flex items-center justify-around px-1.5 py-1.5">
           {navItems.map((item) => {
@@ -36,12 +36,12 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
                 <div
                   className={`relative px-3.5 py-1.5 rounded-2xl transition-all duration-200 ease-spring ${
                     isActive
-                      ? 'bg-gradient-to-br from-primary-400/30 to-rose-500/25 border border-primary-300/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_rgba(244,114,160,0.3)] -translate-y-0.5'
+                      ? 'bg-gradient-to-br from-primary-400/45 to-fuchsia-600/35 border border-primary-300/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_18px_rgba(247,37,133,0.55)] -translate-y-0.5'
                       : 'border border-transparent group-hover:bg-white/[0.06]'
                   }`}
                 >
                   <Icon
-                    size={20}
+                    size={22}
                     className={`transition-transform duration-200 ease-spring ${
                       isActive
                         ? 'text-primary-100 scale-110'
