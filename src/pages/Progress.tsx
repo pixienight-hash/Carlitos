@@ -92,13 +92,13 @@ export default function Progress() {
 
   return (
     <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
-      <div className="safe-top px-4 pt-6 pb-4">
+      <div className="safe-top px-5 pt-7 pb-5">
         <h1 className="screen-title">Πρόοδος</h1>
       </div>
 
-      <div className="px-4 space-y-3">
+      <div className="screen-shell space-y-5">
         {/* Weekly score ring hero */}
-        <div className="photo-hero p-3.5 animate-slide-up" style={{ animationDelay: '50ms' }}>
+        <div className="photo-hero px-5 py-6 animate-slide-up" style={{ animationDelay: '50ms' }}>
           <img src="/images/hero-dumbbells.jpg" alt="" />
           <div className="photo-hero-shade" />
           <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-primary-400/15 blur-3xl pointer-events-none" />
@@ -106,7 +106,7 @@ export default function Progress() {
           <div className="flex items-center justify-center mb-5 relative">
             <ProgressRing
               value={weeklyScore}
-              size={112}
+              size={128}
               strokeWidth={11}
               color="#F72585"
               gradientColors={['#FF8FC7', '#F72585']}
@@ -116,7 +116,20 @@ export default function Progress() {
               <span className="label-sm mt-0.5 text-primary-200/70">ΣΚΟΡ</span>
             </ProgressRing>
           </div>
-          <div className="grid grid-cols-3 gap-2.5 relative">
+        </div>
+
+        {/* Goals today/body/strength with remaining */}
+        <GoalsSection />
+
+        <button type="button" onClick={() => setShowMoreCharts((v) => !v)} aria-expanded={showMoreCharts} className="expand-row">
+          <span className="text-sm font-semibold tracking-wide text-white/90">Περισσότερα γραφήματα</span>
+          <ChevronDown size={18} className={`shrink-0 text-primary-300 transition-transform ${showMoreCharts ? 'rotate-180' : ''}`} />
+        </button>
+
+        {showMoreCharts && (<>
+        <div className="neon-panel p-4 animate-slide-up">
+          <span className="label-sm mb-4 block">ΑΝΑΛΥΣΗ ΣΚΟΡ</span>
+          <div className="grid grid-cols-3 gap-2.5 ">
             {scoreBreakdown.map((item) => (
               <div
                 key={item.label}
@@ -131,15 +144,6 @@ export default function Progress() {
           </div>
         </div>
 
-        {/* Goals today/body/strength with remaining */}
-        <GoalsSection />
-
-        <button type="button" onClick={() => setShowMoreCharts((v) => !v)} aria-expanded={showMoreCharts} className="neon-panel flex w-full items-center justify-between px-4 py-3.5 text-left active:scale-[0.99]">
-          <span className="text-sm font-extrabold text-white">Περισσότερα γραφήματα</span>
-          <ChevronDown size={18} className={`shrink-0 text-primary-300 transition-transform ${showMoreCharts ? 'rotate-180' : ''}`} />
-        </button>
-
-        {showMoreCharts && (<>
         {/* Consistency heatmap */}
         <div className="neon-panel p-3 animate-slide-up" style={{ animationDelay: '100ms' }}>
           <span className="label-sm mb-3 block">ΣΥΝΕΠΕΙΑ ΕΒΔΟΜΑΔΑΣ</span>

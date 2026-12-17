@@ -106,7 +106,7 @@ export default function Today({ onNavigate, onOpenWorkout }: TodayProps) {
 
   return (
     <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
-      <div className="safe-top px-4 pt-4 pb-2">
+      <div className="safe-top px-5 pt-5 pb-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-[1.7rem] font-extrabold tracking-tight text-white">Carlito<span className="text-primary-400">.</span></h1>
@@ -121,7 +121,7 @@ export default function Today({ onNavigate, onOpenWorkout }: TodayProps) {
         </div>
       </div>
 
-      <div className="w-full min-w-0 space-y-2.5 px-4">
+      <div className="w-full min-w-0 space-y-4 px-5">
         {todayWorkout && (
           <div className="animate-slide-up">
             <WorkoutCard workout={todayWorkout} onClick={() => onOpenWorkout(todayWorkout.id)}

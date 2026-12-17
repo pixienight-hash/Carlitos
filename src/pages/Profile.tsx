@@ -324,11 +324,11 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
-      <div className="safe-top px-4 pt-6 pb-4">
-        <div className="photo-hero min-h-[118px]">
+      <div className="safe-top px-5 pt-7 pb-5">
+        <div className="photo-hero min-h-[132px]">
           <img src="/images/meal-yogurt.jpg" alt="" />
           <div className="photo-hero-shade" />
-          <div className="relative flex min-h-[118px] flex-col justify-end p-3.5">
+          <div className="relative flex min-h-[132px] flex-col justify-end p-3.5">
             <span className="label-sm text-primary-200">MARIA</span>
             <h1 className="screen-title">Carlito.</h1>
             <p className="text-sm font-semibold text-primary-100/90">Προφίλ &amp; ρυθμίσεις</p>
@@ -336,9 +336,9 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="px-4 space-y-3">
+      <div className="screen-shell space-y-5">
         {/* Quick stats */}
-        <div className="grid grid-cols-4 gap-2 animate-slide-up">
+        <div className="grid grid-cols-4 gap-3 animate-slide-up">
           <div className="neon-stat !p-3">
             <p className="text-2xl font-extrabold tabular-nums text-primary-200">{streak}</p>
             <p className="mt-0.5 max-w-full truncate text-[9px] font-semibold text-primary-100/85">ΣΤΡΙΚ</p>
@@ -364,21 +364,21 @@ export default function Profile() {
             <span className="label-sm">ΕΠΙΤΕΥΓΜΑΤΑ</span>
           </div>
           <div className="space-y-2">
-            {(showAllAchievements ? computedAchievements : computedAchievements.slice(0, 3)).map((a) => (
+            {(showAllAchievements ? computedAchievements : computedAchievements.slice(0, 2)).map((a) => (
               <AchievementCard key={a.id} achievement={a} />
             ))}
           </div>
-          {computedAchievements.length > 3 && (
-            <button type="button" onClick={() => setShowAllAchievements((v) => !v)} aria-expanded={showAllAchievements} className="mt-2 flex w-full items-center justify-between rounded-2xl border border-primary-300/25 bg-primary-500/10 px-4 py-3 text-sm font-bold text-white active:scale-[0.99]">
+          {computedAchievements.length > 2 && (
+            <button type="button" onClick={() => setShowAllAchievements((v) => !v)} aria-expanded={showAllAchievements} className="expand-row mt-3 text-sm font-semibold text-white/90">
               {showAllAchievements ? 'Λιγότερα επιτεύγματα' : `Όλα τα επιτεύγματα (${computedAchievements.length})`}
               <ChevronDown size={17} className={`text-primary-300 transition-transform ${showAllAchievements ? 'rotate-180' : ''}`} />
             </button>
           )}
         </div>
 
-        <button type="button" onClick={() => setShowSettings((v) => !v)} aria-expanded={showSettings} className="neon-panel flex w-full items-center justify-between px-4 py-3.5 text-left active:scale-[0.99]">
+        <button type="button" onClick={() => setShowSettings((v) => !v)} aria-expanded={showSettings} className="expand-row">
           <span className="min-w-0">
-            <span className="block text-sm font-extrabold text-white">Ρυθμίσεις &amp; συγχρονισμός</span>
+            <span className="block text-sm font-semibold tracking-wide text-white/90">Ρυθμίσεις &amp; συγχρονισμός</span>
             <span className="block text-[11px] font-semibold text-primary-200/70">Στόχοι εβδομάδας, εξαγωγή, backup, sync</span>
           </span>
           <ChevronDown size={18} className={`shrink-0 text-primary-300 transition-transform ${showSettings ? 'rotate-180' : ''}`} />

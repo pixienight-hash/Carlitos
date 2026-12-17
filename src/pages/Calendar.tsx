@@ -91,7 +91,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
 
   return (
     <div className="min-h-screen pb-nav w-full max-w-full min-w-0 overflow-x-clip">
-      <div className="safe-top px-4 pt-6 pb-4">
+      <div className="safe-top px-5 pt-7 pb-5">
         <div className="photo-hero min-h-[104px]">
           <img src="/images/rest-yoga.jpg" alt="" />
           <div className="photo-hero-shade" />
@@ -102,7 +102,7 @@ export default function Calendar({ onSelectDate }: CalendarProps) {
         </div>
       </div>
 
-      <div className="min-w-0 space-y-3 px-4">
+      <div className="screen-shell min-w-0 space-y-5">
         {/* Month navigation */}
         <div className="neon-panel min-w-0 p-3">
           <div className="flex items-center justify-between mb-4">
