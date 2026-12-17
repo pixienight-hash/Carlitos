@@ -63,7 +63,7 @@ export default function CustomWorkoutEditor({ initial, onSave, onCancel }: Custo
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 animate-fade-in" onClick={onCancel}>
       <div
-        className="neon-sheet min-w-0 max-h-[85vh] p-4 space-y-4"
+        className="neon-sheet min-w-0 max-h-[85vh] p-3 space-y-3"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

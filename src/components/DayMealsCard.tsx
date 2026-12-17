@@ -213,7 +213,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
   const totalTile = (
     icon: React.ReactNode, label: string, value: string, sub: string, pct: number,
   ) => (
-    <div className="min-w-0 rounded-3xl border border-primary-300/25 bg-gradient-to-b from-[#3a0530]/90 to-[#24021d]/95 px-3 py-3 shadow-[0_0_16px_rgba(247,37,133,0.18)]">
+    <div className="min-w-0 rounded-[1.35rem] border border-primary-300/25 bg-gradient-to-b from-[#3a0530]/90 to-[#24021d]/95 px-3 py-3 shadow-[0_0_8px_rgba(247,37,133,0.1)]">
       <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary-200">
         {icon} {label}
       </div>
@@ -236,7 +236,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
   };
 
   return (
-    <div className="neon-panel min-w-0 space-y-4 p-4 animate-slide-up">
+    <div className="neon-panel min-w-0 space-y-3 p-3 animate-slide-up">
       {/* Totals, clear at a glance */}
       <div className="flex items-center justify-between gap-2">
         <h2 className="min-w-0 text-base font-extrabold text-white">
@@ -327,7 +327,7 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
               </button>
 
               {open && (
-                <div className="min-w-0 space-y-3.5 border-t border-primary-300/20 px-3.5 pb-3.5 pt-3 animate-fade-in">
+                <div className="min-w-0 space-y-2.5 border-t border-primary-300/20 px-3.5 pb-3.5 pt-3 animate-fade-in">
                   {/* What is already logged in this slot */}
                   {hasContent && (
                     <div className="space-y-2">
@@ -390,9 +390,9 @@ export default function DayMealsCard({ date, water, waterGoal }: DayMealsCardPro
                             type="button"
                             onClick={() => handlePresetInSlot(preset, mealIndex)}
                             aria-label={`Καταγραφή ${preset.label} ${preset.detail} στο ${meal.title}`}
-                            className="group relative min-w-0 overflow-hidden rounded-3xl border border-primary-300/35 text-left shadow-[0_0_18px_rgba(247,37,133,0.25)] transition-transform active:scale-[0.97]"
+                            className="group relative min-w-0 overflow-hidden rounded-[1.35rem] border border-primary-300/35 text-left shadow-[0_0_8px_rgba(247,37,133,0.14)] transition-transform active:scale-[0.97]"
                           >
-                            <img src={preset.src} alt="" loading="lazy" className="h-24 w-full object-cover" />
+                            <img src={preset.src} alt="" loading="lazy" className="h-20 w-full object-cover" />
                             <span className="absolute inset-0 bg-gradient-to-t from-[#24021d] via-[#4a0440]/35 to-transparent" />
                             <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_0_14px_rgba(247,37,133,0.9)]">
                               <Plus size={17} strokeWidth={3} />

@@ -309,7 +309,7 @@ export default function WeightTrendChart({ todayDate }: WeightTrendChartProps) {
   const avgDailyWeight = getSevenDayAverageWeight(todayDate);
 
   return (
-    <div className="neon-panel p-4 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
+    <div className="neon-panel p-3 space-y-3 animate-slide-up" style={{ animationDelay: '150ms' }}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-1.5">

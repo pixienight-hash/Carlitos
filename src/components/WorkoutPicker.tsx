@@ -42,7 +42,7 @@ export default function WorkoutPicker({ selectedId, hasChoice, onPick, onCreateC
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1B0416]/75 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div
-        className="neon-sheet max-h-[80vh] space-y-3 p-5 pb-6 safe-bottom"
+        className="neon-sheet max-h-[80vh] space-y-3 p-3.5 pb-6 safe-bottom"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"

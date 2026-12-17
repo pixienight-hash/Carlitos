@@ -21,13 +21,13 @@ export default function AchievementCard({ achievement }: AchievementCardProps) {
 
   return (
     <div
-      className={`neon-panel p-4 transition-all duration-300 ${
+      className={`neon-panel p-3 transition-all duration-300 ${
         achievement.unlocked
           ? 'border-primary-300/60 shadow-[0_0_22px_rgba(247,37,133,0.35)]'
           : 'opacity-80'
       }`}
     >
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-2.5">
         <div
           className={`flex items-center justify-center w-12 h-12 rounded-2xl shrink-0 border ${
             achievement.unlocked

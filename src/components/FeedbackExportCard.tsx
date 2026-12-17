@@ -129,7 +129,7 @@ export default function FeedbackExportCard() {
       </button>
 
       {open && result && (
-        <div className="neon-panel p-4 space-y-4 animate-fade-in">
+        <div className="neon-panel p-3 space-y-3 animate-fade-in">
           {/* Mode selector */}
           <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-primary-500/10 border border-primary-300/25">
             <button

@@ -156,11 +156,11 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-3 animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="neon-sheet min-w-0 max-h-[88vh] p-4 space-y-4 animate-scale-in sm:rounded-3xl"
+        className="neon-sheet min-w-0 max-h-[88vh] p-3 space-y-3 animate-scale-in sm:rounded-[1.35rem]"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -194,7 +194,7 @@ export default function BodyScanModal({ todayDate, onSaved, onClose }: BodyScanM
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           {/* Date */}
           <label className="block space-y-1">
             <span className="text-[10px] font-semibold uppercase tracking-wide text-primary-100/60">Ημερομηνία</span>

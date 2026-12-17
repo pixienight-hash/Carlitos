@@ -84,7 +84,7 @@ export default function NutritionPlanView() {
           ))}
         </div>
 
-        <div className="neon-panel min-w-0 space-y-4 p-5">
+        <div className="neon-panel min-w-0 space-y-3 p-3.5">
           <MacroBar label="Θερμίδες" unit="kcal" value={totals.kcal} target={targets.kcal} colorClass="bg-primary-400" />
           <MacroBar label="Πρωτεΐνη" unit="g" value={totals.protein} target={targets.protein} colorClass="bg-primary-300" />
           <p className="text-[11px] font-semibold text-primary-200/70">
@@ -93,7 +93,7 @@ export default function NutritionPlanView() {
         </div>
 
         {template.meals.length === 0 ? (
-          <div className="neon-panel space-y-2 p-5 text-center">
+          <div className="neon-panel space-y-2 p-3.5 text-center">
             <Utensils size={20} className="mx-auto text-primary-200/60" />
             <p className="text-xs text-primary-100/85">Αυτό το πλάνο δεν έχει γεύματα.</p>
           </div>
@@ -111,11 +111,11 @@ export default function NutritionPlanView() {
                     onClick={() => setOpenMealId(open ? null : meal.id)}
                     aria-expanded={open}
                     aria-label={`${meal.title}, άνοιγμα για αλλαγές`}
-                    className="relative block h-28 w-full min-w-0 text-left"
+                    className="relative block h-24 w-full min-w-0 text-left"
                   >
                     <img src={mealPhoto(meal.title)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                     <span className="photo-hero-shade" />
-                    <span className="relative flex h-full min-w-0 items-end justify-between gap-3 p-4">
+                    <span className="relative flex h-full min-w-0 items-end justify-between gap-3 p-3">
                       <span className="min-w-0">
                         <span className="block break-words text-lg font-extrabold leading-tight text-white">{meal.title}</span>
                         <span className="mt-0.5 block text-[11px] font-semibold text-primary-200/85">
@@ -132,7 +132,7 @@ export default function NutritionPlanView() {
                   </button>
 
                   {open && (
-                    <div className="min-w-0 space-y-3.5 border-t border-primary-300/20 p-4 animate-fade-in">
+                    <div className="min-w-0 space-y-2.5 border-t border-primary-300/20 p-3 animate-fade-in">
                       {meal.items.length > 0 ? (
                         <div className="space-y-2">
                           <p className="text-[11px] font-bold uppercase tracking-wider text-primary-200">Στο πλάνο</p>
@@ -210,9 +210,9 @@ export default function NutritionPlanView() {
                                   commit(next);
                                 }}
                                 aria-label={`Προσθήκη ${preset.label} ${preset.detail} στο πλάνο ${meal.title}`}
-                                className="relative min-w-0 overflow-hidden rounded-3xl border border-primary-300/35 text-left shadow-[0_0_18px_rgba(247,37,133,0.25)] transition-transform active:scale-[0.97]"
+                                className="relative min-w-0 overflow-hidden rounded-[1.35rem] border border-primary-300/35 text-left shadow-[0_0_8px_rgba(247,37,133,0.14)] transition-transform active:scale-[0.97]"
                               >
-                                <img src={preset.src} alt="" loading="lazy" className="h-24 w-full object-cover" />
+                                <img src={preset.src} alt="" loading="lazy" className="h-20 w-full object-cover" />
                                 <span className="absolute inset-0 bg-gradient-to-t from-[#24021d] via-[#4a0440]/35 to-transparent" />
                                 <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-white shadow-[0_0_14px_rgba(247,37,133,0.9)]">
                                   <Plus size={17} strokeWidth={3} />
@@ -240,7 +240,7 @@ export default function NutritionPlanView() {
         )}
 
         {confirmReset ? (
-          <div className="space-y-2 rounded-3xl border border-primary-400/40 bg-primary-500/10 p-3 animate-fade-in">
+          <div className="space-y-2 rounded-[1.35rem] border border-primary-400/40 bg-primary-500/10 p-3 animate-fade-in">
             <p className="text-xs font-semibold text-white">Να επανέλθει το πλάνο στα αρχικά γεύματα; Οι αλλαγές σου θα χαθούν.</p>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setConfirmReset(false)} className="neon-pill rounded-2xl p-2.5 text-xs">
@@ -267,7 +267,7 @@ export default function NutritionPlanView() {
         <button
           type="button"
           onClick={() => setFoodsOpen(true)}
-          className="neon-panel flex w-full min-w-0 items-center justify-between gap-3 p-4 text-left transition-all active:scale-[0.98]"
+          className="neon-panel flex w-full min-w-0 items-center justify-between gap-3 p-3 text-left transition-all active:scale-[0.98]"
         >
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-white">Βιβλιοθήκη τροφίμων</span>

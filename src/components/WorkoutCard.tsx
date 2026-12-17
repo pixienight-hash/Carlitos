@@ -83,7 +83,7 @@ export default function WorkoutCard({
   return (
     <button
       onClick={onClick}
-      className={`relative w-full text-left card card-hover overflow-hidden group min-h-[132px] ${
+      className={`relative w-full text-left card card-hover overflow-hidden group min-h-[104px] ${
         highlighted
           ? 'border-primary-300/60 ring-1 ring-primary-400/40 shadow-[0_0_28px_rgba(247,37,133,0.4)]'
           : ''
@@ -97,7 +97,7 @@ export default function WorkoutCard({
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#2b021f]/95 via-fuchsia-950/70 to-fuchsia-900/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1b0416]/90 via-transparent to-transparent" />
-      <div className="relative flex min-h-[132px] min-w-0 flex-col justify-end p-4 sm:p-5">
+      <div className="relative flex min-h-[104px] min-w-0 flex-col justify-end p-3 sm:p-3.5">
         <div className="flex items-center justify-between gap-2">
           <span className="label-sm text-primary-200">{workout.dayEl}</span>
           {badge && (

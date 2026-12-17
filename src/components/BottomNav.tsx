@@ -19,7 +19,7 @@ export default function BottomNav({ active, onChange }: BottomNavProps) {
     <div className="fixed bottom-0 left-0 right-0 z-50 px-3 pb-2.5 safe-bottom pointer-events-none">
       <nav
         aria-label="Κύρια πλοήγηση"
-        className="pointer-events-auto max-w-xl mx-auto glass rounded-3xl border border-primary-400/40 shadow-[inset_0_1px_0_rgba(255,190,225,0.25),0_0_24px_rgba(247,37,133,0.3),0_14px_38px_rgba(0,0,0,0.58)]"
+        className="pointer-events-auto max-w-xl mx-auto glass rounded-[1.35rem] border border-primary-400/25 shadow-[inset_0_1px_0_rgba(255,190,225,0.16),0_0_12px_rgba(247,37,133,0.18),0_10px_24px_rgba(0,0,0,0.45)]"
       >
         <div className="flex min-w-0 items-stretch justify-around px-1 py-1.5">
           {navItems.map((item) => {

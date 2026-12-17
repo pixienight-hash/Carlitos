@@ -215,10 +215,10 @@ export default function ExerciseCard({
       {(() => {
         const photo = exercisePhoto(exercise.name, exercise.illustrationType);
         return photo ? (
-          <div className="relative h-40 overflow-hidden">
+          <div className="relative h-32 overflow-hidden">
             <img src={photo} alt={exercise.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1b0416]/95 via-fuchsia-950/35 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3">
               <div className="min-w-0">
                 <span className="label-sm text-primary-200">ΑΣΚΗΣΗ {index + 1}</span>
                 <h3 className="text-xl font-extrabold leading-tight text-white drop-shadow">{exercise.nameEl}</h3>
@@ -232,7 +232,7 @@ export default function ExerciseCard({
           </div>
         ) : null;
       })()}
-      <div className="flex items-stretch gap-3.5 p-4">
+      <div className="flex items-stretch gap-2.5 p-3">
         {!exercisePhoto(exercise.name, exercise.illustrationType) && exercise.illustrationType && (
           <div className="shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500/15 via-base-600/60 to-base-800/80 flex items-center justify-center overflow-hidden border border-primary-200/15">
             <ExerciseIllustration type={exercise.illustrationType} />
