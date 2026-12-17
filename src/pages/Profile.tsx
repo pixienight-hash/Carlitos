@@ -321,37 +321,44 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen pb-nav">
+    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
       <div className="safe-top px-5 pt-6 pb-4">
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-wide text-gradient-rose">Carlito</h1>
-        <p className="text-xs text-gray-300/80 mt-0.5">Προφίλ &amp; Εξαγωγή</p>
+        <div className="photo-hero min-h-[150px]">
+          <img src="/images/meal-yogurt.jpg" alt="" />
+          <div className="photo-hero-shade" />
+          <div className="relative flex min-h-[150px] flex-col justify-end p-5">
+            <span className="label-sm text-primary-200">MARIA</span>
+            <h1 className="screen-title">Carlito.</h1>
+            <p className="text-sm font-semibold text-primary-100/90">Προφίλ &amp; ρυθμίσεις</p>
+          </div>
+        </div>
       </div>
 
       <div className="px-5 space-y-4">
         {/* Quick stats */}
         <div className="grid grid-cols-4 gap-2 animate-slide-up">
-          <div className="card card-hover p-3 text-center">
-            <p className="text-xl font-extrabold tabular-nums text-amber-300">{streak}</p>
-            <p className="text-[9px] font-semibold text-gray-400 mt-0.5">ΣΤΡΙΚ</p>
+          <div className="neon-stat !p-3">
+            <p className="text-2xl font-extrabold tabular-nums text-primary-200">{streak}</p>
+            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΣΤΡΙΚ</p>
           </div>
-          <div className="card card-hover p-3 text-center">
-            <p className="text-xl font-extrabold tabular-nums text-gray-100">{Object.keys(allEntries).length}</p>
-            <p className="text-[9px] font-semibold text-gray-400 mt-0.5">ΗΜΕΡΕΣ</p>
+          <div className="neon-stat !p-3">
+            <p className="text-2xl font-extrabold tabular-nums text-white">{Object.keys(allEntries).length}</p>
+            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΗΜΕΡΕΣ</p>
           </div>
-          <div className="card card-hover p-3 text-center">
-            <p className="text-xl font-extrabold tabular-nums text-secondary-300">{trainingSessions}</p>
-            <p className="text-[9px] font-semibold text-gray-400 mt-0.5">ΠΡΟΠ.</p>
+          <div className="neon-stat !p-3">
+            <p className="text-2xl font-extrabold tabular-nums text-primary-200">{trainingSessions}</p>
+            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΠΡΟΠ.</p>
           </div>
-          <div className="card card-hover p-3 text-center">
-            <p className="text-xl font-extrabold tabular-nums text-sky-300">{avgWater}L</p>
-            <p className="text-[9px] font-semibold text-gray-400 mt-0.5">ΝΕΡΟ</p>
+          <div className="neon-stat !p-3">
+            <p className="text-2xl font-extrabold tabular-nums text-primary-200">{avgWater}L</p>
+            <p className="text-[9px] font-semibold text-primary-100/85 mt-0.5">ΝΕΡΟ</p>
           </div>
         </div>
 
         {/* Achievements */}
         <div className="animate-slide-up" style={{ animationDelay: '150ms' }}>
           <div className="flex items-center gap-2 mb-3">
-            <Sparkles size={16} className="text-warning-400" />
+            <Sparkles size={16} className="text-primary-300" />
             <span className="label-sm">ΕΠΙΤΕΥΓΜΑΤΑ</span>
           </div>
           <div className="space-y-2">
@@ -362,24 +369,24 @@ export default function Profile() {
         </div>
 
         {/* Weekly Exercise Targets ("Στόχοι εβδομάδας") */}
-        <div className="animate-slide-up card p-4 space-y-3" style={{ animationDelay: '175ms' }}>
+        <div className="animate-slide-up neon-panel p-4 space-y-3" style={{ animationDelay: '175ms' }}>
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Dumbbell size={16} className="text-primary-400 shrink-0" />
               <span className="label-sm">ΣΤΟΧΟΙ ΕΒΔΟΜΑΔΑΣ</span>
             </div>
-            <span className="text-[11px] text-gray-400 tabular-nums shrink-0">
+            <span className="text-[11px] text-primary-100/85 tabular-nums shrink-0">
               {activeTargetIds.length} ενεργοί
             </span>
           </div>
 
-          <p className="text-xs text-gray-400 leading-relaxed">
+          <p className="text-xs text-primary-100/85 leading-relaxed">
             Επικόλλησε στόχους ανά γραμμή:{' '}
-            <code className="text-[11px] text-primary-200 bg-white/5 px-1.5 py-0.5 rounded">
+            <code className="text-[11px] text-primary-200 bg-primary-500/10 px-1.5 py-0.5 rounded">
               exerciseId: 55kg 9/9/8/7 σημείωση
             </code>
-            <span className="block text-[11px] text-gray-500 mt-1">
-              Υποστηρίζει χρόνο (<code className="text-gray-300">25″ 25″ 25″</code>), bodyweight (<code className="text-gray-300">bw 12/12/10</code>), assist (<code className="text-gray-300">assist 19kg 7/7/6/6</code>) &amp; σχόλια με <code className="text-gray-300">#</code>.
+            <span className="block text-[11px] text-primary-200/60 mt-1">
+              Υποστηρίζει χρόνο (<code className="text-primary-100/85">25″ 25″ 25″</code>), bodyweight (<code className="text-primary-100/85">bw 12/12/10</code>), assist (<code className="text-primary-100/85">assist 19kg 7/7/6/6</code>) &amp; σχόλια με <code className="text-primary-100/85">#</code>.
             </span>
           </p>
 
@@ -391,7 +398,7 @@ export default function Profile() {
             }}
             rows={5}
             placeholder={'# Π.χ. Δευτέρα\nmon-hip-thrust: 55kg 9/9/8/7 παύση 1″\nwed-assisted-pull-up: assist 19kg 7/7/6/6\nmon-hanging-knee-raise: bw 12/12/10\nfri-isometric-leg-press: 25″ 25″ 25″'}
-            className="w-full bg-base-600/50 border border-white/10 rounded-xl p-3 text-xs font-mono text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40 resize-y"
+            className="neon-input text-xs font-mono resize-y"
           />
 
           <div className="flex items-center gap-2">
@@ -407,7 +414,7 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={handleClearWeekTargets}
-                className="btn-secondary text-xs py-2.5 px-3 text-gray-400 hover:text-danger-300"
+                className="btn-secondary text-xs py-2.5 px-3 text-primary-100/85 hover:text-danger-300"
               >
                 Καθαρισμός
               </button>
@@ -415,7 +422,7 @@ export default function Profile() {
           </div>
 
           {emptyImportNotice && (
-            <div className="p-3 rounded-xl bg-warning-500/10 border border-warning-500/25 text-xs text-warning-300 flex items-center gap-2 animate-fade-in">
+            <div className="p-3 rounded-xl bg-warning-500/10 border border-warning-500/25 text-xs text-primary-200 flex items-center gap-2 animate-fade-in">
               <AlertCircle size={14} className="shrink-0" />
               <span>Επικόλλησε τουλάχιστον μία γραμμή με στόχο για εισαγωγή.</span>
             </div>
@@ -425,17 +432,17 @@ export default function Profile() {
             <div
               className={`p-3 rounded-xl border space-y-2 text-xs animate-fade-in ${
                 importReport.errors.length === 0
-                  ? 'bg-secondary-500/10 border-secondary-500/25 text-secondary-200'
+                  ? 'bg-primary-500/15 border-primary-300/30 text-secondary-200'
                   : importReport.importedCount > 0
-                    ? 'bg-warning-500/10 border-warning-500/25 text-gray-200'
+                    ? 'bg-warning-500/10 border-warning-500/25 text-white'
                     : 'bg-danger-500/10 border-danger-500/25 text-danger-200'
               }`}
             >
               <div className="flex items-center gap-2 font-semibold">
                 {importReport.errors.length === 0 ? (
-                  <Check size={14} className="text-secondary-400 shrink-0" />
+                  <Check size={14} className="text-primary-300 shrink-0" />
                 ) : (
-                  <AlertCircle size={14} className="text-warning-400 shrink-0" />
+                  <AlertCircle size={14} className="text-primary-300 shrink-0" />
                 )}
                 <span>
                   Εισήχθησαν {importReport.importedCount}{' '}
@@ -446,12 +453,12 @@ export default function Profile() {
               </div>
 
               {importReport.errors.length > 0 && (
-                <ul className="space-y-1 text-[11px] text-danger-200 bg-base-800/60 rounded-lg p-2.5 border border-white/5">
+                <ul className="space-y-1 text-[11px] text-danger-200 bg-base-800/60 rounded-lg p-2.5 border border-primary-300/15">
                   {importReport.errors.map((err) => (
                     <li key={`${err.lineNumber}-${err.raw}`} className="leading-snug">
-                      <span className="font-semibold text-warning-300">Γραμμή {err.lineNumber}:</span>{' '}
+                      <span className="font-semibold text-primary-200">Γραμμή {err.lineNumber}:</span>{' '}
                       <span>{err.reason}</span>{' '}
-                      <span className="text-gray-400 font-mono break-all">({err.raw})</span>
+                      <span className="text-primary-100/85 font-mono break-all">({err.raw})</span>
                     </li>
                   ))}
                 </ul>
@@ -460,8 +467,8 @@ export default function Profile() {
           )}
 
           {activeTargetIds.length > 0 && (
-            <div className="space-y-1 pt-1 border-t border-white/5">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 block">
+            <div className="space-y-1 pt-1 border-t border-primary-300/15">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-primary-200/60 block">
                 Αποθηκευμένοι στόχοι ({activeTargetIds.length})
               </span>
               <div className="max-h-36 overflow-y-auto space-y-1 pr-0.5">
@@ -470,10 +477,10 @@ export default function Profile() {
                   return (
                     <div
                       key={exId}
-                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/5"
+                      className="flex items-center justify-between gap-2 text-[11px] px-2.5 py-1.5 rounded-lg bg-primary-500/10 border border-primary-300/15"
                     >
                       <span className="font-mono text-primary-300 shrink-0">{exId}</span>
-                      <span className="text-gray-200 truncate text-right tabular-nums">
+                      <span className="text-white truncate text-right tabular-nums">
                         {t.text}
                         {t.note ? ` · ${t.note}` : ''}
                       </span>
@@ -484,18 +491,18 @@ export default function Profile() {
             </div>
           )}
 
-          <div className="pt-1 border-t border-white/5">
+          <div className="pt-1 border-t border-primary-300/15">
             <button
               type="button"
               onClick={() => setShowExerciseIds((v) => !v)}
               aria-expanded={showExerciseIds}
-              className="w-full flex items-center justify-between text-[11px] text-gray-400 hover:text-gray-200 py-1 transition-colors"
+              className="w-full flex items-center justify-between text-[11px] text-primary-100/85 hover:text-white py-1 transition-colors"
             >
               <span>Δες διαθέσιμα exerciseId ({knownExercises.length})</span>
               {showExerciseIds ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
             {showExerciseIds && (
-              <div className="mt-1.5 max-h-44 overflow-y-auto space-y-1 bg-base-600/40 rounded-xl p-2 border border-white/5 animate-fade-in">
+              <div className="mt-1.5 max-h-44 overflow-y-auto space-y-1 bg-base-600/40 rounded-xl p-2 border border-primary-300/15 animate-fade-in">
                 {knownExercises.map((ex) => (
                   <button
                     key={ex.id}
@@ -504,10 +511,10 @@ export default function Profile() {
                       const prefix = weekTargetText.trim() ? '\n' : '';
                       setWeekTargetText((prev) => `${prev}${prefix}${ex.id}: `);
                     }}
-                    className="w-full text-left flex items-center justify-between gap-2 px-2 py-1 rounded-lg hover:bg-white/5 text-[11px]"
+                    className="w-full text-left flex items-center justify-between gap-2 px-2 py-1 rounded-lg hover:bg-primary-500/10 text-[11px]"
                   >
                     <span className="font-mono text-primary-300 shrink-0">{ex.id}</span>
-                    <span className="text-gray-400 truncate">
+                    <span className="text-primary-100/85 truncate">
                       {ex.dayEl} · {ex.nameEl}
                     </span>
                   </button>
@@ -522,14 +529,14 @@ export default function Profile() {
           <span className="label-sm mb-2 block">ΡΥΘΜΙΣΕΙΣ</span>
 
           {/* Toggle automatic progression suggestions (default OFF) */}
-          <div className="card p-3 flex items-center justify-between gap-3">
+          <div className="neon-panel p-3.5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
                 <TrendingUp size={17} className="text-primary-300" />
               </div>
               <div className="min-w-0">
-                <span className="text-sm font-medium text-gray-100 block">Αυτόματες προτάσεις προόδου</span>
-                <span className="text-[11px] text-gray-400 block">
+                <span className="text-sm font-medium text-white block">Αυτόματες προτάσεις προόδου</span>
+                <span className="text-[11px] text-primary-100/85 block">
                   {autoProgression ? 'Εμφάνιση αυτόματης συμβουλής στις ασκήσεις' : 'Απενεργοποιημένο · χρήση στόχων εβδομάδας'}
                 </span>
               </div>
@@ -549,20 +556,20 @@ export default function Profile() {
           <button
             type="button"
             onClick={handleExportCurrentMonthCSV}
-            className="w-full card card-hover p-3 flex items-center gap-3 tap-target border-primary-400/25"
+            className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/15 border border-primary-400/30 flex items-center justify-center shrink-0">
               {monthCsvDone ? (
-                <Check size={17} className="text-secondary-300" />
+                <Check size={17} className="text-primary-200" />
               ) : (
                 <FileSpreadsheet size={17} className="text-primary-200" />
               )}
             </div>
             <div className="flex-1 text-left min-w-0">
-              <span className="text-sm font-semibold text-gray-100 block">
+              <span className="text-sm font-semibold text-white block">
                 {monthCsvDone ? 'Έγινε λήψη CSV τρέχοντος μήνα' : 'Λήψη CSV τρέχοντος μήνα'}
               </span>
-              <span className="text-[11px] text-gray-400 block truncate">
+              <span className="text-[11px] text-primary-100/85 block truncate">
                 {todayDate.slice(0, 7)} · Μετρήσεις σώματος, ημερολόγιο &amp; προπονήσεις
               </span>
             </div>
@@ -574,13 +581,13 @@ export default function Profile() {
           {/* Export */}
           <button
             onClick={() => setShowExport(!showExport)}
-            className="w-full card card-hover p-3 flex items-center gap-3 tap-target"
+            className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/20 to-info-500/10 border border-sky-400/25 flex items-center justify-center shrink-0">
-              <Download size={17} className="text-sky-300" />
+              <Download size={17} className="text-primary-200" />
             </div>
-            <span className="flex-1 text-left text-sm font-medium text-gray-100">Εξαγωγή δεδομένων</span>
-            <ChevronRight size={18} className={`text-gray-500 transition-transform duration-200 ${showExport ? 'rotate-90' : ''}`} />
+            <span className="flex-1 text-left text-sm font-medium text-white">Εξαγωγή δεδομένων</span>
+            <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showExport ? 'rotate-90' : ''}`} />
           </button>
           {showExport && (
             <div className="flex gap-2 animate-fade-in px-1">
@@ -590,14 +597,14 @@ export default function Profile() {
           )}
 
           {/* Backup import */}
-          <div className="card p-3 space-y-2">
+          <div className="neon-panel p-3.5 space-y-2.5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-warning-500/10 border border-amber-400/25 flex items-center justify-center shrink-0">
-                <Upload size={17} className="text-amber-300" />
+                <Upload size={17} className="text-primary-200" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-medium text-gray-100 block">Εισαγωγή backup</span>
-                <span className="text-[11px] text-gray-400 block">
+                <span className="text-sm font-medium text-white block">Εισαγωγή backup</span>
+                <span className="text-[11px] text-primary-100/85 block">
                   Επαναφορά από αρχείο carlito-export-*.json, χωρίς να χάνονται νεότερες ημέρες.
                 </span>
               </div>
@@ -619,18 +626,18 @@ export default function Profile() {
             >
               Επιλογή αρχείου backup
             </button>
-            {backupMessage && <p className="text-xs text-gray-300 leading-relaxed">{backupMessage}</p>}
+            {backupMessage && <p className="text-xs text-primary-100/85 leading-relaxed">{backupMessage}</p>}
           </div>
 
           {/* Cloud sync */}
-          <div className="card p-3 space-y-2">
+          <div className="neon-panel p-3.5 space-y-2.5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary-400/20 to-secondary-500/10 border border-secondary-400/25 flex items-center justify-center shrink-0">
-                <Cloud size={17} className="text-secondary-300" />
+                <Cloud size={17} className="text-primary-200" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-medium text-gray-100 block">Συγχρονισμός</span>
-                <span className="text-[11px] text-gray-400 block">
+                <span className="text-sm font-medium text-white block">Συγχρονισμός</span>
+                <span className="text-[11px] text-primary-100/85 block">
                   {syncStatus?.configured
                     ? syncStatus.user
                       ? `Συνδεδεμένη ως ${syncStatus.user.email ?? ''}`
@@ -638,7 +645,7 @@ export default function Profile() {
                     : 'Δεν έχει ρυθμιστεί ακόμη σε αυτή την έκδοση.'}
                 </span>
                 {syncStatus?.lastSyncAt && (
-                  <span className="text-[11px] text-gray-500 block">
+                  <span className="text-[11px] text-primary-200/60 block">
                     Τελευταίος συγχρονισμός: {new Date(syncStatus.lastSyncAt).toLocaleString('el-GR')}
                   </span>
                 )}
@@ -652,7 +659,7 @@ export default function Profile() {
                     value={syncEmail}
                     onChange={(event) => setSyncEmail(event.target.value)}
                     placeholder="email"
-                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                    className="neon-input flex-1 min-w-0 !py-2.5"
                   />
                   <button
                     type="button"
@@ -672,7 +679,7 @@ export default function Profile() {
                       value={syncCode}
                       onChange={(event) => setSyncCode(event.target.value)}
                       placeholder="6ψήφιος κωδικός"
-                      className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                      className="neon-input flex-1 min-w-0 !py-2.5"
                     />
                     <button
                       type="button"
@@ -691,7 +698,7 @@ export default function Profile() {
                     value={syncPassword}
                     onChange={(event) => setSyncPasswordInput(event.target.value)}
                     placeholder="κωδικός πρόσβασης"
-                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                    className="neon-input flex-1 min-w-0 !py-2.5"
                   />
                   <button
                     type="button"
@@ -727,7 +734,7 @@ export default function Profile() {
                   <button
                     type="button"
                     onClick={() => void handleSyncSignOut()}
-                    className="btn-secondary text-xs px-3 text-gray-400"
+                    className="btn-secondary text-xs px-3 text-primary-100/85"
                   >
                     Αποσύνδεση
                   </button>
@@ -739,7 +746,7 @@ export default function Profile() {
                     value={syncPassword}
                     onChange={(event) => setSyncPasswordInput(event.target.value)}
                     placeholder="νέος κωδικός πρόσβασης"
-                    className="flex-1 min-w-0 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/40"
+                    className="neon-input flex-1 min-w-0 !py-2.5"
                   />
                   <button
                     type="button"
@@ -750,29 +757,29 @@ export default function Profile() {
                     Ορισμός
                   </button>
                 </div>
-                <p className="text-[11px] text-gray-500 leading-relaxed">
+                <p className="text-[11px] text-primary-200/60 leading-relaxed">
                   Όρισε κωδικό πρόσβασης εδώ, για να συνδέεσαι με email και κωδικό μέσα στην
                   εγκατεστημένη εφαρμογή, όπου ο σύνδεσμος email δεν λειτουργεί.
                 </p>
               </div>
             )}
-            {syncMessage && <p className="text-xs text-gray-300 leading-relaxed">{syncMessage}</p>}
+            {syncMessage && <p className="text-xs text-primary-100/85 leading-relaxed">{syncMessage}</p>}
           </div>
 
           {/* Privacy */}
           <button
             onClick={() => setShowPrivacy(!showPrivacy)}
-            className="w-full card card-hover p-3 flex items-center gap-3 tap-target"
+            className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary-400/20 to-secondary-500/10 border border-secondary-400/25 flex items-center justify-center shrink-0">
-              <Shield size={17} className="text-secondary-300" />
+              <Shield size={17} className="text-primary-200" />
             </div>
-            <span className="flex-1 text-left text-sm font-medium text-gray-100">Ιδιωτικότητα</span>
-            <ChevronRight size={18} className={`text-gray-500 transition-transform duration-200 ${showPrivacy ? 'rotate-90' : ''}`} />
+            <span className="flex-1 text-left text-sm font-medium text-white">Ιδιωτικότητα</span>
+            <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showPrivacy ? 'rotate-90' : ''}`} />
           </button>
           {showPrivacy && (
-            <div className="card p-4 animate-fade-in">
-              <p className="text-xs text-gray-400 leading-relaxed">
+            <div className="neon-panel p-4 animate-fade-in">
+              <p className="text-xs text-primary-100/85 leading-relaxed">
                 Τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σου. Αν ενεργοποιήσεις τον συγχρονισμό,
                 αντίγραφο αποθηκεύεται στον ιδιωτικό σου λογαριασμό ώστε να βλέπεις τα ίδια δεδομένα
                 σε κινητό και Muse. Μπορείς να εξάγεις backup ή να διαγράψεις τα τοπικά δεδομένα ανά πάσα στιγμή.
@@ -783,31 +790,31 @@ export default function Profile() {
           {/* App info */}
           <button
             onClick={() => setShowInfo(!showInfo)}
-            className="w-full card card-hover p-3 flex items-center gap-3 tap-target"
+            className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-400/25 to-primary-500/10 border border-primary-400/25 flex items-center justify-center shrink-0">
               <Info size={17} className="text-primary-300" />
             </div>
-            <span className="flex-1 text-left text-sm font-medium text-gray-100">Πληροφορίες εφαρμογής</span>
-            <ChevronRight size={18} className={`text-gray-500 transition-transform duration-200 ${showInfo ? 'rotate-90' : ''}`} />
+            <span className="flex-1 text-left text-sm font-medium text-white">Πληροφορίες εφαρμογής</span>
+            <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showInfo ? 'rotate-90' : ''}`} />
           </button>
           {showInfo && (
-            <div className="card p-4 animate-fade-in space-y-2">
+            <div className="neon-panel p-4 animate-fade-in space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-500">Εφαρμογή</span>
-                <span className="text-xs text-gray-300 font-medium">CARLITO</span>
+                <span className="text-xs text-primary-200/60">Εφαρμογή</span>
+                <span className="text-xs text-primary-100/85 font-medium">CARLITO</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-500">Έκδοση</span>
-                <span className="text-xs text-gray-300 font-medium">1.0.0</span>
+                <span className="text-xs text-primary-200/60">Έκδοση</span>
+                <span className="text-xs text-primary-100/85 font-medium">1.0.0</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-500">Γλώσσα</span>
-                <span className="text-xs text-gray-300 font-medium">Ελληνικά</span>
+                <span className="text-xs text-primary-200/60">Γλώσσα</span>
+                <span className="text-xs text-primary-100/85 font-medium">Ελληνικά</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-500">Αποθήκευση</span>
-                <span className="text-xs text-gray-300 font-medium">Τοπική (LocalStorage)</span>
+                <span className="text-xs text-primary-200/60">Αποθήκευση</span>
+                <span className="text-xs text-primary-100/85 font-medium">Τοπική (LocalStorage)</span>
               </div>
             </div>
           )}
@@ -815,17 +822,17 @@ export default function Profile() {
           {/* Reset */}
           <button
             onClick={() => setShowReset(!showReset)}
-            className="w-full card card-hover p-3 flex items-center gap-3 tap-target"
+            className="w-full neon-panel p-3.5 flex items-center gap-3 tap-target text-left active:scale-[0.98] transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-danger-500/20 to-danger-500/10 border border-danger-400/25 flex items-center justify-center shrink-0">
               <Trash2 size={17} className="text-danger-400" />
             </div>
             <span className="flex-1 text-left text-sm font-medium text-danger-400">Επαναφορά δεδομένων</span>
-            <ChevronRight size={18} className={`text-gray-500 transition-transform duration-200 ${showReset ? 'rotate-90' : ''}`} />
+            <ChevronRight size={18} className={`text-primary-200/60 transition-transform duration-200 ${showReset ? 'rotate-90' : ''}`} />
           </button>
           {showReset && (
-            <div className="card p-4 animate-fade-in">
-              <p className="text-xs text-gray-400 mb-3">
+            <div className="neon-panel p-4 animate-fade-in">
+              <p className="text-xs text-primary-100/85 mb-3">
                 Όλα τα δεδομένα θα διαγραφούν μόνιμα. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
               </p>
               {!resetConfirm ? (
@@ -847,7 +854,7 @@ export default function Profile() {
         </div>
 
         <div className="pt-4 pb-2 text-center">
-          <p className="text-xs text-gray-600">CARLITO — Personal Wellness Dashboard</p>
+          
         </div>
       </div>
     </div>

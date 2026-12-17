@@ -34,19 +34,19 @@ export default function Progress() {
   const headacheInsights = getHeadacheCorrelations(todayDate);
 
   const consistencyColors: Record<string, string> = {
-    green: 'bg-secondary-500',
-    yellow: 'bg-warning-500',
-    red: 'bg-danger-500',
-    gray: 'bg-base-400',
+    green: 'bg-gradient-to-br from-primary-400 to-primary-700 shadow-[0_0_12px_rgba(247,37,133,0.55)]',
+    yellow: 'bg-primary-500/45',
+    red: 'bg-danger-500/70',
+    gray: 'bg-primary-500/15 border border-primary-300/15',
   };
 
   const scoreBreakdown = [
-    { label: 'Διατροφή', value: 0, color: '#34D399' },
-    { label: 'Άσκηση', value: 0, color: '#F472A0' },
-    { label: 'Πρωτεΐνη', value: 0, color: '#60A5FA' },
-    { label: 'Νερό', value: 0, color: '#3B82F6' },
-    { label: 'Γερμανικά', value: 0, color: '#F59E0B' },
-    { label: 'Self-care', value: 0, color: '#FB7185' },
+    { label: 'Διατροφή', value: 0, color: '#FF8FC7' },
+    { label: 'Άσκηση', value: 0, color: '#F72585' },
+    { label: 'Πρωτεΐνη', value: 0, color: '#C77DFF' },
+    { label: 'Νερό', value: 0, color: '#B5179E' },
+    { label: 'Γερμανικά', value: 0, color: '#FF4FA3' },
+    { label: 'Self-care', value: 0, color: '#F72585' },
   ];
 
   // Calculate weekly averages for breakdown
@@ -81,49 +81,51 @@ export default function Progress() {
   const nutritionBars = trendData.map((d, i) => ({
     label: `${i + 1}`,
     value: d.nutrition ? 100 : 0,
-    color: '#34D399',
+    color: '#FF8FC7',
   }));
 
   const exerciseBars = trendData.map((d, i) => ({
     label: `${i + 1}`,
     value: d.exercise ? 100 : 0,
-    color: '#F472A0',
+    color: '#F72585',
   }));
 
   return (
-    <div className="min-h-screen pb-nav">
+    <div className="min-h-screen pb-nav w-full max-w-[100vw] overflow-x-hidden">
       <div className="safe-top px-5 pt-6 pb-4">
-        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-wide text-gradient-rose">Πρόοδος</h1>
+        <h1 className="screen-title">Πρόοδος</h1>
       </div>
 
       <div className="px-5 space-y-4">
         {/* Top stats */}
         <div className="grid grid-cols-3 gap-2.5 animate-slide-up">
-          <div className="card card-hover p-3 text-center">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center mx-auto mb-1.5">
-              <Flame size={16} className="text-amber-300" />
+          <div className="neon-stat !p-3">
+            <div className="neon-icon !h-9 !w-9">
+              <Flame size={16} className="text-primary-200" />
             </div>
-            <p className="text-2xl font-extrabold tabular-nums text-amber-200">{streak}</p>
-            <p className="text-[10px] font-semibold text-gray-400 mt-0.5">ΣΤΡΙΚ</p>
+            <p className="text-3xl font-extrabold tabular-nums text-white">{streak}</p>
+            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΣΤΡΙΚ</p>
           </div>
-          <div className="card card-hover p-3 text-center">
-            <div className="w-8 h-8 rounded-xl bg-primary-500/15 border border-primary-400/25 flex items-center justify-center mx-auto mb-1.5">
+          <div className="neon-stat !p-3">
+            <div className="neon-icon !h-9 !w-9">
               <TrendingUp size={16} className="text-primary-300" />
             </div>
             <p className="text-2xl font-extrabold tabular-nums text-primary-200">{weeklyScore}</p>
-            <p className="text-[10px] font-semibold text-gray-400 mt-0.5">ΣΚΟΡ ΕΒΔ.</p>
+            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΣΚΟΡ ΕΒΔ.</p>
           </div>
-          <div className="card card-hover p-3 text-center">
-            <div className="w-8 h-8 rounded-xl bg-secondary-500/15 border border-secondary-400/25 flex items-center justify-center mx-auto mb-1.5">
-              <Sparkles size={16} className="text-secondary-300" />
+          <div className="neon-stat !p-3">
+            <div className="neon-icon !h-9 !w-9">
+              <Sparkles size={16} className="text-primary-200" />
             </div>
             <p className="text-2xl font-extrabold tabular-nums text-secondary-200">{nutritionConsistency}/7</p>
-            <p className="text-[10px] font-semibold text-gray-400 mt-0.5">ΔΙΑΤΡΟΦΗ</p>
+            <p className="text-[10px] font-semibold text-primary-100/85 mt-0.5">ΔΙΑΤΡΟΦΗ</p>
           </div>
         </div>
 
         {/* Weekly score ring */}
-        <div className="card-hero p-5 animate-slide-up" style={{ animationDelay: '50ms' }}>
+        <div className="photo-hero p-5 animate-slide-up" style={{ animationDelay: '50ms' }}>
+          <img src="/images/hero-dumbbells.jpg" alt="" />
+          <div className="photo-hero-shade" />
           <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-primary-400/15 blur-3xl pointer-events-none" />
           <span className="label-sm mb-4 block relative">ΕΒΔΟΜΑΔΙΑΙΟ ΣΚΟΡ</span>
           <div className="flex items-center justify-center mb-5 relative">
@@ -131,8 +133,8 @@ export default function Progress() {
               value={weeklyScore}
               size={142}
               strokeWidth={11}
-              color="#F472A0"
-              gradientColors={['#FDA4C5', '#F472A0']}
+              color="#F72585"
+              gradientColors={['#FF8FC7', '#F72585']}
               glow
             >
               <span className="metric-xl text-white">{weeklyScore}</span>
@@ -143,33 +145,33 @@ export default function Progress() {
             {scoreBreakdown.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col items-center gap-1 py-2 rounded-2xl bg-white/[0.03] border border-white/[0.05]"
+                className="neon-inner flex flex-col items-center gap-1 py-2.5"
               >
                 <ProgressRing value={item.value} size={48} strokeWidth={4} color={item.color}>
                   <span className="text-xs font-bold tabular-nums">{item.value}</span>
                 </ProgressRing>
-                <span className="text-[10px] text-gray-400 font-semibold">{item.label}</span>
+                <span className="text-[10px] text-primary-100/85 font-semibold">{item.label}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Consistency heatmap */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '100ms' }}>
           <span className="label-sm mb-3 block">ΣΥΝΕΠΕΙΑ ΕΒΔΟΜΑΔΑΣ</span>
           <div className="flex items-center justify-between gap-1">
             {consistency.map((status, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                <span className="text-[10px] text-gray-500 font-medium">{dayLabels[dayOrder[i]]}</span>
+                <span className="text-[10px] text-primary-200/60 font-medium">{dayLabels[dayOrder[i]]}</span>
                 <div className={`w-8 h-8 rounded-lg ${consistencyColors[status]} transition-all duration-300`} />
               </div>
             ))}
           </div>
           <div className="flex items-center gap-3 mt-3">
-            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-secondary-500" /><span className="text-[10px] text-gray-500">Εξαιρετική</span></div>
-            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-warning-500" /><span className="text-[10px] text-gray-500">Μερική</span></div>
-            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-danger-500" /><span className="text-[10px] text-gray-500">Δύσκολη</span></div>
-            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-base-400" /><span className="text-[10px] text-gray-500">Καμία</span></div>
+            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-secondary-500" /><span className="text-[10px] text-primary-200/60">Εξαιρετική</span></div>
+            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-warning-500" /><span className="text-[10px] text-primary-200/60">Μερική</span></div>
+            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-danger-500" /><span className="text-[10px] text-primary-200/60">Δύσκολη</span></div>
+            <div className="flex items-center gap-1"><div className="w-3 h-3 rounded bg-base-400" /><span className="text-[10px] text-primary-200/60">Καμία</span></div>
           </div>
         </div>
 
@@ -180,22 +182,22 @@ export default function Progress() {
         <GoalsSection />
 
         {/* Score trend */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
           <span className="label-sm mb-3 block">ΤΑΣΗ ΣΚΟΡ (14 ΗΜΕΡΕΣ)</span>
-          <MiniChart data={scoreTrend} color="#F472A0" height={80} showDots />
+          <MiniChart data={scoreTrend} color="#F72585" height={80} showDots />
         </div>
 
         {/* Nutrition consistency */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '250ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '250ms' }}>
           <div className="flex items-center gap-2 mb-3">
-            <Droplet size={16} className="text-secondary-400" />
+            <Droplet size={16} className="text-primary-300" />
             <span className="label-sm">ΣΥΝΕΠΕΙΑ ΔΙΑΤΡΟΦΗΣ</span>
           </div>
           <BarChart data={nutritionBars} height={80} max={100} />
         </div>
 
         {/* Exercise consistency */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '300ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '300ms' }}>
           <div className="flex items-center gap-2 mb-3">
             <Dumbbell size={16} className="text-primary-400" />
             <span className="label-sm">ΣΥΝΕΠΕΙΑ ΑΣΚΗΣΗΣ</span>
@@ -204,19 +206,19 @@ export default function Progress() {
         </div>
 
         {/* Hydration trend */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '350ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '350ms' }}>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Droplet size={16} className="text-info-400" />
+              <Droplet size={16} className="text-primary-300" />
               <span className="label-sm">ΕΝΥΔΑΤΩΣΗ</span>
             </div>
-            <span className="text-sm font-bold text-info-400">{avgWater} L μέσος όρος</span>
+            <span className="text-sm font-bold text-primary-300">{avgWater} L μέσος όρος</span>
           </div>
-          <MiniChart data={waterTrend} color="#3B82F6" height={60} />
+          <MiniChart data={waterTrend} color="#B5179E" height={60} />
         </div>
 
         {/* Mood trend */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '400ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '400ms' }}>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Heart size={16} className="text-danger-400" />
@@ -225,42 +227,42 @@ export default function Progress() {
             <span className="text-sm font-bold text-danger-400">{avgMood > 0 ? avgMood : '–'}/5</span>
           </div>
           {moodTrend.some(v => v > 0) ? (
-            <MiniChart data={moodTrend} color="#EF4444" height={60} showDots />
+            <MiniChart data={moodTrend} color="#FF4FA3" height={60} showDots />
           ) : (
-            <p className="text-xs text-gray-600 text-center py-4">Δεν υπάρχουν δεδομένα διάθεσης.</p>
+            <p className="text-xs text-primary-200/60 text-center py-4">Δεν υπάρχουν δεδομένα διάθεσης.</p>
           )}
         </div>
 
         {/* German stats */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '450ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '450ms' }}>
           <div className="flex items-center gap-2 mb-3">
-            <BookOpen size={16} className="text-warning-400" />
+            <BookOpen size={16} className="text-primary-300" />
             <span className="label-sm">ΓΕΡΜΑΝΙΚΑ</span>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="text-center">
-              <p className="text-2xl font-bold tabular-nums text-warning-400">{germanStreak}</p>
-              <p className="text-[10px] text-gray-500">ΣΤΡΙΚ</p>
+              <p className="text-3xl font-extrabold tabular-nums text-primary-300">{germanStreak}</p>
+              <p className="text-[10px] text-primary-200/60">ΣΤΡΙΚ</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold tabular-nums text-gray-100">{germanDays}</p>
-              <p className="text-[10px] text-gray-500">ΜΕΡΕΣ</p>
+              <p className="text-3xl font-extrabold tabular-nums text-white">{germanDays}</p>
+              <p className="text-[10px] text-primary-200/60">ΜΕΡΕΣ</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold tabular-nums text-gray-100">{germanWeekly}/7</p>
-              <p className="text-[10px] text-gray-500">ΕΒΔΟΜΑΔΑ</p>
+              <p className="text-3xl font-extrabold tabular-nums text-white">{germanWeekly}/7</p>
+              <p className="text-[10px] text-primary-200/60">ΕΒΔΟΜΑΔΑ</p>
             </div>
           </div>
           {germanDays >= 20 && (
             <div className="mt-3 p-3 rounded-xl bg-warning-500/10 border border-warning-500/20 flex items-center gap-2 animate-pop">
-              <span className="text-xl">🏆</span>
-              <p className="text-xs text-warning-400">20+ μέρες Γερμανικών — κύπελλο ξεκλειδώθηκε!</p>
+              <Sparkles size={20} className="text-primary-200 shrink-0" />
+              <p className="text-xs text-primary-300">20+ μέρες Γερμανικών — κύπελλο ξεκλειδώθηκε!</p>
             </div>
           )}
         </div>
 
         {/* Knee status */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '500ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '500ms' }}>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Activity size={16} className="text-danger-400" />
@@ -268,7 +270,7 @@ export default function Progress() {
             </div>
             <span className="text-sm font-bold text-danger-400">{kneePainDays} μέρες</span>
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-primary-200/60">
             {kneePainDays === 0
               ? 'Καμία καταγραφή πόνου αυτό τον μήνα.'
               : `${kneePainDays} μέρες με ενόχληση ή πόνο. Παρατήρηση, όχι ιατρικό συμπέρασμα.`}
@@ -276,30 +278,30 @@ export default function Progress() {
         </div>
 
         {/* Headache */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '575ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '575ms' }}>
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Brain size={16} className="text-warning-400" />
+              <Brain size={16} className="text-primary-300" />
               <span className="label-sm">ΠΟΝΟΚΕΦΑΛΟΣ (30 ΗΜΕΡΕΣ)</span>
             </div>
-            <span className="text-sm font-bold text-warning-400">{headache.pct}%</span>
+            <span className="text-sm font-bold text-primary-300">{headache.pct}%</span>
           </div>
           {headache.recorded === 0 ? (
-            <p className="text-xs text-gray-500">Δεν υπάρχουν καταγραφές πονοκεφάλου αυτόν τον μήνα.</p>
+            <p className="text-xs text-primary-200/60">Δεν υπάρχουν καταγραφές πονοκεφάλου αυτόν τον μήνα.</p>
           ) : (
             <>
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div>
-                  <p className="text-2xl font-bold tabular-nums text-gray-100">{headache.none}</p>
-                  <p className="text-[10px] text-gray-500">ΚΑΝΕΝΑΣ</p>
+                  <p className="text-3xl font-extrabold tabular-nums text-white">{headache.none}</p>
+                  <p className="text-[10px] text-primary-200/60">ΚΑΝΕΝΑΣ</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold tabular-nums text-warning-400">{headache.mild}</p>
-                  <p className="text-[10px] text-gray-500">ΉΠΙΟΣ</p>
+                  <p className="text-3xl font-extrabold tabular-nums text-primary-300">{headache.mild}</p>
+                  <p className="text-[10px] text-primary-200/60">ΉΠΙΟΣ</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold tabular-nums text-danger-400">{headache.strong}</p>
-                  <p className="text-[10px] text-gray-500">ΈΝΤΘΟΣ</p>
+                  <p className="text-3xl font-extrabold tabular-nums text-danger-400">{headache.strong}</p>
+                  <p className="text-[10px] text-primary-200/60">ΈΝΤΘΟΣ</p>
                 </div>
               </div>
             </>
@@ -307,7 +309,7 @@ export default function Progress() {
         </div>
 
         {/* Training sessions */}
-        <div className="card p-4 animate-slide-up" style={{ animationDelay: '550ms' }}>
+        <div className="neon-panel p-4 animate-slide-up" style={{ animationDelay: '550ms' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Dumbbell size={16} className="text-primary-400" />

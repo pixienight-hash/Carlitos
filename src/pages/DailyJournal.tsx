@@ -46,18 +46,18 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
   return (
     <div className="min-h-screen pb-nav">
       {/* Sticky header */}
-      <div className="safe-top sticky top-0 z-40 glass border-b border-white/5 px-5 pt-4 pb-3">
+      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-5 pt-4 pb-3">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center tap-target transition-all duration-200 ease-spring active:scale-90"
+            className="w-10 h-10 rounded-2xl bg-primary-500/10 hover:bg-primary-500/10 border border-primary-300/25 flex items-center justify-center tap-target transition-all duration-200 ease-spring active:scale-90"
             aria-label="Πίσω"
           >
-            <ArrowLeft size={20} className="text-gray-200" />
+            <ArrowLeft size={20} className="text-white" />
           </button>
           <div className="flex-1 min-w-0">
             <span className="label-sm">{isToday ? 'ΣΗΜΕΡΑ' : 'ΗΜΕΡΟΛΟΓΙΟ'}</span>
-            <h1 className="text-lg font-bold text-gray-100">{dayName} — {dateStr}</h1>
+            <h1 className="text-lg font-bold text-white">{dayName} — {dateStr}</h1>
           </div>
           <ProgressRing
             value={score.total}
@@ -73,13 +73,13 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         <div className="flex items-center justify-between mt-3">
           <button
             onClick={() => onChangeDate(shiftDate(date, -1))}
-            className="flex items-center gap-1 px-3.5 h-9 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-semibold text-gray-200 transition-all duration-200 ease-spring active:scale-95"
+            className="flex items-center gap-1 px-3.5 h-9 rounded-2xl bg-primary-500/10 hover:bg-primary-500/10 border border-primary-300/25 text-xs font-semibold text-white transition-all duration-200 ease-spring active:scale-95"
           >
             <ChevronLeft size={16} /> Προηγούμενη
           </button>
           <button
             onClick={() => onChangeDate(shiftDate(date, 1))}
-            className="flex items-center gap-1 px-3.5 h-9 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-xs font-semibold text-gray-200 transition-all duration-200 ease-spring active:scale-95"
+            className="flex items-center gap-1 px-3.5 h-9 rounded-2xl bg-primary-500/10 hover:bg-primary-500/10 border border-primary-300/25 text-xs font-semibold text-white transition-all duration-200 ease-spring active:scale-95"
           >
             Επόμενη <ChevronRight size={16} />
           </button>
@@ -90,7 +90,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         {dayWorkout && (
           <div className="space-y-2">
             <span className="label-sm">ΠΡΟΠΟΝΗΣΗ ΗΜΕΡΑΣ</span>
-            <div className="card card-hover p-3 flex items-center gap-2">
+            <div className="neon-panel p-3.5 flex items-center gap-2">
               <button
                 onClick={() => onOpenWorkout(dayWorkout.id)}
                 className="flex-1 min-w-0 flex items-center gap-3 p-1 text-left transition-all duration-200 active:scale-[0.99]"
@@ -99,13 +99,13 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   <Dumbbell size={20} className="text-primary-300" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-sm text-gray-100 truncate">{dayWorkout.nameEl}</p>
-                  <p className="text-xs text-gray-400 mt-0.5">
+                  <p className="font-bold text-sm text-white truncate">{dayWorkout.nameEl}</p>
+                  <p className="text-xs text-primary-100/85 mt-0.5">
                     {workoutSourceLabel}
                     {dayWorkout.exercises ? ` · ${dayWorkout.exercises.length} ασκήσεις` : ` · ${dayWorkout.nameEl}`}
                   </p>
                 </div>
-                <ChevronRight size={18} className="text-gray-500 shrink-0" />
+                <ChevronRight size={18} className="text-primary-200/60 shrink-0" />
               </button>
             </div>
             <button
@@ -121,8 +121,8 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
         <DayMealsCard date={date} />
 
         {/* Mood */}
-        <div className="card p-4">
-          <p className="text-sm text-gray-300 mb-3 text-center">Διάθεση</p>
+        <div className="neon-panel p-4">
+          <p className="text-sm text-primary-100/85 mb-3 text-center">Διάθεση</p>
           <MoodPicker
             value={entry.mood}
             onChange={(mood: MoodLevel) => updateEntryForDate(date, { mood })}
@@ -140,7 +140,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
               value={entry.moodNote}
               onChange={(e) => updateEntryForDate(date, { moodNote: e.target.value })}
               placeholder="Σημείωση διάθεσης..."
-              className="mt-2 w-full bg-base-600/50 border border-white/5 rounded-xl p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-primary-400/30 resize-none animate-fade-in"
+              className="mt-2 w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none animate-fade-in"
               rows={2}
             />
           )}
@@ -182,7 +182,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   className={`flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
                     isSelected
                       ? `${item.active} scale-[1.03]`
-                      : 'bg-white/[0.04] border-white/[0.06] text-gray-300 hover:bg-white/[0.09] active:scale-95'
+                      : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10 active:scale-95'
                   }`}
                   aria-pressed={isSelected}
                 >
@@ -219,7 +219,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   className={`flex items-center gap-3 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
                     isSelected
                       ? `${item.active} scale-[1.03]`
-                      : 'bg-white/[0.04] border-white/[0.06] text-gray-300 hover:bg-white/[0.09] active:scale-95'
+                      : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10 active:scale-95'
                   }`}
                   aria-pressed={isSelected}
                 >
@@ -253,7 +253,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
                     ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
-                    : 'bg-white/[0.04] border-white/[0.06] text-gray-300 hover:bg-white/[0.08]'
+                    : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
@@ -276,7 +276,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
           accentColor="#34D399"
         >
           <label className="flex items-center justify-between gap-3">
-            <span className="text-xs text-gray-400">Βάρος ημέρας (kg)</span>
+            <span className="text-xs text-primary-100/85">Βάρος ημέρας (kg)</span>
             <input
               type="number"
               step="0.1"
@@ -296,7 +296,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   updateEntryForDate(date, { weight: Math.round(val * 10) / 10 });
                 }
               }}
-              className="w-28 bg-base-600/50 border border-white/10 rounded-xl px-3 py-2 text-right text-sm font-semibold text-gray-100 placeholder-gray-600 focus:outline-none focus:border-primary-400/30 tabular-nums"
+              className="w-28 bg-primary-500/10 border border-primary-300/25 rounded-xl px-3 py-2 text-right text-sm font-semibold text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 tabular-nums"
             />
           </label>
         </HabitCard>
@@ -319,12 +319,12 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   className={`flex flex-col items-center gap-1 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.03] shadow-[0_6px_14px_rgba(244,114,160,0.18)]'
-                      : 'bg-white/[0.04] border-white/[0.06] hover:bg-white/[0.08] active:scale-95'
+                      : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'
                   }`}
                   aria-pressed={isSelected}
                 >
                   <span className={`text-2xl ${isSelected ? 'animate-wiggle-pop' : ''}`}>{opt.emoji}</span>
-                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-gray-400'}`}>{opt.labelEl}</span>
+                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.labelEl}</span>
                 </button>
               );
             })}
@@ -351,17 +351,17 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   className={`flex flex-col items-center gap-1 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.03] shadow-[0_6px_14px_rgba(244,114,160,0.18)]'
-                      : 'bg-white/[0.04] border-white/[0.06] hover:bg-white/[0.08] active:scale-95'
+                      : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'
                   }`}
                   aria-pressed={isSelected}
                 >
                   <span className={`text-2xl ${isSelected ? 'animate-wiggle-pop' : ''}`}>{opt.emoji}</span>
-                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-gray-400'}`}>{opt.labelEl}</span>
+                  <span className={`text-xs font-medium ${isSelected ? 'text-primary-100' : 'text-primary-100/85'}`}>{opt.labelEl}</span>
                 </button>
               );
             })}
           </div>
-          <p className="text-[10px] text-gray-500 mt-2 text-center">Παρατήρηση, όχι ιατρική διάγνωση.</p>
+          <p className="text-[10px] text-primary-200/60 mt-2 text-center">Παρατήρηση, όχι ιατρική διάγνωση.</p>
         </HabitCard>
 
         {/* Cycle */}
@@ -375,15 +375,15 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
           <div className="flex items-center gap-3">
             <button
               onClick={() => updateEntryForDate(date, { cycleDay: Math.max(1, (entry.cycleDay ?? 1) - 1) })}
-              className="w-11 h-11 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center tap-target text-gray-200 transition-all active:scale-90"
+              className="w-11 h-11 rounded-2xl bg-primary-500/10 hover:bg-primary-500/10 border border-primary-300/25 flex items-center justify-center tap-target text-white transition-all active:scale-90"
             >−</button>
             <div className="flex-1 text-center">
-              <span className="text-2xl font-bold tabular-nums text-gray-100">{entry.cycleDay ?? '–'}</span>
-              <p className="text-xs text-gray-400">ημέρα κύκλου</p>
+              <span className="text-2xl font-bold tabular-nums text-white">{entry.cycleDay ?? '–'}</span>
+              <p className="text-xs text-primary-100/85">ημέρα κύκλου</p>
             </div>
             <button
               onClick={() => updateEntryForDate(date, { cycleDay: Math.min(45, (entry.cycleDay ?? 0) + 1) })}
-              className="w-11 h-11 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center tap-target text-gray-200 transition-all active:scale-90"
+              className="w-11 h-11 rounded-2xl bg-primary-500/10 hover:bg-primary-500/10 border border-primary-300/25 flex items-center justify-center tap-target text-white transition-all active:scale-90"
             >+</button>
           </div>
         </HabitCard>
@@ -408,7 +408,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
                     ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
-                    : 'bg-white/[0.04] border-white/[0.06] text-gray-300 hover:bg-white/[0.08]'
+                    : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
@@ -442,7 +442,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                 className={`w-full flex items-center justify-between p-3 rounded-2xl border transition-all duration-200 ease-spring active:scale-[0.98] tap-target ${
                   item.value
                     ? 'bg-secondary-500/15 border-secondary-400/35 text-secondary-100'
-                    : 'bg-white/[0.04] border-white/[0.06] text-gray-300 hover:bg-white/[0.08]'
+                    : 'bg-primary-500/10 border-primary-300/25 text-primary-100/85 hover:bg-primary-500/10'
                 }`}
               >
                 <span className="text-sm font-medium">{item.label}</span>
@@ -454,7 +454,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
               </button>
             ))}
           </div>
-          <div className="mt-2.5 h-2 rounded-full bg-base-500/60 overflow-hidden">
+          <div className="neon-bar-track mt-2.5 !h-2.5">
             <div
               className="h-full rounded-full bg-gradient-to-r from-secondary-500 to-emerald-300 transition-all duration-500"
               style={{ width: `${selfCarePct}%` }}
@@ -483,12 +483,12 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
                   className={`flex items-center gap-2 p-3 rounded-2xl border transition-all duration-200 ease-spring tap-target ${
                     isSelected
                       ? 'bg-primary-500/20 border-primary-300/45 scale-[1.02]'
-                      : 'bg-white/[0.04] border-white/[0.06] hover:bg-white/[0.08] active:scale-95'
+                      : 'bg-primary-500/10 border-primary-300/25 hover:bg-primary-500/10 active:scale-95'
                   }`}
                   aria-pressed={isSelected}
                 >
                   <span className={`text-xl ${isSelected ? 'animate-wiggle-pop' : ''}`}>{opt.emoji}</span>
-                  <span className="text-sm font-medium text-gray-200">{opt.label}</span>
+                  <span className="text-sm font-medium text-white">{opt.label}</span>
                 </button>
               );
             })}
@@ -506,7 +506,7 @@ export default function DailyJournal({ date, onBack, onChangeDate, onOpenWorkout
             value={entry.notes}
             onChange={(e) => updateEntryForDate(date, { notes: e.target.value })}
             placeholder="Σημειώσεις για αυτή την ημέρα..."
-            className="w-full bg-base-600/50 border border-white/5 rounded-xl p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-primary-400/30 resize-none"
+            className="w-full bg-primary-500/10 border border-primary-300/25 rounded-xl p-3 text-sm text-white placeholder-primary-200/40 focus:outline-none focus:border-primary-400/30 resize-none"
             rows={3}
           />
         </HabitCard>

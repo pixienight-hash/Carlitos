@@ -61,7 +61,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
   if (!workout) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Προπόνηση δεν βρέθηκε.</p>
+        <p className="text-primary-200/60">Προπόνηση δεν βρέθηκε.</p>
       </div>
     );
   }
@@ -148,9 +148,9 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
   };
 
   const categoryConfig = {
-    cycling: { icon: Bike, color: 'text-sky-300', bg: 'bg-gradient-to-br from-sky-400/25 to-blue-600/15 border border-sky-400/30' },
+    cycling: { icon: Bike, color: 'text-primary-200', bg: 'bg-gradient-to-br from-sky-400/25 to-blue-600/15 border border-sky-400/30' },
     strength: { icon: Dumbbell, color: 'text-primary-300', bg: 'bg-gradient-to-br from-primary-400/25 to-rose-600/15 border border-primary-400/30' },
-    recovery: { icon: Moon, color: 'text-secondary-300', bg: 'bg-gradient-to-br from-secondary-400/25 to-emerald-600/15 border border-secondary-400/30' },
+    recovery: { icon: Moon, color: 'text-primary-200', bg: 'bg-gradient-to-br from-secondary-400/25 to-emerald-600/15 border border-secondary-400/30' },
   };
 
   const config = categoryConfig[workout.category];
@@ -160,24 +160,25 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
   const completedCount = exercises.filter((e) => dayLogs[e.id]?.done).length;
   const progressPct = totalExercises > 0 ? Math.round((completedCount / totalExercises) * 100) : 0;
 
+  const heroPhoto = workout.category === 'cycling' ? '/images/cardio-bike.jpg' : workout.category === 'recovery' ? '/images/rest-yoga.jpg' : workout.nameEl.toUpperCase().includes('ΠΛΑΤΗ') ? '/images/back-workout.jpg' : workout.nameEl.toUpperCase().includes('ΓΛΟΥΤ') || workout.nameEl.toUpperCase().includes('ΠΟΔΙΑ') ? '/images/glutes-legs.jpg' : '/images/hero-dumbbells.jpg';
   const sessionLabel = (type: CardioSessionType) =>
     CARDIO_SESSION_OPTIONS.find((o) => o.type === type)?.label ?? type;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col w-full max-w-[100vw] overflow-x-hidden">
       {/* Sticky header */}
-      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-200/10 px-5 pt-4 pb-3">
+      <div className="safe-top sticky top-0 z-40 glass border-b border-primary-300/25 px-5 pt-4 pb-3">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl bg-white/[0.06] hover:bg-white/10 border border-white/10 flex items-center justify-center tap-target transition-all duration-200 ease-spring active:scale-90"
+            className="neon-stepper"
             aria-label="Πίσω"
           >
-            <ArrowLeft size={20} className="text-gray-200" />
+            <ArrowLeft size={20} className="text-white" />
           </button>
           <div className="flex-1 min-w-0">
             <span className="label-sm">{workout.dayEl} · {date}</span>
-            <h1 className="text-lg font-bold text-gray-100 truncate">{workout.nameEl}</h1>
+            <h1 className="text-lg font-bold text-white truncate">{workout.nameEl}</h1>
           </div>
           <div className={`w-11 h-11 rounded-2xl ${config.bg} flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]`}>
             <CategoryIcon size={20} className={config.color} />
@@ -185,33 +186,42 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
         </div>
       </div>
 
-      <div className="flex-1 px-5 py-4 pb-24 space-y-4">
+      <div className="flex-1 px-5 py-4 pb-24 space-y-4 min-w-0">
+        <div className="photo-hero min-h-[168px]">
+          <img src={heroPhoto} alt="" />
+          <div className="photo-hero-shade" />
+          <div className="relative flex min-h-[168px] flex-col justify-end p-5">
+            <span className="label-sm text-primary-200">{workout.dayEl}</span>
+            <h2 className="text-3xl font-extrabold leading-tight text-white">{workout.nameEl}</h2>
+            {totalExercises > 0 && <p className="mt-1 text-sm font-bold text-primary-100">{completedCount}/{totalExercises} ασκήσεις · {progressPct}%</p>}
+          </div>
+        </div>
         {/* Stats */}
         <div className="grid grid-cols-3 gap-2.5">
           {workout.duration && (
-            <div className="card card-hover p-3 text-center">
-              <div className="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center mx-auto mb-1.5">
-                <Clock size={15} className="text-sky-300" />
+            <div className="neon-stat !p-3">
+              <div className="neon-icon !h-9 !w-9">
+                <Clock size={15} className="text-primary-200" />
               </div>
-              <p className="text-[10px] text-gray-400">Διάρκεια</p>
-              <p className="text-sm font-bold text-gray-100 mt-0.5">{workout.duration}</p>
+              <p className="text-[10px] text-primary-100/85">Διάρκεια</p>
+              <p className="text-sm font-bold text-white mt-0.5">{workout.duration}</p>
             </div>
           )}
           {workout.intensityEl && (
-            <div className="card card-hover p-3 text-center">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center mx-auto mb-1.5">
-                <Gauge size={15} className="text-amber-300" />
+            <div className="neon-stat !p-3">
+              <div className="neon-icon !h-9 !w-9">
+                <Gauge size={15} className="text-primary-200" />
               </div>
-              <p className="text-[10px] text-gray-400">Ένταση</p>
-              <p className="text-sm font-bold text-gray-100 mt-0.5">{workout.intensityEl}</p>
+              <p className="text-[10px] text-primary-100/85">Ένταση</p>
+              <p className="text-sm font-bold text-white mt-0.5">{workout.intensityEl}</p>
             </div>
           )}
-          <div className="card card-hover p-3 text-center">
-            <div className="w-8 h-8 rounded-xl bg-primary-500/15 border border-primary-400/25 flex items-center justify-center mx-auto mb-1.5">
+          <div className="neon-stat !p-3">
+            <div className="neon-icon !h-9 !w-9">
               <Activity size={15} className="text-primary-300" />
             </div>
-            <p className="text-[10px] text-gray-400">Τύπος</p>
-            <p className="text-sm font-bold text-gray-100 mt-0.5 capitalize">
+            <p className="text-[10px] text-primary-100/85">Τύπος</p>
+            <p className="text-sm font-bold text-white mt-0.5 capitalize">
               {workout.category === 'cycling' ? 'Ποδήλατο' : workout.category === 'strength' ? 'Δύναμη' : 'Ανάπαυση'}
             </p>
           </div>
@@ -219,20 +229,16 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
         {/* Progress bar */}
         {totalExercises > 0 && (
-          <div className="card p-4">
+          <div className="neon-panel p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="label-sm">ΠΡΟΟΔΟΣ ΠΡΟΠΟΝΗΣΗΣ</span>
               <span className="text-sm font-extrabold text-primary-200 tabular-nums">
                 {completedCount}/{totalExercises}
               </span>
             </div>
-            <div className="h-2.5 rounded-full bg-base-500/60 overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]">
+            <div className="neon-bar-track">
               <div
-                className={`h-full rounded-full transition-all duration-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] ${
-                  progressPct === 100
-                    ? 'bg-gradient-to-r from-secondary-500 to-emerald-300'
-                    : 'bg-gradient-to-r from-primary-400 via-rose-400 to-amber-300'
-                }`}
+                className="neon-bar-fill"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -260,23 +266,23 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
         {/* Notes */}
         {workout.notesEl && (
-          <div className="card p-4">
+          <div className="neon-panel p-4">
             <span className="label-sm mb-2 block">ΣΗΜΕΙΩΣΕΙΣ</span>
-            <p className="text-sm text-gray-400">{workout.notesEl}</p>
+            <p className="text-sm text-primary-100/85">{workout.notesEl}</p>
           </div>
         )}
 
         {/* Cardio section (always shown, including rest and cardio-only days) */}
-        <div className="card p-4 space-y-4">
+        <div className="neon-panel p-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="label-sm">CARDIO</span>
-            <Bike size={16} className="text-info-400" />
+            <Bike size={16} className="text-primary-300" />
           </div>
 
           {/* Commute toggle + minutes */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
-              <span className="text-sm font-medium text-gray-200">Ποδήλατο μετακίνησης σήμερα</span>
+            <div className="neon-inner flex items-center justify-between gap-3 p-3.5">
+              <span className="text-sm font-medium text-white">Ποδήλατο μετακίνησης σήμερα</span>
               <button
                 type="button"
                 role="switch"
@@ -288,8 +294,8 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
               </button>
             </div>
             {cardio.commute && (
-              <label className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-base-600/40 border border-white/5 animate-fade-in">
-                <span className="text-xs text-gray-400">Λεπτά μετακίνησης</span>
+              <label className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-base-600/40 border border-primary-300/15 animate-fade-in">
+                <span className="text-xs text-primary-100/85">Λεπτά μετακίνησης</span>
                 <input
                   type="number"
                   min={0}
@@ -298,7 +304,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
                   value={cardio.commuteMin ?? ''}
                   onChange={(e) => updateCommuteMin(e.target.value)}
                   placeholder="30"
-                  className="w-24 bg-base-700 border border-white/10 rounded-lg px-2.5 py-1.5 text-right text-sm font-semibold text-gray-100 focus:outline-none focus:border-primary-400/30 tabular-nums"
+                  className="w-24 bg-base-700 border border-primary-300/25 rounded-lg px-2.5 py-1.5 text-right text-sm font-semibold text-white focus:outline-none focus:border-primary-400/30 tabular-nums"
                 />
               </label>
             )}
@@ -306,16 +312,16 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
           {/* Add cardio session buttons */}
           <div className="space-y-2">
-            <span className="text-[10px] text-gray-500 uppercase tracking-wide block">Προσθήκη συνεδρίας cardio</span>
+            <span className="text-[10px] text-primary-200/60 uppercase tracking-wide block">Προσθήκη συνεδρίας cardio</span>
             <div className="grid grid-cols-1 gap-2">
               {CARDIO_SESSION_OPTIONS.map((opt) => (
                 <button
                   key={opt.type}
                   type="button"
                   onClick={() => addCardioSession(opt.type, opt.defaultMinutes)}
-                  className="w-full flex items-center justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.07] hover:border-primary-300/25 text-left transition-all duration-200 ease-spring active:scale-[0.98]"
+                  className="neon-toggle"
                 >
-                  <span className="text-xs font-semibold text-gray-200">{opt.label}</span>
+                  <span className="text-xs font-semibold text-white">{opt.label}</span>
                   <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-500/15 border border-primary-400/30 text-xs font-bold text-primary-200">
                     <Plus size={13} /> {opt.defaultMinutes}′
                   </span>
@@ -327,26 +333,26 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
           {/* Logged sessions */}
           {cardio.sessions.length > 0 && (
             <div className="space-y-2.5">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wide block">Συνεδρίες ημέρας</span>
+              <span className="text-[10px] text-primary-200/60 uppercase tracking-wide block">Συνεδρίες ημέρας</span>
               {cardio.sessions.map((session, idx) => (
                 <div
                   key={`${session.type}-${idx}`}
-                  className="p-3 rounded-xl bg-base-600/50 border border-white/10 space-y-2 animate-fade-in"
+                  className="neon-inner p-3.5 space-y-2 animate-fade-in"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-gray-100">{sessionLabel(session.type)}</p>
+                    <p className="text-xs font-semibold text-white">{sessionLabel(session.type)}</p>
                     <button
                       type="button"
                       onClick={() => removeSession(idx)}
                       aria-label="Διαγραφή συνεδρίας"
-                      className="w-7 h-7 rounded-lg bg-white/5 hover:bg-danger-500/20 text-gray-400 hover:text-danger-400 flex items-center justify-center transition-colors"
+                      className="w-7 h-7 rounded-lg bg-primary-500/10 hover:bg-danger-500/20 text-primary-100/85 hover:text-danger-400 flex items-center justify-center transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <label className="space-y-1">
-                      <span className="text-[10px] text-gray-500 uppercase">Λεπτά</span>
+                      <span className="text-[10px] text-primary-200/60 uppercase">Λεπτά</span>
                       <input
                         type="number"
                         min={1}
@@ -359,7 +365,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
                       />
                     </label>
                     <label className="col-span-2 space-y-1">
-                      <span className="text-[10px] text-gray-500 uppercase">Σημείωση</span>
+                      <span className="text-[10px] text-primary-200/60 uppercase">Σημείωση</span>
                       <input
                         type="text"
                         value={session.note}
@@ -376,8 +382,8 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
 
           {/* Steps input */}
           <label className="block space-y-1">
-            <span className="text-[10px] text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
-              <Footprints size={12} className="text-info-400" />
+            <span className="text-[10px] text-primary-200/60 uppercase tracking-wide flex items-center gap-1.5">
+              <Footprints size={12} className="text-primary-300" />
               Βήματα
             </span>
             <input
@@ -393,9 +399,9 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
           </label>
 
           {/* Knee & steps hint */}
-          <div className="flex items-start gap-2 p-3 rounded-xl bg-info-500/5 border border-info-500/15">
-            <Info size={15} className="text-info-400 shrink-0 mt-0.5" />
-            <p className="text-xs text-gray-400 leading-relaxed">
+          <div className="neon-inner flex items-start gap-2 p-3.5">
+            <Info size={15} className="text-primary-300 shrink-0 mt-0.5" />
+            <p className="text-xs text-primary-100/85 leading-relaxed">
               Απόφυγε stair-climber και άλματα λόγω του γόνατος. Στόχος 8.000–10.000 βήματα τις ημέρες χωρίς ποδήλατο.
             </p>
           </div>
@@ -403,7 +409,7 @@ export default function WorkoutDetail({ workoutId, date, onBack, onSaved }: Work
       </div>
 
       {/* Sticky Save bar */}
-      <div className="sticky bottom-0 z-30 glass border-t border-white/10 px-5 py-3 safe-bottom">
+      <div className="sticky bottom-0 z-30 glass border-t border-primary-300/35 px-5 py-3 safe-bottom">
         <button
           type="button"
           onClick={handleSave}
